@@ -1,0 +1,21 @@
+# 過去問・私的データ（絶対にコミットしない）
+content/private/
+*.pdf
+
+# 依存とビルド成果物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# テスト出力
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# 環境
+.env
+.env.*
+.DS_Store
+*.log
