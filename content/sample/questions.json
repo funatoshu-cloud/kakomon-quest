@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "contexts": [
+    {
+      "id": "sample-ctx-tz",
+      "title": "サンプル資料: 標準時との時差（冬季）",
+      "body": "| 都市 | UTC との差 |\n|---|---|\n| 東京 | +9 |\n| ロンドン | ±0 |\n| ニューヨーク | −5 |\n| シドニー | +11（夏時間） |"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sample-kokunai-geo-001",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "「日本三名園」に含まれない庭園はどれか。",
+      "choices": [
+        { "id": "kenrokuen", "text": "兼六園" },
+        { "id": "korakuen", "text": "後楽園" },
+        { "id": "kairakuen", "text": "偕楽園" },
+        { "id": "ritsurin", "text": "栗林公園" }
+      ],
+      "answer": ["ritsurin"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "日本三名園は、金沢の兼六園、岡山の後楽園、水戸の偕楽園。",
+        "perOption": {
+          "kenrokuen": "兼六園は石川県金沢市にあり、日本三名園の一つ。",
+          "korakuen": "後楽園は岡山県岡山市にあり、日本三名園の一つ。東京の小石川後楽園と取り違えないこと。",
+          "kairakuen": "偕楽園は茨城県水戸市にあり、日本三名園の一つ。梅の名所。",
+          "ritsurin": "栗林公園は香川県高松市の大名庭園で有名だが、日本三名園には数えられない。"
+        },
+        "reference": "一般的な観光地理（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kaigai-geo-001",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "アンコール・ワットがある国はどれか。",
+      "choices": [
+        { "id": "thailand", "text": "タイ" },
+        { "id": "cambodia", "text": "カンボジア" },
+        { "id": "laos", "text": "ラオス" },
+        { "id": "vietnam", "text": "ベトナム" }
+      ],
+      "answer": ["cambodia"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "アンコール・ワットはカンボジアのシェムリアップ近郊にある。",
+        "perOption": {
+          "thailand": "タイの代表的な遺跡はアユタヤやスコータイで、アンコール・ワットではない。",
+          "cambodia": "アンコール・ワットはカンボジア北西部、シェムリアップの近くにある。",
+          "laos": "ラオスの世界遺産はルアンパバーンの町やワット・プーで、アンコール・ワットではない。",
+          "vietnam": "ベトナムの遺跡はフエの建造物群やミーソン聖域で、アンコール・ワットではない。"
+        },
+        "reference": "一般的な観光地理（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-gyoho-registration-001",
+      "format": "single",
+      "category": "gyoho.registration",
+      "prompt": "旅行業の登録の有効期間として正しいものはどれか。",
+      "choices": [
+        { "id": "y3", "text": "登録の日から起算して3年" },
+        { "id": "y5", "text": "登録の日から起算して5年" },
+        { "id": "y10", "text": "登録の日から起算して10年" },
+        { "id": "none", "text": "有効期間の定めはない" }
+      ],
+      "answer": ["y5"],
+      "points": 4,
+      "explanation": {
+        "keyPoint": "旅行業の登録の有効期間は5年。更新しないと失効する。",
+        "perOption": {
+          "y3": "3年ではない。有効期間は5年と定められている。",
+          "y5": "旅行業法で、登録の有効期間は登録の日から起算して5年とされている。",
+          "y10": "10年ではない。有効期間は5年と定められている。",
+          "none": "有効期間の定めはある。5年ごとに更新登録が必要。"
+        },
+        "reference": "旅行業法（条文番号 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kaigai-practice-001",
+      "format": "single",
+      "category": "kaigai.practice",
+      "prompt": "資料の時差を使う。東京を1月10日10時00分に出発し、飛行時間12時間でロンドンに到着した。到着時の現地時刻はどれか。",
+      "contextId": "sample-ctx-tz",
+      "choices": [
+        { "id": "d10-1300", "text": "1月10日 13時00分" },
+        { "id": "d10-2200", "text": "1月10日 22時00分" },
+        { "id": "d11-0700", "text": "1月11日 7時00分" },
+        { "id": "d10-0100", "text": "1月10日 1時00分" }
+      ],
+      "answer": ["d10-1300"],
+      "points": 4,
+      "explanation": {
+        "keyPoint": "出発時刻を UTC に直してから飛行時間を足し、到着地の時差を戻す。",
+        "perOption": {
+          "d10-1300": "東京10時00分は UTC 1時00分。12時間足すと UTC 13時00分で、ロンドンは UTC と同じなので13時00分。",
+          "d10-2200": "東京時刻の10時00分に12時間を足しただけで、時差9時間を引いていない。",
+          "d11-0700": "時差9時間を引くべきところで足している（10時 + 12時間 + 9時間）。東京は UTC より進んでいるので、UTC に直すときは引く。",
+          "d10-0100": "出発時刻を UTC に直しただけで、飛行時間12時間を足していない。"
+        },
+        "steps": [
+          "東京10時00分 − 9時間 = UTC 1時00分",
+          "UTC 1時00分 + 12時間 = UTC 13時00分",
+          "ロンドンは UTC ±0 なので 1月10日 13時00分"
+        ],
+        "reference": "サンプル資料の時差表",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kaigai-english-001",
+      "format": "single",
+      "category": "kaigai.english",
+      "prompt": "次の案内文を読み、出発時刻が14時30分の便に搭乗する場合、チェックインの締切時刻はどれか。\n\n\"Check-in for all flights closes 60 minutes before the scheduled departure time. Passengers arriving after this time will not be accepted.\"",
+      "choices": [
+        { "id": "t1330", "text": "13時30分" },
+        { "id": "t1400", "text": "14時00分" },
+        { "id": "t1430", "text": "14時30分" },
+        { "id": "t1530", "text": "15時30分" }
+      ],
+      "answer": ["t1330"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "\"closes 60 minutes before departure\" は出発の60分前に締め切るという意味。",
+        "perOption": {
+          "t1330": "14時30分の60分前なので13時30分。",
+          "t1400": "30分前で計算している。案内文は60分前。",
+          "t1430": "出発時刻そのもの。案内文は出発の60分前に締め切ると書いている。",
+          "t1530": "60分後で計算している。before は「前」。"
+        },
+        "reference": "案内文の本文",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kokunai-geo-002",
+      "format": "multi",
+      "category": "kokunai.geo",
+      "prompt": "海に面していない県をすべて選べ。",
+      "choices": [
+        { "id": "tochigi", "text": "栃木県" },
+        { "id": "shizuoka", "text": "静岡県" },
+        { "id": "nara", "text": "奈良県" },
+        { "id": "nagano", "text": "長野県" },
+        { "id": "mie", "text": "三重県" }
+      ],
+      "answer": ["tochigi", "nara", "nagano"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "海に面していない県は、栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県。",
+        "perOption": {
+          "tochigi": "栃木県は内陸の県で、海に面していない。",
+          "shizuoka": "静岡県は駿河湾と遠州灘で太平洋に面している。",
+          "nara": "奈良県は紀伊半島の内陸にあり、海に面していない。",
+          "nagano": "長野県は内陸の県で、海に面していない。",
+          "mie": "三重県は伊勢湾と熊野灘に面している。"
+        },
+        "reference": "一般的な日本地理（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kaigai-geo-002",
+      "format": "multi",
+      "category": "kaigai.geo",
+      "prompt": "その国の首都である都市をすべて選べ。",
+      "choices": [
+        { "id": "canberra", "text": "キャンベラ" },
+        { "id": "sydney", "text": "シドニー" },
+        { "id": "ottawa", "text": "オタワ" },
+        { "id": "toronto", "text": "トロント" },
+        { "id": "wellington", "text": "ウェリントン" }
+      ],
+      "answer": ["canberra", "ottawa", "wellington"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "最大の都市と首都は別のことがある。オーストラリアはキャンベラ、カナダはオタワ、ニュージーランドはウェリントン。",
+        "perOption": {
+          "canberra": "キャンベラはオーストラリアの首都。",
+          "sydney": "シドニーはオーストラリア最大の都市だが、首都はキャンベラ。",
+          "ottawa": "オタワはカナダの首都。",
+          "toronto": "トロントはカナダ最大の都市だが、首都はオタワ。",
+          "wellington": "ウェリントンはニュージーランドの首都。最大の都市はオークランド。"
+        },
+        "reference": "一般的な世界地理（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kaigai-practice-002",
+      "format": "multi",
+      "category": "kaigai.practice",
+      "prompt": "空港の3レターコードと空港名の組合せとして正しいものをすべて選べ。",
+      "choices": [
+        { "id": "nrt", "text": "NRT ― 成田国際空港" },
+        { "id": "cts", "text": "CTS ― 福岡空港" },
+        { "id": "kix", "text": "KIX ― 関西国際空港" },
+        { "id": "oka", "text": "OKA ― 大分空港" }
+      ],
+      "answer": ["nrt", "kix"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "CTS は新千歳、FUK は福岡、OKA は那覇、OIT は大分。",
+        "perOption": {
+          "nrt": "NRT は成田国際空港のコードで正しい。",
+          "cts": "CTS は新千歳空港のコード。福岡空港は FUK。",
+          "kix": "KIX は関西国際空港のコードで正しい。",
+          "oka": "OKA は那覇空港（沖縄）のコード。大分空港は OIT。"
+        },
+        "reference": "IATA 空港コード（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kaigai-english-002",
+      "format": "multi",
+      "category": "kaigai.english",
+      "prompt": "次のホテルの案内文の内容と一致するものをすべて選べ。\n\n\"Breakfast is served in the lobby restaurant from 6:30 to 10:00. Late check-out until 14:00 is available on request for an additional fee. Free Wi-Fi is provided in all guest rooms.\"",
+      "choices": [
+        { "id": "bf-lobby", "text": "朝食はロビーのレストランで提供される。" },
+        { "id": "late-free", "text": "14時までのレイトチェックアウトは無料で利用できる。" },
+        { "id": "wifi-rooms", "text": "全客室で無料の Wi-Fi が使える。" },
+        { "id": "bf-11", "text": "朝食は11時まで提供される。" }
+      ],
+      "answer": ["bf-lobby", "wifi-rooms"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "\"for an additional fee\" は追加料金がかかるという意味。",
+        "perOption": {
+          "bf-lobby": "\"served in the lobby restaurant\" とあり一致する。",
+          "late-free": "\"for an additional fee\" とあるので有料。無料ではない。",
+          "wifi-rooms": "\"Free Wi-Fi is provided in all guest rooms\" とあり一致する。",
+          "bf-11": "朝食は10時まで。11時ではない。"
+        },
+        "reference": "案内文の本文",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": true
+    },
+    {
+      "id": "sample-kokunai-geo-003",
+      "format": "combination",
+      "category": "kokunai.geo",
+      "prompt": "温泉地と所在する都道府県の組合せのうち、正しいものだけをすべて挙げているものはどれか。",
+      "statements": [
+        { "id": "a", "text": "草津温泉 ― 群馬県" },
+        { "id": "b", "text": "別府温泉 ― 大分県" },
+        { "id": "c", "text": "道後温泉 ― 高知県" },
+        { "id": "d", "text": "下呂温泉 ― 岐阜県" }
+      ],
+      "choices": [
+        { "id": "ab", "text": "a, b" },
+        { "id": "abd", "text": "a, b, d" },
+        { "id": "bc", "text": "b, c" },
+        { "id": "cd", "text": "c, d" }
+      ],
+      "answer": ["abd"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "道後温泉は愛媛県松山市。四国の温泉は県を取り違えやすい。",
+        "perOption": {
+          "a": "草津温泉は群馬県にあり、正しい。",
+          "b": "別府温泉は大分県にあり、正しい。",
+          "c": "道後温泉は愛媛県松山市にある。高知県ではないので誤り。",
+          "d": "下呂温泉は岐阜県にあり、正しい。"
+        },
+        "reference": "一般的な観光地理（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": false
+    },
+    {
+      "id": "sample-kaigai-geo-003",
+      "format": "combination",
+      "category": "kaigai.geo",
+      "prompt": "世界遺産と所在する国の組合せのうち、正しいものの組合せはどれか。",
+      "statements": [
+        { "id": "a", "text": "マチュ・ピチュ ― ペルー" },
+        { "id": "b", "text": "ペトラ ― エジプト" },
+        { "id": "c", "text": "アルハンブラ宮殿 ― スペイン" },
+        { "id": "d", "text": "タージ・マハル ― パキスタン" }
+      ],
+      "choices": [
+        { "id": "ab", "text": "a, b" },
+        { "id": "ac", "text": "a, c" },
+        { "id": "bd", "text": "b, d" },
+        { "id": "cd", "text": "c, d" }
+      ],
+      "answer": ["ac"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ペトラはヨルダン、タージ・マハルはインドのアーグラ。",
+        "perOption": {
+          "a": "マチュ・ピチュはペルーのアンデス山中にあり、正しい。",
+          "b": "ペトラはヨルダンにある。エジプトではないので誤り。",
+          "c": "アルハンブラ宮殿はスペインのグラナダにあり、正しい。",
+          "d": "タージ・マハルはインドのアーグラにある。パキスタンではないので誤り。"
+        },
+        "reference": "一般的な世界地理（出典 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": false
+    },
+    {
+      "id": "sample-gyoho-registration-002",
+      "format": "combination",
+      "category": "gyoho.registration",
+      "prompt": "旅行業法に関する次の記述のうち、正しいものの組合せはどれか。",
+      "statements": [
+        {
+          "id": "a",
+          "text": "総合旅行業務取扱管理者の資格を持つ者は、国内旅行のみを扱う営業所の旅行業務取扱管理者に選任できる。"
+        },
+        {
+          "id": "b",
+          "text": "国内旅行業務取扱管理者の資格を持つ者は、海外旅行を扱う営業所の旅行業務取扱管理者に選任できる。"
+        },
+        {
+          "id": "c",
+          "text": "旅行業者は、営業所ごとに1人以上の旅行業務取扱管理者を選任しなければならない。"
+        },
+        { "id": "d", "text": "第1種旅行業の登録は、観光庁長官が行う。" }
+      ],
+      "choices": [
+        { "id": "abc", "text": "a, b, c" },
+        { "id": "acd", "text": "a, c, d" },
+        { "id": "bcd", "text": "b, c, d" },
+        { "id": "abd", "text": "a, b, d" }
+      ],
+      "answer": ["acd"],
+      "points": 4,
+      "explanation": {
+        "keyPoint": "国内旅行業務取扱管理者は、国内旅行のみを扱う営業所に限って選任できる。",
+        "perOption": {
+          "a": "総合旅行業務取扱管理者は国内・海外の両方を扱えるので、国内のみの営業所にも選任できる。正しい。",
+          "b": "国内旅行業務取扱管理者が管理者になれるのは、国内旅行のみを扱う営業所に限られる。海外旅行を扱う営業所には選任できないので誤り。",
+          "c": "営業所ごとに1人以上の選任が義務。正しい。",
+          "d": "第1種旅行業の登録行政庁は観光庁長官。第2種・第3種などは主たる営業所の所在地の都道府県知事。正しい。"
+        },
+        "reference": "旅行業法（条文番号 未確認）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": { "kind": "original" },
+      "status": "active",
+      "shuffleable": false
+    }
+  ]
+}
