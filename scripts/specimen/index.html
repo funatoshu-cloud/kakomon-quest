@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8" />
+<body style="margin: 0; background: #fff">
+  <script type="module">
+    import * as pdfjs from '/node_modules/pdfjs-dist/build/pdf.mjs';
+    pdfjs.GlobalWorkerOptions.workerSrc = '/node_modules/pdfjs-dist/build/pdf.worker.mjs';
+    // targets: { page, x, y, w, h, label }[]（PDF 座標）
+    window.renderSpecimen = async (b64, targets) => {
+      const data = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const doc = await pdfjs.getDocument({
+        data,
+        cMapUrl: '/node_modules/pdfjs-dist/cmaps/',
+        cMapPacked: true,
+      }).promise;
+      const SCALE = 4;
+      const pages = new Map();
+      for (const p of new Set(targets.map((t) => t.page))) {
+        const page = await doc.getPage(p);
+        const viewport = page.getViewport({ scale: SCALE });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport, canvas }).promise;
+        pages.set(p, { canvas, viewport });
+      }
+      const ROW = 90,
+        LABEL = 260,
+        CTX_W = 900;
+      const out = document.createElement('canvas');
+      out.width = LABEL + CTX_W + 20;
+      out.height = ROW * targets.length + 10;
+      const g = out.getContext('2d');
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, out.width, out.height);
+      targets.forEach((t, i) => {
+        const { canvas, viewport } = pages.get(t.page);
+        const [x0, y0] = viewport.convertToViewportPoint(t.x - t.h * 3, t.y + t.h * 1.1);
+        const [x1, y1] = viewport.convertToViewportPoint(t.x + t.w + t.h * 3, t.y - t.h * 0.35);
+        const [gx0] = viewport.convertToViewportPoint(t.x, t.y);
+        const [gx1] = viewport.convertToViewportPoint(t.x + t.w, t.y);
+        const sw = x1 - x0,
+          sh = y1 - y0;
+        const k = Math.min((ROW - 10) / sh, CTX_W / sw);
+        const top = 5 + i * ROW;
+        g.drawImage(canvas, x0, y0, sw, sh, LABEL, top, sw * k, sh * k);
+        // 対象の文字を赤枠で囲む
+        g.strokeStyle = 'red';
+        g.lineWidth = 2;
+        g.strokeRect(LABEL + (gx0 - x0) * k - 2, top, (gx1 - gx0) * k + 4, sh * k);
+        g.fillStyle = '#000';
+        g.font = '22px monospace';
+        g.fillText(t.label, 8, top + ROW / 2 + 8);
+        g.strokeStyle = '#ccc';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(0, top + ROW - 3);
+        g.lineTo(out.width, top + ROW - 3);
+        g.stroke();
+      });
+      return out.toDataURL('image/png');
+    };
+    window.ready = true;
+  </script>
+</body>

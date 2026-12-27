@@ -17,6 +17,24 @@
 - 自作サンプルの ID は `sample-` で始め、`source.kind: 'original'` にする。過去問の ID は `r{年度}-{科目}-q{番号}`。
 - スキーマは `src/content/schema.ts`、グループ定義は `src/config/areas.ts`。
 
+## 過去問データの作り方（Phase 1 で確立）
+
+1. PDF を `content/private/pdf/` に置く。
+2. `npm run extract:text` でテキスト化する。令和4〜6年度は数字が対応表のない埋め込みフォントで印字されていて、そのままでは数字が抜ける。
+   - `npx tsx scripts/glyph-specimen.ts <PDF名>` で見本画像（`content/private/glyphs/`）を作り、**目で見て** `content/private/glyphmap.json` に書く。推測で書かない。
+   - フォントの識別子（f13 など）は読み込み順で決まる。名前が同じでも符号の割り当てが違うフォントがあるので、名前では分けない。
+   - 未解決の字が残ると extract:text は終了コード 1 になる。
+3. `npx tsx scripts/extract.ts <年度> <科目> <問題テキスト> <正解表PDF>` で設問と公式の正解を `content/private/raw/` に出す。正解表は文字の位置で列を決める。
+4. 解説の下書きを `content/private/explanations/<name>.json` に書く（category も決める）。理由の書き出しは「正しい。」「誤り。」「該当する。」などで始める。
+5. `npx tsx scripts/assemble.ts <name>` で組み立てる。解説から読み取った正解が公式と違えば needs_review になる。
+6. `npm run validate` で検査し `content/private/dist/` に出す。`npx tsx scripts/review.ts <name>` で照合用ページを作る。
+
+業法のグループ分け:
+
+- 登録・管理者: 目的、定義・登録の要否、登録、営業保証金、旅行業務取扱管理者（選任・職務）
+- 取引・書面: 料金、旅行業約款、取引条件の説明、書面、広告・誇大広告、標識、外務員、旅程管理
+- 禁止行為・協会: 禁止行為、業務改善命令、登録の取消し、受託契約、旅行業者代理業、旅行サービス手配業、旅行業協会
+
 ## コマンド
 
 | 目的                           | コマンド                                 |
