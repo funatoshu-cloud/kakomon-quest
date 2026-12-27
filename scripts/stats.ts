@@ -30,6 +30,7 @@ const YEARS: Record<number, { papers: Record<SubjectKey, string>; answers?: stri
       kokunai: '2024_eqqbis03bis.txt',
       kaigai: '2024_eqqbis04bis.txt',
     },
+    answers: '2024_examsogo_correctan.pdf',
   },
   7: {
     papers: {
@@ -162,8 +163,10 @@ async function main(): Promise<void> {
       let combo = 0;
       let blankAnswers = 0;
       let multiAnswer = 0;
+      let mismatch = 0;
       for (const q of qs) {
-        fmt[formatOf(q)]++;
+        const f = formatOf(q);
+        fmt[f]++;
         const c = categoryOf(s, q);
         cat[c] = (cat[c] ?? 0) + 1;
         points += pointsOf(s, q.no);
@@ -171,6 +174,11 @@ async function main(): Promise<void> {
         const a = answers?.[s].get(q.no);
         if (answers && (!a || a.length === 0)) blankAnswers++;
         if (a && a.length > 1) multiAnswer++;
+        // 形式と正解の数の矛盾（記号なしの設問は除く）
+        if (a && a.length > 0) {
+          if ((f === 'single' || f === 'truefalse') && a.length !== 1) mismatch++;
+          if (f === 'truefalse' && !['a', 'b'].includes(a[0] ?? '')) mismatch++;
+        }
       }
       const answerCount = answers ? answers[s].size : null;
       result[`r${year}-${s}`] = {
@@ -193,6 +201,7 @@ async function main(): Promise<void> {
           `一 ${fmt.single} / 全 ${fmt.multi} / 正誤 ${fmt.truefalse}`.padEnd(22),
           `組合せ ${combo}`,
           `記号なし ${blankAnswers}`,
+          `矛盾 ${mismatch}`,
           Object.entries(cat)
             .map(([k, v]) => `${k.split('.')[1]} ${v}`)
             .join(', '),
