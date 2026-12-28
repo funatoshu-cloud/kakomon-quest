@@ -1,9 +1,141 @@
-import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
 
-test('ホームが表示され、横スクロールが出ない', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('過去問クエスト');
-  await expect(page.getByText('サンプル 12 問')).toBeVisible();
+interface Q {
+  id: string;
+  category: string;
+  prompt: string;
+  format: string;
+  choices: { id: string; text: string }[];
+  answer: string[];
+}
+const sample = JSON.parse(readFileSync('content/sample/questions.json', 'utf8')) as { questions: Q[] };
+const byPrompt = new Map(sample.questions.map((q) => [q.prompt, q]));
+
+async function noHorizontalScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+}
+
+async function currentQuestion(page: Page): Promise<Q> {
+  const prompt = (await page.locator('h1.prompt').textContent()) ?? '';
+  const q = byPrompt.get(prompt);
+  if (!q) throw new Error(`サンプルにない問題: ${prompt}`);
+  return q;
+}
+
+/** 今の問題に答える。correct=false なら誤りの選択肢を選ぶ */
+async function answerCurrent(page: Page, correct: boolean) {
+  const q = await currentQuestion(page);
+  const ids = correct ? q.answer : [q.choices.find((c) => !q.answer.includes(c.id))!.id];
+  for (const id of ids) {
+    const text = q.choices.find((c) => c.id === id)!.text;
+    await page
+      .getByRole(q.format === 'multi' ? 'checkbox' : 'radio', { name: text, exact: false })
+      .first()
+      .click();
+  }
+  await page.getByRole('button', { name: '回答する' }).click();
+  await expect(page.getByRole('dialog', { name: '答え合わせ' })).toBeVisible();
+}
+
+/** 「次へ」を押し、結果シートが閉じるまで待つ */
+async function goNext(page: Page) {
+  await page.getByRole('dialog', { name: '答え合わせ' }).getByRole('button', { name: '次へ' }).click();
+  await expect(page.getByRole('dialog', { name: '答え合わせ' })).toHaveCount(0);
+}
+
+test('2タップ以内に1問目が出て、間違えた問題は最後に再出題される', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('過去問クエスト');
+  await noHorizontalScroll(page);
+  await page.getByRole('button', { name: /続ける/ }).click();
+  await expect(page.locator('h1.prompt')).toBeVisible();
+  await noHorizontalScroll(page);
+  // 「回答する」は画面内に固定
+  const submit = page.getByRole('button', { name: '回答する' });
+  const box = await submit.boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+
+  const first = await currentQuestion(page);
+  await answerCurrent(page, false);
+  const sheet = page.getByRole('dialog', { name: '答え合わせ' });
+  await expect(sheet.getByText('不正解')).toBeVisible();
+  await expect(sheet.getByText('あなたの答えが誤りである理由')).toBeVisible();
+  await expect(sheet.getByText('正解の根拠')).toBeVisible();
+  await expect(sheet.getByText('未確認')).toBeVisible();
+  await noHorizontalScroll(page);
+  await goNext(page);
+
+  await answerCurrent(page, true);
+  await goNext(page);
+  await answerCurrent(page, true);
+  await goNext(page);
+  // 再出題
+  await expect(page.getByText('もう一度')).toBeVisible();
+  expect((await currentQuestion(page)).id).toBe(first.id);
+  await answerCurrent(page, true);
+  await goNext(page);
+  await expect(page.getByRole('heading', { name: 'レッスン完了' })).toBeVisible();
+  await expect(page.getByText('間違い 1 回')).toBeVisible();
+});
+
+test('途中で閉じても続きから再開でき、履歴が残る', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /続ける/ }).click();
+  const first = await currentQuestion(page);
+  await answerCurrent(page, true);
+  await goNext(page);
+  const second = await currentQuestion(page);
+  expect(second.id).not.toBe(first.id);
+
+  await page.reload();
+  await expect(page.getByText('今日 1 問')).toBeVisible();
+  await page.getByRole('button', { name: /続きから（1\/3）/ }).click();
+  expect((await currentQuestion(page)).id).toBe(second.id);
+});
+
+test('結果シートの表示中に閉じても、同じ結果から再開できる', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /続ける/ }).click();
+  await answerCurrent(page, false);
+  await page.reload();
+  await page.getByRole('button', { name: /続きから/ }).click();
+  await expect(page.getByRole('dialog', { name: '答え合わせ' }).getByText('不正解')).toBeVisible();
+});
+
+test('オフラインでも3問解ける', async ({ page, context }) => {
+  await page.goto('/');
+  await page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    return reg.active?.state;
+  });
+  // service worker が制御するまで再読み込み
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: /続ける/ }).click();
+  for (let i = 0; i < 3; i++) {
+    await answerCurrent(page, true);
+    await goNext(page);
+  }
+  await expect(page.getByRole('heading', { name: 'レッスン完了' })).toBeVisible();
+  await context.setOffline(false);
+});
+
+test('問題の読み込み: 正しいファイルは上書き、壊れたファイルは拒否', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '設定' }).click();
+  const input = page.locator('input[type=file]');
+  await input.setInputFiles('content/sample/questions.json');
+  await expect(page.getByText('読み込みました（新規 0 問、更新 12 問）')).toBeVisible();
+  await input.setInputFiles({
+    name: 'bad.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"version":1}'),
+  });
+  await expect(page.getByRole('alert')).toContainText('読み込めませんでした');
+  await noHorizontalScroll(page);
 });
