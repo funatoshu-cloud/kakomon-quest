@@ -13,6 +13,8 @@ export interface LessonQuestion {
   category: CategoryId;
   /** 出題順（年度・設問番号など）。小さいほど先 */
   order: number;
+  /** 復習キー。states はこのキーで引く */
+  reviewKey: string;
 }
 
 export type LessonPlan =
@@ -20,8 +22,14 @@ export type LessonPlan =
 
 export const REVIEW_FIRST_THRESHOLD = 15;
 
+/** 同じ復習キーの問題は、期限の来た分として1問だけ出す */
+const uniqueByKey = (qs: LessonQuestion[]) => {
+  const seen = new Set<string>();
+  return qs.filter((q) => (seen.has(q.reviewKey) ? false : (seen.add(q.reviewKey), true)));
+};
+
 const byDue = (states: Map<string, ReviewState>) => (a: LessonQuestion, b: LessonQuestion) =>
-  (states.get(a.id)?.due ?? '').localeCompare(states.get(b.id)?.due ?? '') || a.order - b.order;
+  (states.get(a.reviewKey)?.due ?? '').localeCompare(states.get(b.reviewKey)?.due ?? '') || a.order - b.order;
 
 export function groupLesson(
   groupId: CategoryId,
@@ -31,14 +39,16 @@ export function groupLesson(
   size = 3,
 ): LessonPlan {
   const inGroup = pool.filter((q) => q.category === groupId);
-  const fresh = inGroup.filter((q) => !states.has(q.id)).sort((a, b) => a.order - b.order);
-  const due = inGroup.filter((q) => isDue(states.get(q.id), today)).sort(byDue(states));
+  const fresh = inGroup.filter((q) => !states.has(q.reviewKey)).sort((a, b) => a.order - b.order);
+  const due = uniqueByKey(inGroup.filter((q) => isDue(states.get(q.reviewKey), today)).sort(byDue(states)));
   const reviewSlots = due.length > 0 ? Math.max(1, Math.round(size / 3)) : 0;
   const picked = [...due.slice(0, reviewSlots), ...fresh.slice(0, size - reviewSlots)];
   // 足りなければ、残りの期限の来た問題、次に期限前の問題（期限が近い順）で埋める
   const rest = [
     ...due.slice(reviewSlots),
-    ...inGroup.filter((q) => states.has(q.id) && !isDue(states.get(q.id), today)).sort(byDue(states)),
+    ...inGroup
+      .filter((q) => states.has(q.reviewKey) && !isDue(states.get(q.reviewKey), today))
+      .sort(byDue(states)),
   ];
   for (const q of rest) {
     if (picked.length >= size) break;
@@ -53,7 +63,7 @@ export function reviewLesson(
   today: DayKey,
   size = 3,
 ): LessonPlan {
-  const due = pool.filter((q) => isDue(states.get(q.id), today)).sort(byDue(states));
+  const due = uniqueByKey(pool.filter((q) => isDue(states.get(q.reviewKey), today)).sort(byDue(states)));
   return { kind: 'review', questionIds: due.slice(0, size).map((q) => q.id) };
 }
 
@@ -77,8 +87,8 @@ export function progressByGroup(
     return {
       groupId,
       total: qs.length,
-      answered: qs.filter((q) => states.has(q.id)).length,
-      due: qs.filter((q) => isDue(states.get(q.id), today)).length,
+      answered: qs.filter((q) => states.has(q.reviewKey)).length,
+      due: qs.filter((q) => isDue(states.get(q.reviewKey), today)).length,
     };
   });
 }
@@ -90,7 +100,7 @@ export function recommend(
   today: DayKey,
   size = 3,
 ): LessonPlan | null {
-  const dueCount = pool.filter((q) => isDue(states.get(q.id), today)).length;
+  const dueCount = pool.filter((q) => isDue(states.get(q.reviewKey), today)).length;
   if (dueCount >= REVIEW_FIRST_THRESHOLD) return reviewLesson(pool, states, today, size);
   const current = progressByGroup(pool, states, today).find((g) => g.answered < g.total);
   if (current) return groupLesson(current.groupId, pool, states, today, size);
@@ -100,8 +110,8 @@ export function recommend(
     .filter((g) => g.total > 0)
     .map((g) => {
       const qs = pool.filter((q) => q.category === g.groupId);
-      const att = qs.reduce((s, q) => s + (states.get(q.id)?.attempts ?? 0), 0);
-      const ok = qs.reduce((s, q) => s + (states.get(q.id)?.correctCount ?? 0), 0);
+      const att = qs.reduce((s, q) => s + (states.get(q.reviewKey)?.attempts ?? 0), 0);
+      const ok = qs.reduce((s, q) => s + (states.get(q.reviewKey)?.correctCount ?? 0), 0);
       return { g, rate: att ? ok / att : 1 };
     })
     .sort((a, b) => a.rate - b.rate)[0];

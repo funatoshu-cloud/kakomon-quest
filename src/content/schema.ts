@@ -20,7 +20,22 @@ export const categoryIdSchema = z.enum(CATEGORY_IDS);
 export const poolSchema = z.enum(['practice', 'midBoss', 'areaBoss', 'finalBoss']);
 export const questionStatusSchema = z.enum(['active', 'needs_review', 'outdated', 'void']);
 
-const optionSchema = z.object({ id: idSchema, text: z.string().min(1) });
+export const mutationSchema = z.object({
+  kind: z.enum(['number', 'deadline', 'actor', 'obligation', 'exception']),
+  from: z.string().min(1),
+  to: z.string().min(1),
+});
+
+const optionSchema = z.object({
+  id: idSchema,
+  text: z.string().min(1),
+  /** 原文から変えた1か所（原文から作った問題の誤りの選択肢） */
+  mutation: mutationSchema.optional(),
+  /** 計算問題の典型的なミスの種類 */
+  mistakeType: z.string().min(1).optional(),
+});
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD');
 
 export const explanationSchema = z.object({
   keyPoint: z.string().min(1),
@@ -38,6 +53,12 @@ export const sourceSchema = z
     year: z.number().int().optional(),
     questionNo: z.number().int().positive().optional(),
     url: z.string().url().optional(),
+    /** paper: 過去問 / fromText: 原文から作問 / generator: コードで生成 / manual: 手作り */
+    method: z.enum(['paper', 'fromText', 'generator', 'manual']).optional(),
+    retrievedAt: isoDate.optional(),
+    checkedAt: isoDate.optional(),
+    effectiveFrom: isoDate.optional(),
+    citations: z.array(z.object({ clauseId: z.string().min(1), quote: z.string().min(1) })).optional(),
   })
   .superRefine((s, ctx) => {
     if (s.kind === 'past') {
@@ -48,8 +69,6 @@ export const sourceSchema = z
       }
     }
   });
-
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD');
 
 const duplicates = (ids: string[]): string[] => ids.filter((id, i) => ids.indexOf(id) !== i);
 
@@ -70,6 +89,8 @@ export const questionSchema = z
     status: questionStatusSchema,
     lawBasisDate: isoDate.optional(),
     shuffleable: z.boolean(),
+    /** 復習の単位。省略時は q:<id>（src/domain/reviewKey.ts） */
+    reviewKey: z.string().min(1).optional(),
   })
   .superRefine((q, ctx) => {
     const choiceIds = q.choices.map((c) => c.id);
@@ -176,6 +197,17 @@ export const attemptSchema = z.object({
   elapsedMs: z.number().int().nonnegative(),
   answeredAt: isoDateTime,
   battleId: z.string().optional(),
+  /** 以下は Phase 2.5 で追加。旧記録にはない（読むときに補う） */
+  reviewKey: z.string().min(1).optional(),
+  sourceKind: z.enum(['past', 'original']).optional(),
+  generator: z
+    .object({
+      id: z.string().min(1),
+      version: z.number().int().positive(),
+      seed: z.number().int().nonnegative(),
+    })
+    .optional(),
+  mistakeType: z.string().min(1).optional(),
 });
 
 export const battleSchema = z.object({

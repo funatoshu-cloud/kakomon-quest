@@ -32,6 +32,8 @@ export function impliedAnswer(prompt: string, perOption: Record<string, string>)
 
 interface Raw {
   exam: string;
+  /** 問題 PDF の取得日（extract が記録） */
+  retrievedAt?: string;
   year: number;
   questions: {
     id: string;
@@ -46,6 +48,8 @@ interface Raw {
 }
 interface Expl {
   lawBasisDate?: string;
+  /** 本人が PDF と照合した日。キーは設問番号 */
+  checkedAt?: Record<string, string>;
   explanations: Record<
     string,
     {
@@ -103,6 +107,9 @@ function main(): void {
         year: raw.year,
         questionNo: q.no,
         url: 'https://www.jata-net.or.jp/seminar/',
+        method: 'paper' as const,
+        ...(raw.retrievedAt ? { retrievedAt: raw.retrievedAt } : {}),
+        ...(ex.checkedAt?.[String(q.no)] ? { checkedAt: ex.checkedAt[String(q.no)] } : {}),
       },
       status,
       ...(ex.lawBasisDate ? { lawBasisDate: ex.lawBasisDate } : {}),

@@ -1,0 +1,42 @@
+{
+  "r5-gyoho-q1": {
+    "attempts": 19,
+    "correctCount": 13,
+    "lastAnswered": "2027-02-14",
+    "box": 5,
+    "due": "2027-03-16",
+    "lastWrong": "2027-02-01"
+  },
+  "r5-gyoho-q2": {
+    "attempts": 18,
+    "correctCount": 13,
+    "lastAnswered": "2027-02-10",
+    "box": 0,
+    "due": "2027-02-11",
+    "lastWrong": "2027-02-05"
+  },
+  "r5-gyoho-q3": {
+    "attempts": 26,
+    "correctCount": 20,
+    "lastAnswered": "2027-02-12",
+    "box": 1,
+    "due": "2027-02-13",
+    "lastWrong": "2027-02-12"
+  },
+  "sample-kaigai-geo-001": {
+    "attempts": 31,
+    "correctCount": 26,
+    "lastAnswered": "2027-02-15",
+    "box": 5,
+    "due": "2027-03-17",
+    "lastWrong": "2027-01-31"
+  },
+  "sample-kokunai-geo-001": {
+    "attempts": 18,
+    "correctCount": 9,
+    "lastAnswered": "2027-02-11",
+    "box": 2,
+    "due": "2027-02-14",
+    "lastWrong": "2027-02-06"
+  }
+}

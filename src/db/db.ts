@@ -41,6 +41,12 @@ export class AppDB extends Dexie {
       reports: '++id, questionId',
       meta: 'key',
     });
+    // version 2（Phase 2.5）: 復習キーの索引を足す。既存の記録は書き換えない（upgrade なし）。
+    // 旧記録の reviewKey は読むときに q:<questionId> で補う（src/domain/reviewKey.ts）。
+    this.version(2).stores({
+      questions: 'id, category, pool, status, reviewKey',
+      attempts: 'id, questionId, answeredAt, battleId, reviewKey',
+    });
   }
 }
 

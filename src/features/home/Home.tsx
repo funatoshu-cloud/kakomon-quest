@@ -80,16 +80,10 @@ export function Home({
 
       <ol className="path" aria-label="グループ">
         {groups.map((g) => {
-          const crowns = g.total
-            ? Math.floor(
-                (3 *
-                  [...states.entries()].filter(
-                    ([id, s]) =>
-                      s.box >= 3 && lib.lessonPool.some((q) => q.id === id && q.category === g.groupId),
-                  ).length) /
-                  g.total,
-              )
-            : 0;
+          const mastered = lib.lessonPool.filter(
+            (q) => q.category === g.groupId && (states.get(q.reviewKey)?.box ?? 0) >= 3,
+          ).length;
+          const crowns = g.total ? Math.floor((3 * mastered) / g.total) : 0;
           return (
             <li key={g.groupId}>
               <button

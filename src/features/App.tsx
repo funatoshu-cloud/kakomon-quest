@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { EXAM_DAY } from '../config/exam';
 import { db } from '../db/db';
-import { clearSession, getMeta, loadSession } from '../db/repo';
+import { clearSession, getMeta, keyResolver, loadSession } from '../db/repo';
 import { dayKey } from '../domain/day';
 import type { LessonPlan } from '../domain/lesson';
 import type { LessonSession } from '../domain/session';
@@ -40,7 +40,7 @@ export function App() {
 
   const now = new Date();
   const today = dayKey(now);
-  const states = replay(attempts, EXAM_DAY);
+  const states = replay(attempts, EXAM_DAY, keyResolver(lib.byId));
   const todayCount = attempts.filter((a) => !a.battleId && dayKey(new Date(a.answeredAt)) === today).length;
 
   const start = async (plan: LessonPlan) => {

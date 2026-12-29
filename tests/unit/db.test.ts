@@ -34,7 +34,7 @@ describe('問題の読み込み', () => {
     const again = await importJson(sampleJson, d);
     expect(again).toMatchObject({ ok: true, added: 0, updated: 12 });
     expect(await d.attempts.count()).toBe(1);
-    expect((await reviewStates(d)).get('sample-kokunai-geo-001')?.box).toBe(1);
+    expect((await reviewStates(d)).get('q:sample-kokunai-geo-001')?.box).toBe(1);
   });
 });
 

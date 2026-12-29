@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Question } from '../../src/content/schema';
-import { lintPastQuestion, validateBank } from '../../scripts/validate';
+import { lintPastQuestion, lintSource, validateBank } from '../../scripts/validate';
 
 // 自作サンプルを過去問の形に変えた架空データ。実際の過去問は使わない。
 const sample = JSON.parse(
@@ -10,7 +10,7 @@ const sample = JSON.parse(
 const fake = (): Question => ({
   ...structuredClone(sample.questions.find((q) => q.id === 'sample-gyoho-registration-001')!),
   id: 'r5-gyoho-q3',
-  source: { kind: 'past', exam: '総合', year: 5, questionNo: 3 },
+  source: { kind: 'past', exam: '総合', year: 5, questionNo: 3, retrievedAt: '2026-12-28' },
 });
 
 describe('lintPastQuestion', () => {
@@ -54,5 +54,50 @@ describe('validateBank', () => {
     expect(validateBank(JSON.stringify({ version: 1, questions: [fake()] })).bank).toBeDefined();
     const bad = { ...fake(), source: { kind: 'original' } };
     expect(validateBank(JSON.stringify({ version: 1, questions: [bad] })).bank).toBeUndefined();
+  });
+});
+
+describe('lintSource（出典の検査）', () => {
+  const base = JSON.parse(
+    readFileSync(new URL('../../content/sample/questions.json', import.meta.url), 'utf8'),
+  ) as { questions: Question[] };
+  const q0 = base.questions[0]!;
+  const past = (src: Partial<Question['source']>): Question => ({
+    ...q0,
+    id: 'r5-gyoho-q1',
+    source: { kind: 'past', exam: 'x', year: 5, questionNo: 1, ...src },
+  });
+  const own = (src: Partial<Question['source']>, status: Question['status'] = 'active'): Question => ({
+    ...q0,
+    status,
+    source: { kind: 'original', ...src },
+  });
+  const law = new Map([['test-law-1-1', '旅行業を営もうとする者は、登録を受けなければならない。']]);
+
+  it('過去問は取得日が必須。確認日がなければ照合待ちに数える', () => {
+    expect(lintSource(past({})).errors).toContain('過去問は source.retrievedAt（取得日）が必須');
+    expect(lintSource(past({ retrievedAt: '2026-12-28' }))).toEqual({ errors: [], unchecked: true });
+    expect(lintSource(past({ retrievedAt: '2026-12-28', checkedAt: '2026-12-29' })).unchecked).toBe(false);
+  });
+
+  it('出題する自作問題は出典 URL・取得日・確認日が必須。needs_review なら不要', () => {
+    expect(lintSource(own({ url: 'https://example.com/', retrievedAt: '2027-01-01' })).errors).toEqual([
+      '出題する自作問題は source.checkedAt が必須',
+    ]);
+    expect(lintSource(own({}, 'needs_review')).errors).toEqual([]);
+  });
+
+  it('原文から作った問題は、引用が条項の本文にそのまま含まれること', () => {
+    const ok = { url: 'https://example.com/', retrievedAt: '2027-01-01', checkedAt: '2027-01-02' };
+    const cite = (quote: string, clauseId = 'test-law-1-1') =>
+      own({ ...ok, method: 'fromText', citations: [{ clauseId, quote }] });
+    expect(lintSource(cite('登録を受けなければならない'), law).errors).toEqual([]);
+    expect(lintSource(cite('登録を受けることができる'), law).errors).toEqual([
+      '引用が原文と一致しない: test-law-1-1',
+    ]);
+    expect(lintSource(cite('登録', 'test-law-9-9'), law).errors).toEqual(['原文がない条項: test-law-9-9']);
+    expect(lintSource(own({ ...ok, method: 'fromText' }), law).errors).toEqual([
+      '原文から作った問題は source.citations が必須',
+    ]);
   });
 });

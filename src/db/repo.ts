@@ -4,6 +4,7 @@ import { parseQuestionBank } from '../content/load';
 import type { Attempt, Question, QuestionBank } from '../content/schema';
 import type { LessonQuestion } from '../domain/lesson';
 import type { LessonSession, Pending } from '../domain/session';
+import { questionReviewKey, reviewKeyOf } from '../domain/reviewKey';
 import { replay, type ReviewState } from '../domain/srs';
 import { db, type AppDB } from './db';
 
@@ -47,15 +48,45 @@ export function toLessonQuestions(qs: readonly Question[]): LessonQuestion[] {
   return qs.map((q, i) => ({
     id: q.id,
     category: q.category,
+    reviewKey: questionReviewKey(q),
     order: q.source.kind === 'past' ? (q.source.year ?? 0) * 1000 + (q.source.questionNo ?? 0) : 100_000 + i,
   }));
 }
 
-export async function reviewStates(d: AppDB = db): Promise<Map<string, ReviewState>> {
-  return replay(await d.attempts.toArray(), EXAM_DAY);
+/** 問題側の reviewKey も見て、復習キーを決める関数 */
+export function keyResolver(byId: ReadonlyMap<string, Pick<Question, 'reviewKey'>>) {
+  return (a: { questionId: string; reviewKey?: string | undefined }) =>
+    reviewKeyOf(a, byId.get(a.questionId));
 }
 
-export async function recordAttempt(p: Pending, d: AppDB = db, battleId?: string): Promise<Attempt> {
+export async function reviewStates(d: AppDB = db): Promise<Map<string, ReviewState>> {
+  const [attempts, questions] = await Promise.all([d.attempts.toArray(), d.questions.toArray()]);
+  return replay(attempts, EXAM_DAY, keyResolver(new Map(questions.map((q) => [q.id, q]))));
+}
+
+/** 回答に残す問題の情報（復習キー、過去問か自作か） */
+export interface AttemptMeta {
+  reviewKey: string;
+  sourceKind: 'past' | 'original';
+  generator?: { id: string; version: number; seed: number };
+  mistakeType?: string;
+}
+
+export const metaOf = (q: Question, selected: readonly string[] = []): AttemptMeta => {
+  const mistake = q.choices.find((c) => selected.includes(c.id) && !q.answer.includes(c.id))?.mistakeType;
+  return {
+    reviewKey: questionReviewKey(q),
+    sourceKind: q.source.kind,
+    ...(mistake ? { mistakeType: mistake } : {}),
+  };
+};
+
+export async function recordAttempt(
+  p: Pending,
+  d: AppDB = db,
+  battleId?: string,
+  meta?: AttemptMeta,
+): Promise<Attempt> {
   const a: Attempt = {
     id: crypto.randomUUID(),
     questionId: p.questionId,
@@ -65,6 +96,7 @@ export async function recordAttempt(p: Pending, d: AppDB = db, battleId?: string
     elapsedMs: Math.round(p.elapsedMs),
     answeredAt: p.answeredAt,
     ...(battleId ? { battleId } : {}),
+    ...(meta ?? {}),
   };
   await d.attempts.add(a);
   return a;
@@ -83,9 +115,14 @@ export async function clearSession(d: AppDB = db): Promise<void> {
 }
 
 /** 「次へ」: 回答の記録と、進行の保存を一度に行う（途中で終了しても食い違わない）。 */
-export async function commitStep(record: Pending | undefined, session: LessonSession | null, d: AppDB = db) {
+export async function commitStep(
+  record: Pending | undefined,
+  session: LessonSession | null,
+  d: AppDB = db,
+  meta?: AttemptMeta,
+) {
   await d.transaction('rw', d.attempts, d.sessions, async () => {
-    if (record) await recordAttempt(record, d);
+    if (record) await recordAttempt(record, d, undefined, meta);
     if (session) await saveSession(session, d);
     else await clearSession(d);
   });

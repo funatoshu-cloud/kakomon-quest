@@ -5,8 +5,10 @@
  * - 当日の再出題（その日に間違えた問題）で正解したら box 1
  * - 次回日が試験7日前より後なら7日前に繰り上げる。すでに過ぎていれば翌日
  * 状態は Attempt から再計算する（ボス戦の回答は含めない）。
+ * 集計の単位は復習キー（src/domain/reviewKey.ts）。
  */
 import { addDays, dayKey, type DayKey } from './day';
+import { reviewKeyOf } from './reviewKey';
 
 export const INTERVALS = [0, 1, 3, 7, 14, 30] as const;
 export const MAX_BOX = INTERVALS.length - 1;
@@ -27,6 +29,7 @@ export interface AttemptLike {
   confident: boolean;
   answeredAt: string;
   battleId?: string;
+  reviewKey?: string;
 }
 
 export function clampToExam(due: DayKey, today: DayKey, examDay: DayKey): DayKey {
@@ -70,15 +73,23 @@ export function nextState(
   };
 }
 
-/** 回答の記録から、問題ごとの復習状態を作る。answeredAt の順に適用する。 */
-export function replay(attempts: readonly AttemptLike[], examDay: DayKey): Map<string, ReviewState> {
+/**
+ * 回答の記録から、復習キーごとの復習状態を作る。answeredAt の順に適用する。
+ * keyOf は問題側の reviewKey を引くために渡す（省略時は Attempt の値か q:<questionId>）。
+ */
+export function replay(
+  attempts: readonly AttemptLike[],
+  examDay: DayKey,
+  keyOf: (a: AttemptLike) => string = (a) => reviewKeyOf(a),
+): Map<string, ReviewState> {
   const states = new Map<string, ReviewState>();
   const sorted = [...attempts]
     .filter((a) => !a.battleId)
     .sort((x, y) => x.answeredAt.localeCompare(y.answeredAt));
   for (const a of sorted) {
     const today = dayKey(new Date(a.answeredAt));
-    states.set(a.questionId, nextState(states.get(a.questionId), a, today, examDay));
+    const key = keyOf(a);
+    states.set(key, nextState(states.get(key), a, today, examDay));
   }
   return states;
 }

@@ -109,7 +109,7 @@ describe('nextState（復習の box）', () => {
       EXAM,
     );
     // 1/10 不正解 → 1/11（翌日）自信ありの正解で box 1
-    expect(states.get('q')).toMatchObject({ box: 1, attempts: 2 });
+    expect(states.get('q:q')).toMatchObject({ box: 1, attempts: 2 });
   });
 });
 
@@ -140,11 +140,13 @@ describe('レッスンの組み立て', () => {
   const pool: LessonQuestion[] = [
     ...Array.from({ length: 6 }, (_, i) => ({
       id: `g${i}`,
+      reviewKey: `g${i}`,
       category: 'gyoho.registration' as const,
       order: i,
     })),
     ...Array.from({ length: 3 }, (_, i) => ({
       id: `t${i}`,
+      reviewKey: `t${i}`,
       category: 'gyoho.transaction' as const,
       order: 10 + i,
     })),
@@ -184,6 +186,7 @@ describe('レッスンの組み立て', () => {
   it('「続ける」: 期限切れが15問以上なら復習、それ以外は最初の未完了グループ', () => {
     const big: LessonQuestion[] = Array.from({ length: 20 }, (_, i) => ({
       id: `k${i}`,
+      reviewKey: `k${i}`,
       category: 'kokunai.geo',
       order: i,
     }));

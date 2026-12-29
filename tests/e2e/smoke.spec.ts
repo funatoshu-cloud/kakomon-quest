@@ -139,3 +139,61 @@ test('問題の読み込み: 正しいファイルは上書き、壊れたファ
   await expect(page.getByRole('alert')).toContainText('読み込めませんでした');
   await noHorizontalScroll(page);
 });
+
+test('Phase 2 の端末データ（DB version 1）を開いても履歴が残る', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('過去問クエスト');
+  // Phase 2 と同じ構造の DB を作り直す（Dexie の version 1 は IndexedDB の version 10）
+  await page.evaluate(async () => {
+    const all = await indexedDB.databases();
+    for (const d of all) if (d.name) indexedDB.deleteDatabase(d.name);
+    await new Promise<void>((resolve, reject) => {
+      const req = indexedDB.open('kakomon-quest', 10);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        const q = db.createObjectStore('questions', { keyPath: 'id' });
+        for (const i of ['category', 'pool', 'status']) q.createIndex(i, i);
+        db.createObjectStore('contexts', { keyPath: 'id' });
+        const a = db.createObjectStore('attempts', { keyPath: 'id' });
+        for (const i of ['questionId', 'answeredAt', 'battleId']) a.createIndex(i, i);
+        db.createObjectStore('sessions', { keyPath: 'id' });
+        db.createObjectStore('reports', { keyPath: 'id', autoIncrement: true }).createIndex(
+          'questionId',
+          'questionId',
+        );
+        db.createObjectStore('meta', { keyPath: 'key' });
+        a.add({
+          id: 'old-1',
+          questionId: 'sample-kokunai-geo-001',
+          selected: ['ritsurin'],
+          correct: true,
+          confident: true,
+          elapsedMs: 3000,
+          answeredAt: new Date().toISOString(),
+        });
+      };
+      req.onsuccess = () => {
+        req.result.close();
+        resolve();
+      };
+      req.onerror = () => reject(req.error);
+    });
+  });
+  await page.reload();
+  await expect(page.getByText('今日 1 問')).toBeVisible();
+  const kept = await page.evaluate(
+    () =>
+      new Promise<{ version: number; ids: string[] }>((resolve) => {
+        const req = indexedDB.open('kakomon-quest');
+        req.onsuccess = () => {
+          const db = req.result;
+          const get = db.transaction('attempts').objectStore('attempts').getAllKeys();
+          get.onsuccess = () => {
+            resolve({ version: db.version, ids: get.result as string[] });
+            db.close();
+          };
+        };
+      }),
+  );
+  expect(kept).toEqual({ version: 20, ids: ['old-1'] });
+});

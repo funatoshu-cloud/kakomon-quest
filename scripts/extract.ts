@@ -5,7 +5,7 @@
  * 使い方: npx tsx scripts/extract.ts <年度> <科目> <問題テキスト> <正解表PDF>
  * 例:     npx tsx scripts/extract.ts 5 gyoho 2023_eqq01.txt 2023_examsogo_correctan.pdf
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readAnswerPdf } from './lib/answers';
@@ -26,6 +26,12 @@ const answers = (await readAnswerPdf(new Uint8Array(readFileSync(join(root, 'con
 ];
 
 const problems: string[] = [];
+// 取得日: 問題 PDF を保存した日（content/private/pdf/ のファイルの更新日）
+const pdfName = qFile.replace(/\.txt$/, '.pdf');
+const retrievedAt = statSync(join(root, 'content/private/pdf', pdfName)).mtime.toLocaleDateString('sv-SE', {
+  timeZone: 'Asia/Tokyo',
+});
+
 const out = questions.map((q) => {
   const answer = answers.get(q.no);
   const ids = q.choices.map((c) => c.id).join('');
@@ -55,7 +61,11 @@ mkdirSync(join(root, 'content/private/raw'), { recursive: true });
 const file = `r${year}-${subject}.json`;
 writeFileSync(
   join(root, 'content/private/raw', file),
-  JSON.stringify({ exam: '総合旅行業務取扱管理者試験', year, subject, questions: out }, null, 2) + '\n',
+  JSON.stringify(
+    { exam: '総合旅行業務取扱管理者試験', year, subject, retrievedAt, questions: out },
+    null,
+    2,
+  ) + '\n',
 );
 
 const fmt = (k: string) => out.filter((q) => q.format === k).length;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { commitStep, reportQuestion, saveSession } from '../../db/repo';
+import { commitStep, metaOf, reportQuestion, saveSession } from '../../db/repo';
 import { grade } from '../../domain/scoring';
 import {
   answer,
@@ -61,7 +61,13 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
   const goNext = async () => {
     const { session: s, record } = next(session, new Date());
     const finished = isFinished(s);
-    await commitStep(record, finished ? null : s);
+    const recQ = record ? lib.byId.get(record.questionId) : undefined;
+    await commitStep(
+      record,
+      finished ? null : s,
+      undefined,
+      recQ ? metaOf(recQ, record?.selected) : undefined,
+    );
     if (finished) {
       onFinish(s);
       return;
