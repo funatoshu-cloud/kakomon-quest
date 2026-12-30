@@ -1,5 +1,5 @@
 /**
- * 令和5〜8年度の設問数、形式、配点、グループ別の数（推定）を集計する。
+ * 令和4〜8年度の設問数、形式、配点、グループ別の数（推定）を集計する。
  * 画面と content/private/stats.json には数だけを出す。問題文は出さない。
  * グループはキーワードによる推定で、Phase 5 で問題ごとに確定する。
  */
@@ -14,6 +14,15 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const text = (f: string) => readFileSync(join(root, 'content/private/text', f), 'utf8');
 
 const YEARS: Record<number, { papers: Record<SubjectKey, string>; answers?: string }> = {
+  4: {
+    papers: {
+      gyoho: '2022_eqq01.txt',
+      yakkan: '2022_eqq02.txt',
+      kokunai: '2022_eqq03.txt',
+      kaigai: '2022_eqq04.txt',
+    },
+    answers: '2022_examsogo_correctan.pdf',
+  },
   5: {
     papers: {
       gyoho: '2023_eqq01.txt',
