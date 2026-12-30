@@ -1,0 +1,2719 @@
+{
+ "sources": [
+  {
+   "name": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）",
+   "url": "https://github.com/opentraveldata/opentraveldata",
+   "license": "CC BY 4.0",
+   "retrievedAt": "2026-12-30",
+   "note": "路線表は2022年1月更新。国際線の便数の順位にだけ使い、いまの就航の有無には使わない"
+  },
+  {
+   "name": "Wikidata（日本語名）",
+   "url": "https://www.wikidata.org/",
+   "license": "CC0",
+   "retrievedAt": "2026-12-30"
+  },
+  {
+   "name": "国名の通称",
+   "note": "Wikidata のラベルが正式名称の国だけ通称にする: US=アメリカ、CN=中国、KR=韓国、TW=台湾、TH=タイ、NL=オランダ、NO=ノルウェー、CZ=チェコ、ZA=南アフリカ"
+  },
+  {
+   "name": "令和4〜6年度 総合旅行業務取扱管理者試験に出た空港・都市コード",
+   "note": "コードだけを使う"
+  }
+ ],
+ "rule": "国際線の便数の上位 150 空港（日本を除く）の都市と、令和4〜6年度の過去問に出た都市。空港は国際線のあるものだけ。都市名の末尾の「市」「特別市」は外す",
+ "cities": [
+  {
+   "cityCode": "ADD",
+   "ja": "アディスアベバ",
+   "country": "ET",
+   "countryJa": "エチオピア",
+   "airports": [
+    {
+     "code": "ADD",
+     "ja": "ボレ国際空港",
+     "intlRank": 69
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "AGP",
+   "ja": "マラガ",
+   "country": "ES",
+   "countryJa": "スペイン",
+   "airports": [
+    {
+     "code": "AGP",
+     "ja": "マラガ＝コスタ・デル・ソル空港",
+     "intlRank": 77
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "AKL",
+   "ja": "オークランド",
+   "country": "NZ",
+   "countryJa": "ニュージーランド",
+   "airports": [
+    {
+     "code": "AKL",
+     "ja": "オークランド国際空港",
+     "intlRank": 125
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "ALC",
+   "ja": "アリカンテ",
+   "country": "ES",
+   "countryJa": "スペイン",
+   "airports": [
+    {
+     "code": "ALC",
+     "ja": "アリカンテ＝エルチェ空港",
+     "intlRank": 117
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "ALG",
+   "ja": "アルジェ",
+   "country": "DZ",
+   "countryJa": "アルジェリア",
+   "airports": [
+    {
+     "code": "ALG",
+     "ja": "ウアリ・ブーメディアン空港",
+     "intlRank": 120
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "AMM",
+   "ja": "アンマン",
+   "country": "JO",
+   "countryJa": "ヨルダン",
+   "airports": [
+    {
+     "code": "AMM",
+     "ja": "クィーンアリア国際空港",
+     "intlRank": 79
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "AMS",
+   "ja": "アムステルダム",
+   "country": "NL",
+   "countryJa": "オランダ",
+   "airports": [
+    {
+     "code": "AMS",
+     "ja": "アムステルダム・スキポール空港",
+     "intlRank": 1
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "ATH",
+   "ja": "アテネ",
+   "country": "GR",
+   "countryJa": "ギリシャ",
+   "airports": [
+    {
+     "code": "ATH",
+     "ja": "アテネ国際空港",
+     "intlRank": 53
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "ATL",
+   "ja": "アトランタ",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "ATL",
+     "ja": "ハーツフィールド・ジャクソン・アトランタ国際空港",
+     "intlRank": 60
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "AUH",
+   "ja": "アブダビ",
+   "country": "AE",
+   "countryJa": "アラブ首長国連邦",
+   "airports": [
+    {
+     "code": "AUH",
+     "ja": "ザイード国際空港",
+     "intlRank": 45
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "AYT",
+   "ja": "アンタルヤ",
+   "country": "TR",
+   "countryJa": "トルコ",
+   "airports": [
+    {
+     "code": "AYT",
+     "ja": "アンタルヤ空港",
+     "intlRank": 76
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BAH",
+   "ja": "バーレーン",
+   "country": "BH",
+   "countryJa": "バーレーン",
+   "airports": [
+    {
+     "code": "BAH",
+     "ja": "バーレーン国際空港",
+     "intlRank": 90
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BCN",
+   "ja": "バルセロナ",
+   "country": "ES",
+   "countryJa": "スペイン",
+   "airports": [
+    {
+     "code": "BCN",
+     "ja": "バルセロナ＝エル・プラット空港",
+     "intlRank": 24
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BEG",
+   "ja": "ベオグラード",
+   "country": "RS",
+   "countryJa": "セルビア",
+   "airports": [
+    {
+     "code": "BEG",
+     "ja": "ベオグラード・ニコラ・テスラ空港",
+     "intlRank": 112
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BER",
+   "ja": "ベルリン",
+   "country": "DE",
+   "countryJa": "ドイツ",
+   "airports": [
+    {
+     "code": "BER",
+     "ja": "ベルリン・ブランデンブルク国際空港",
+     "intlRank": 28
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BEY",
+   "ja": "ベイルート",
+   "country": "LB",
+   "countryJa": "レバノン",
+   "airports": [
+    {
+     "code": "BEY",
+     "ja": "ラフィク・ハリリ国際空港",
+     "intlRank": 88
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BHX",
+   "ja": "バーミンガム",
+   "country": "GB",
+   "countryJa": "イギリス",
+   "airports": [
+    {
+     "code": "BHX",
+     "ja": "バーミンガム空港",
+     "intlRank": 111
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BJS",
+   "ja": "北京",
+   "country": "CN",
+   "countryJa": "中国",
+   "airports": [
+    {
+     "code": "PEK",
+     "ja": "北京首都国際空港",
+     "intlRank": 108
+    },
+    {
+     "code": "PKX",
+     "ja": "北京大興国際空港",
+     "intlRank": 389
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BKK",
+   "ja": "バンコク",
+   "country": "TH",
+   "countryJa": "タイ",
+   "airports": [
+    {
+     "code": "BKK",
+     "ja": "スワンナプーム国際空港",
+     "intlRank": 39
+    },
+    {
+     "code": "DMK",
+     "ja": "ドンムアン空港",
+     "intlRank": 99
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "BLQ",
+   "ja": "ボローニャ",
+   "country": "IT",
+   "countryJa": "イタリア",
+   "airports": [
+    {
+     "code": "BLQ",
+     "ja": "ボローニャ・ボルゴ・パニゴーレ空港",
+     "intlRank": 140
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BOG",
+   "ja": "ボゴタ",
+   "country": "CO",
+   "countryJa": "コロンビア",
+   "airports": [
+    {
+     "code": "BOG",
+     "ja": "エルドラド国際空港",
+     "intlRank": 72
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BOM",
+   "ja": "ムンバイ",
+   "country": "IN",
+   "countryJa": "インド",
+   "airports": [
+    {
+     "code": "BOM",
+     "ja": "チャットラパティー・シヴァージー国際空港",
+     "intlRank": 103
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BOS",
+   "ja": "ボストン",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "BOS",
+     "ja": "ジェネラル・エドワード・ローレンス・ローガン国際空港",
+     "intlRank": 83
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BRS",
+   "ja": "ブリストル",
+   "country": "GB",
+   "countryJa": "イギリス",
+   "airports": [
+    {
+     "code": "BRS",
+     "ja": "ブリストル空港",
+     "intlRank": 136
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BRU",
+   "ja": "ブリュッセル",
+   "country": "BE",
+   "countryJa": "ベルギー",
+   "airports": [
+    {
+     "code": "BRU",
+     "ja": "ブリュッセル空港",
+     "intlRank": 8
+    },
+    {
+     "code": "CRL",
+     "ja": "シャルルロワ空港",
+     "intlRank": 86
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "BUD",
+   "ja": "ブダペスト",
+   "country": "HU",
+   "countryJa": "ハンガリー",
+   "airports": [
+    {
+     "code": "BUD",
+     "ja": "リスト・フェレンツ国際空港",
+     "intlRank": 74
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BUE",
+   "ja": "ブエノスアイレス",
+   "country": "AR",
+   "countryJa": "アルゼンチン",
+   "airports": [
+    {
+     "code": "EZE",
+     "ja": "エセイサ国際空港",
+     "intlRank": 130
+    },
+    {
+     "code": "AEP",
+     "ja": "ホルヘ・ニューベリー空港",
+     "intlRank": 297
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "BUH",
+   "ja": "ブカレスト",
+   "country": "RO",
+   "countryJa": "ルーマニア",
+   "airports": [
+    {
+     "code": "OTP",
+     "ja": "アンリ・コアンダ国際空港",
+     "intlRank": 57
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "CAI",
+   "ja": "カイロ",
+   "country": "EG",
+   "countryJa": "エジプト",
+   "airports": [
+    {
+     "code": "CAI",
+     "ja": "カイロ国際空港",
+     "intlRank": 37
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "CAN",
+   "ja": "広州",
+   "country": "CN",
+   "countryJa": "中国",
+   "airports": [
+    {
+     "code": "CAN",
+     "ja": "広州白雲国際空港",
+     "intlRank": 155
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "CHI",
+   "ja": "シカゴ",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "ORD",
+     "ja": "シカゴ・オヘア国際空港",
+     "intlRank": 51
+    },
+    {
+     "code": "MDW",
+     "ja": "シカゴ・ミッドウェー国際空港",
+     "intlRank": 371
+    },
+    {
+     "code": "RFD",
+     "ja": "シカゴ・ロックフォード国際空港",
+     "intlRank": 1104
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "CLT",
+   "ja": "シャーロット",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "CLT",
+     "ja": "シャーロット・ダグラス国際空港",
+     "intlRank": 137
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "CMB",
+   "ja": "コロンボ",
+   "country": "LK",
+   "countryJa": "スリランカ",
+   "airports": [
+    {
+     "code": "CMB",
+     "ja": "バンダラナイケ国際空港",
+     "intlRank": 94
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "CMN",
+   "ja": "カサブランカ",
+   "country": "MA",
+   "countryJa": "モロッコ",
+   "airports": [
+    {
+     "code": "CMN",
+     "ja": "ムハンマド5世国際空港",
+     "intlRank": 91
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "CPH",
+   "ja": "コペンハーゲン",
+   "country": "DK",
+   "countryJa": "デンマーク",
+   "airports": [
+    {
+     "code": "CPH",
+     "ja": "コペンハーゲン空港",
+     "intlRank": 18
+    },
+    {
+     "code": "RKE",
+     "ja": "ロスキレ空港",
+     "intlRank": 1154
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "CUN",
+   "ja": "カンクン",
+   "country": "MX",
+   "countryJa": "メキシコ",
+   "airports": [
+    {
+     "code": "CUN",
+     "ja": "カンクン国際空港",
+     "intlRank": 35
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "DAC",
+   "ja": "ダッカ",
+   "country": "BD",
+   "countryJa": "バングラデシュ",
+   "airports": [
+    {
+     "code": "DAC",
+     "ja": "シャージャラル国際空港",
+     "intlRank": 135
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "DEL",
+   "ja": "デリー",
+   "country": "IN",
+   "countryJa": "インド",
+   "airports": [
+    {
+     "code": "DEL",
+     "ja": "インディラ・ガンディー国際空港",
+     "intlRank": 73
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DEN",
+   "ja": "デンバー",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "DEN",
+     "ja": "デンバー国際空港",
+     "intlRank": 163
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DFW",
+   "ja": "ダラス",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "DFW",
+     "ja": "ダラス・フォートワース国際空港",
+     "intlRank": 56
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DLC",
+   "ja": "大連",
+   "country": "CN",
+   "countryJa": "中国",
+   "airports": [
+    {
+     "code": "DLC",
+     "ja": "大連周水子国際空港",
+     "intlRank": 451
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DMM",
+   "ja": "ダンマーム",
+   "country": "SA",
+   "countryJa": "サウジアラビア",
+   "airports": [
+    {
+     "code": "DMM",
+     "ja": "キング・ファハド国際空港",
+     "intlRank": 148
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "DOH",
+   "ja": "ドーハ",
+   "country": "QA",
+   "countryJa": "カタール",
+   "airports": [
+    {
+     "code": "DOH",
+     "ja": "ハマド国際空港",
+     "intlRank": 16
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DPS",
+   "ja": "デンパサール",
+   "country": "ID",
+   "countryJa": "インドネシア",
+   "airports": [
+    {
+     "code": "DPS",
+     "ja": "ングラ・ライ国際空港",
+     "intlRank": 150
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "DRW",
+   "ja": "ダーウィン",
+   "country": "AU",
+   "countryJa": "オーストラリア",
+   "airports": [
+    {
+     "code": "DRW",
+     "ja": "ダーウィン空軍基地",
+     "intlRank": 694
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DUB",
+   "ja": "ダブリン",
+   "country": "IE",
+   "countryJa": "アイルランド",
+   "airports": [
+    {
+     "code": "DUB",
+     "ja": "ダブリン空港",
+     "intlRank": 44
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "DUS",
+   "ja": "デュッセルドルフ",
+   "country": "DE",
+   "countryJa": "ドイツ",
+   "airports": [
+    {
+     "code": "DUS",
+     "ja": "デュッセルドルフ空港",
+     "intlRank": 19
+    },
+    {
+     "code": "NRN",
+     "ja": "ヴェーツェ空港",
+     "intlRank": 272
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "DXB",
+   "ja": "ドバイ",
+   "country": "AE",
+   "countryJa": "アラブ首長国連邦",
+   "airports": [
+    {
+     "code": "DXB",
+     "ja": "ドバイ国際空港",
+     "intlRank": 5
+    },
+    {
+     "code": "DWC",
+     "ja": "アール・マクトゥーム国際空港",
+     "intlRank": 926
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "EAP",
+   "ja": "ユーロエアポート",
+   "country": "FR",
+   "countryJa": "フランス",
+   "airports": [
+    {
+     "code": "BSL",
+     "ja": "ユーロエアポート",
+     "intlRank": 102
+    },
+    {
+     "code": "MLH",
+     "ja": "ユーロエアポート",
+     "intlRank": 500
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "EDI",
+   "ja": "エディンバラ",
+   "country": "GB",
+   "countryJa": "イギリス",
+   "airports": [
+    {
+     "code": "EDI",
+     "ja": "エディンバラ空港",
+     "intlRank": 143
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "EIN",
+   "ja": "アイントホーフェン",
+   "country": "NL",
+   "countryJa": "オランダ",
+   "airports": [
+    {
+     "code": "EIN",
+     "ja": "アイントホーフェン空港",
+     "intlRank": 123
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "FAO",
+   "ja": "ファロ",
+   "country": "PT",
+   "countryJa": "ポルトガル",
+   "airports": [
+    {
+     "code": "FAO",
+     "ja": "ファロ空港",
+     "intlRank": 138
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "FLL",
+   "ja": "フォート・ローダーデイル",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "FLL",
+     "ja": "フォートローダーデール・ハリウッド国際空港",
+     "intlRank": 78
+    },
+    {
+     "code": "FXE",
+     "ja": "フォートローダデール・エグゼクティブ空港",
+     "intlRank": 1102
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "FRA",
+   "ja": "フランクフルト・アム・マイン",
+   "country": "DE",
+   "countryJa": "ドイツ",
+   "airports": [
+    {
+     "code": "FRA",
+     "ja": "フランクフルト空港",
+     "intlRank": 3
+    },
+    {
+     "code": "HHN",
+     "ja": "フランクフルト・ハーン空港",
+     "intlRank": 603
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "GDL",
+   "ja": "グアダラハラ",
+   "country": "MX",
+   "countryJa": "メキシコ",
+   "airports": [
+    {
+     "code": "GDL",
+     "ja": "ドン・ミゲル・イダルゴ・イ・コスティージャ国際空港",
+     "intlRank": 132
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "GOT",
+   "ja": "ヨーテボリ",
+   "country": "SE",
+   "countryJa": "スウェーデン",
+   "airports": [
+    {
+     "code": "GOT",
+     "ja": "イェーテボリ・ランドヴェッテル空港",
+     "intlRank": 141
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "GUA",
+   "ja": "グアテマラシティ",
+   "country": "GT",
+   "countryJa": "グアテマラ",
+   "airports": [
+    {
+     "code": "GUA",
+     "ja": "ラ・アウロラ国際空港",
+     "intlRank": 146
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "GVA",
+   "ja": "ジュネーヴ",
+   "country": "CH",
+   "countryJa": "スイス",
+   "airports": [
+    {
+     "code": "GVA",
+     "ja": "ジュネーブ空港",
+     "intlRank": 31
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "HAM",
+   "ja": "ハンブルク",
+   "country": "DE",
+   "countryJa": "ドイツ",
+   "airports": [
+    {
+     "code": "HAM",
+     "ja": "ハンブルク空港",
+     "intlRank": 71
+    },
+    {
+     "code": "LBC",
+     "ja": "リューベック空港",
+     "intlRank": 1132
+    },
+    {
+     "code": "XFW",
+     "ja": "ハンブルク・フィンケンヴェルダー空港",
+     "intlRank": 1140
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "HAN",
+   "ja": "ハノイ",
+   "country": "VN",
+   "countryJa": "ベトナム",
+   "airports": [
+    {
+     "code": "HAN",
+     "ja": "ノイバイ国際空港",
+     "intlRank": 167
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "HEL",
+   "ja": "ヘルシンキ",
+   "country": "FI",
+   "countryJa": "フィンランド",
+   "airports": [
+    {
+     "code": "HEL",
+     "ja": "ヘルシンキ・ヴァンター国際空港",
+     "intlRank": 41
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "HER",
+   "ja": "イラクリオン",
+   "country": "GR",
+   "countryJa": "ギリシャ",
+   "airports": [
+    {
+     "code": "HER",
+     "ja": "イラクリオン国際空港",
+     "intlRank": 145
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "HKG",
+   "ja": "香港",
+   "country": "HK",
+   "countryJa": "香港",
+   "airports": [
+    {
+     "code": "HKG",
+     "ja": "香港国際空港",
+     "intlRank": 9
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "HNL",
+   "ja": "ホノルル",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "HNL",
+     "ja": "パールハーバー・ヒッカム統合基地",
+     "intlRank": 202
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "HOU",
+   "ja": "ヒューストン",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "IAH",
+     "ja": "ジョージ・ブッシュ・インターコンチネンタル空港",
+     "intlRank": 46
+    },
+    {
+     "code": "HOU",
+     "ja": "ウィリアム・P・ホビー空港",
+     "intlRank": 486
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "IEV",
+   "ja": "キーウ",
+   "country": "UA",
+   "countryJa": "ウクライナ",
+   "airports": [
+    {
+     "code": "KBP",
+     "ja": "ボルィースピリ国際空港",
+     "intlRank": 81
+    },
+    {
+     "code": "IEV",
+     "ja": "キーウ・ジュリャーヌィ国際空港",
+     "intlRank": 289
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "IST",
+   "ja": "イスタンブール",
+   "country": "TR",
+   "countryJa": "トルコ",
+   "airports": [
+    {
+     "code": "IST",
+     "ja": "イスタンブール空港",
+     "intlRank": 6
+    },
+    {
+     "code": "SAW",
+     "ja": "サビハ・ギョクチェン国際空港",
+     "intlRank": 52
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "JED",
+   "ja": "ジッダ",
+   "country": "SA",
+   "countryJa": "サウジアラビア",
+   "airports": [
+    {
+     "code": "JED",
+     "ja": "キング・アブドゥルアズィーズ国際空港",
+     "intlRank": 58
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "JKT",
+   "ja": "ジャカルタ",
+   "country": "ID",
+   "countryJa": "インドネシア",
+   "airports": [
+    {
+     "code": "CGK",
+     "ja": "スカルノ・ハッタ国際空港",
+     "intlRank": 92
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "JNB",
+   "ja": "ヨハネスブルグ",
+   "country": "ZA",
+   "countryJa": "南アフリカ",
+   "airports": [
+    {
+     "code": "JNB",
+     "ja": "ヨハネスブルグ国際空港",
+     "intlRank": 70
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "KUL",
+   "ja": "クアラルンプール",
+   "country": "MY",
+   "countryJa": "マレーシア",
+   "airports": [
+    {
+     "code": "KUL",
+     "ja": "クアラルンプール国際空港",
+     "intlRank": 27
+    },
+    {
+     "code": "SZB",
+     "ja": "スルタン・アブドゥル・アジズ・シャー空港",
+     "intlRank": 464
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "KWI",
+   "ja": "クウェート市",
+   "country": "KW",
+   "countryJa": "クウェート",
+   "airports": [
+    {
+     "code": "KWI",
+     "ja": "クウェート国際空港",
+     "intlRank": 65
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "LAS",
+   "ja": "ラスベガス",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "LAS",
+     "ja": "ハリー・リード国際空港",
+     "intlRank": 219
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "LAX",
+   "ja": "ロサンゼルス",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "LAX",
+     "ja": "ロサンゼルス国際空港",
+     "intlRank": 32
+    },
+    {
+     "code": "ONT",
+     "ja": "オンタリオ国際空港",
+     "intlRank": 609
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "LCA",
+   "ja": "ラルナカ",
+   "country": "CY",
+   "countryJa": "キプロス",
+   "airports": [
+    {
+     "code": "LCA",
+     "ja": "ラルナカ国際空港",
+     "intlRank": 114
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "LED",
+   "ja": "サンクトペテルブルク",
+   "country": "RU",
+   "countryJa": "ロシア",
+   "airports": [
+    {
+     "code": "LED",
+     "ja": "プルコヴォ空港",
+     "intlRank": 133
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "LIM",
+   "ja": "リマ",
+   "country": "PE",
+   "countryJa": "ペルー",
+   "airports": [
+    {
+     "code": "LIM",
+     "ja": "ホルヘ・チャベス国際空港",
+     "intlRank": 89
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "LIS",
+   "ja": "リスボン",
+   "country": "PT",
+   "countryJa": "ポルトガル",
+   "airports": [
+    {
+     "code": "LIS",
+     "ja": "ウンベルト・デルガード空港",
+     "intlRank": 21
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "LON",
+   "ja": "ロンドン",
+   "country": "GB",
+   "countryJa": "イギリス",
+   "airports": [
+    {
+     "code": "LHR",
+     "ja": "ロンドン・ヒースロー空港",
+     "intlRank": 2
+    },
+    {
+     "code": "LGW",
+     "ja": "ロンドン・ガトウィック空港",
+     "intlRank": 17
+    },
+    {
+     "code": "LTN",
+     "ja": "ロンドン・ルートン空港",
+     "intlRank": 62
+    },
+    {
+     "code": "LCY",
+     "ja": "ロンドン・シティ空港",
+     "intlRank": 105
+    },
+    {
+     "code": "STN",
+     "ja": "ロンドン・スタンステッド空港",
+     "intlRank": 195
+    },
+    {
+     "code": "SEN",
+     "ja": "ロンドン・サウスエンド空港",
+     "intlRank": 972
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "LUX",
+   "ja": "ルクセンブルク市",
+   "country": "LU",
+   "countryJa": "ルクセンブルク",
+   "airports": [
+    {
+     "code": "LUX",
+     "ja": "ルクセンブルク-フィンデル空港",
+     "intlRank": 68
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "LXR",
+   "ja": "ルクソール",
+   "country": "EG",
+   "countryJa": "エジプト",
+   "airports": [
+    {
+     "code": "LXR",
+     "ja": "ルクソール国際空港",
+     "intlRank": 794
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "LYS",
+   "ja": "リヨン",
+   "country": "FR",
+   "countryJa": "フランス",
+   "airports": [
+    {
+     "code": "LYS",
+     "ja": "サン＝テグジュペリ国際空港",
+     "intlRank": 98
+    },
+    {
+     "code": "GNB",
+     "ja": "グルノーブル空港",
+     "intlRank": 734
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "MAD",
+   "ja": "マドリード",
+   "country": "ES",
+   "countryJa": "スペイン",
+   "airports": [
+    {
+     "code": "MAD",
+     "ja": "アドルフォ・スアレス・マドリード＝バラハス空港",
+     "intlRank": 20
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MAN",
+   "ja": "マンチェスター",
+   "country": "GB",
+   "countryJa": "イギリス",
+   "airports": [
+    {
+     "code": "MAN",
+     "ja": "マンチェスター空港",
+     "intlRank": 48
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "MBJ",
+   "ja": "モンテゴ・ベイ",
+   "country": "JM",
+   "countryJa": "ジャマイカ",
+   "airports": [
+    {
+     "code": "MBJ",
+     "ja": "サングスター国際空港",
+     "intlRank": 147
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "MCT",
+   "ja": "マスカット",
+   "country": "OM",
+   "countryJa": "オマーン",
+   "airports": [
+    {
+     "code": "MCT",
+     "ja": "マスカット国際空港",
+     "intlRank": 64
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "MEL",
+   "ja": "メルボルン",
+   "country": "AU",
+   "countryJa": "オーストラリア",
+   "airports": [
+    {
+     "code": "MEL",
+     "ja": "メルボルン空港",
+     "intlRank": 149
+    },
+    {
+     "code": "AVV",
+     "ja": "アバロン空港",
+     "intlRank": 968
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MEX",
+   "ja": "メキシコシティ",
+   "country": "MX",
+   "countryJa": "メキシコ",
+   "airports": [
+    {
+     "code": "MEX",
+     "ja": "メキシコシティ国際空港",
+     "intlRank": 38
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MFM",
+   "ja": "マカオ",
+   "country": "MO",
+   "countryJa": "マカオ",
+   "airports": [
+    {
+     "code": "MFM",
+     "ja": "マカオ国際空港",
+     "intlRank": 122
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "MIA",
+   "ja": "マイアミ",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "MIA",
+     "ja": "マイアミ国際空港",
+     "intlRank": 22
+    },
+    {
+     "code": "FLL",
+     "ja": "フォートローダーデール・ハリウッド国際空港",
+     "intlRank": 78
+    },
+    {
+     "code": "FXE",
+     "ja": "フォートローダデール・エグゼクティブ空港",
+     "intlRank": 1102
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MIL",
+   "ja": "ミラノ",
+   "country": "IT",
+   "countryJa": "イタリア",
+   "airports": [
+    {
+     "code": "MXP",
+     "ja": "ミラノ・マルペンサ空港",
+     "intlRank": 34
+    },
+    {
+     "code": "LIN",
+     "ja": "ミラノ・リナーテ国際空港",
+     "intlRank": 110
+    },
+    {
+     "code": "BGY",
+     "ja": "ベルガモ・オーリオ・アル・セーリオ空港",
+     "intlRank": 309
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MNL",
+   "ja": "マニラ",
+   "country": "PH",
+   "countryJa": "フィリピン",
+   "airports": [
+    {
+     "code": "MNL",
+     "ja": "ニノイ・アキノ国際空港",
+     "intlRank": 50
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "MOW",
+   "ja": "モスクワ",
+   "country": "RU",
+   "countryJa": "ロシア",
+   "airports": [
+    {
+     "code": "SVO",
+     "ja": "シェレメーチエヴォ国際空港",
+     "intlRank": 43
+    },
+    {
+     "code": "DME",
+     "ja": "ドモジェドヴォ空港",
+     "intlRank": 113
+    },
+    {
+     "code": "VKO",
+     "ja": "ヴヌーコヴォ国際空港",
+     "intlRank": 188
+    },
+    {
+     "code": "ZIA",
+     "ja": "ジュコーフスキー空港",
+     "intlRank": 608
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MRS",
+   "ja": "マルセイユ",
+   "country": "FR",
+   "countryJa": "フランス",
+   "airports": [
+    {
+     "code": "MRS",
+     "ja": "マルセイユ・プロヴァンス空港",
+     "intlRank": 134
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "MUC",
+   "ja": "ミュンヘン",
+   "country": "DE",
+   "countryJa": "ドイツ",
+   "airports": [
+    {
+     "code": "MUC",
+     "ja": "ミュンヘン空港",
+     "intlRank": 7
+    },
+    {
+     "code": "AGB",
+     "ja": "アウクスブルク空港",
+     "intlRank": 1125
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "NBO",
+   "ja": "ナイロビ",
+   "country": "KE",
+   "countryJa": "ケニア",
+   "airports": [
+    {
+     "code": "NBO",
+     "ja": "ジョモ・ケニヤッタ国際空港",
+     "intlRank": 106
+    },
+    {
+     "code": "WIL",
+     "ja": "ウィルソン空港",
+     "intlRank": 530
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "NCE",
+   "ja": "ニース",
+   "country": "FR",
+   "countryJa": "フランス",
+   "airports": [
+    {
+     "code": "NCE",
+     "ja": "コート・ダジュール空港",
+     "intlRank": 82
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "NYC",
+   "ja": "ニューヨーク",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "JFK",
+     "ja": "ジョン・F・ケネディ国際空港",
+     "intlRank": 15
+    },
+    {
+     "code": "EWR",
+     "ja": "ニューアーク・リバティー国際空港駅",
+     "intlRank": 33
+    },
+    {
+     "code": "LGA",
+     "ja": "ラガーディア空港",
+     "intlRank": 153
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "OOL",
+   "ja": "ゴールドコースト",
+   "country": "AU",
+   "countryJa": "オーストラリア",
+   "airports": [
+    {
+     "code": "OOL",
+     "ja": "ゴールドコースト空港",
+     "intlRank": 497
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "OPO",
+   "ja": "ポルト",
+   "country": "PT",
+   "countryJa": "ポルトガル",
+   "airports": [
+    {
+     "code": "OPO",
+     "ja": "フランシスコ・サ・カルネイロ空港",
+     "intlRank": 118
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "ORL",
+   "ja": "オーランド",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "MCO",
+     "ja": "オーランド国際空港",
+     "intlRank": 97
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "OSL",
+   "ja": "オスロ",
+   "country": "NO",
+   "countryJa": "ノルウェー",
+   "airports": [
+    {
+     "code": "OSL",
+     "ja": "オスロ空港",
+     "intlRank": 49
+    },
+    {
+     "code": "TRF",
+     "ja": "オスロ・トルプ",
+     "intlRank": 391
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "PAR",
+   "ja": "パリ",
+   "country": "FR",
+   "countryJa": "フランス",
+   "airports": [
+    {
+     "code": "CDG",
+     "ja": "パリ＝シャルル・ド・ゴール空港",
+     "intlRank": 4
+    },
+    {
+     "code": "ORY",
+     "ja": "パリ＝オルリー空港",
+     "intlRank": 40
+    },
+    {
+     "code": "BVA",
+     "ja": "パリ・ボーヴェ・ティレ空港",
+     "intlRank": 228
+    },
+    {
+     "code": "LBG",
+     "ja": "ル・ブルジェ空港",
+     "intlRank": 937
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "PHL",
+   "ja": "フィラデルフィア",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "PHL",
+     "ja": "フィラデルフィア国際空港",
+     "intlRank": 142
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "PHX",
+   "ja": "フェニックス",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "PHX",
+     "ja": "フェニックス・スカイハーバー国際空港",
+     "intlRank": 209
+    },
+    {
+     "code": "AZA",
+     "ja": "Williams Gateway 空港",
+     "intlRank": 1076
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "PNH",
+   "ja": "プノンペン",
+   "country": "KH",
+   "countryJa": "カンボジア",
+   "airports": [
+    {
+     "code": "PNH",
+     "ja": "プノンペン国際空港",
+     "intlRank": 234
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "PRG",
+   "ja": "プラハ",
+   "country": "CZ",
+   "countryJa": "チェコ",
+   "airports": [
+    {
+     "code": "PRG",
+     "ja": "ヴァーツラフ・ハヴェル・プラハ国際空港",
+     "intlRank": 63
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "PTY",
+   "ja": "パナマ市",
+   "country": "PA",
+   "countryJa": "パナマ",
+   "airports": [
+    {
+     "code": "PTY",
+     "ja": "トクメン国際空港",
+     "intlRank": 26
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "PUJ",
+   "ja": "プンタ・カナ",
+   "country": "DO",
+   "countryJa": "ドミニカ共和国",
+   "airports": [
+    {
+     "code": "PUJ",
+     "ja": "プンタ・カナ国際空港",
+     "intlRank": 124
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "REK",
+   "ja": "レイキャヴィーク",
+   "country": "IS",
+   "countryJa": "アイスランド",
+   "airports": [
+    {
+     "code": "KEF",
+     "ja": "ケプラヴィーク国際空港",
+     "intlRank": 139
+    },
+    {
+     "code": "RKV",
+     "ja": "レイキャヴィーク空港",
+     "intlRank": 823
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "RIO",
+   "ja": "リオデジャネイロ",
+   "country": "BR",
+   "countryJa": "ブラジル",
+   "airports": [
+    {
+     "code": "GIG",
+     "ja": "アントニオ・カルロス・ジョビン国際空港",
+     "intlRank": 250
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "RIX",
+   "ja": "リーガ",
+   "country": "LV",
+   "countryJa": "ラトビア",
+   "airports": [
+    {
+     "code": "RIX",
+     "ja": "リガ国際空港",
+     "intlRank": 87
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "ROM",
+   "ja": "ローマ",
+   "country": "IT",
+   "countryJa": "イタリア",
+   "airports": [
+    {
+     "code": "FCO",
+     "ja": "フィウミチーノ空港",
+     "intlRank": 25
+    },
+    {
+     "code": "CIA",
+     "ja": "ローマ・チャンピーノ空港",
+     "intlRank": 504
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "RUH",
+   "ja": "リヤド",
+   "country": "SA",
+   "countryJa": "サウジアラビア",
+   "airports": [
+    {
+     "code": "RUH",
+     "ja": "キング・ハーリド国際空港",
+     "intlRank": 75
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SAL",
+   "ja": "サンサルバドル",
+   "country": "SV",
+   "countryJa": "エルサルバドル",
+   "airports": [
+    {
+     "code": "SAL",
+     "ja": "エルサルバドル国際空港",
+     "intlRank": 107
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SCL",
+   "ja": "サンティアゴ",
+   "country": "CL",
+   "countryJa": "チリ",
+   "airports": [
+    {
+     "code": "SCL",
+     "ja": "アルトゥーロ・メリノ・ベニテス国際空港",
+     "intlRank": 101
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SDQ",
+   "ja": "サント・ドミンゴ",
+   "country": "DO",
+   "countryJa": "ドミニカ共和国",
+   "airports": [
+    {
+     "code": "SDQ",
+     "ja": "ラス・アメリカス国際空港",
+     "intlRank": 116
+    },
+    {
+     "code": "JBQ",
+     "ja": "ラ・イサベラ国際空港",
+     "intlRank": 626
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SEA",
+   "ja": "シアトル",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "SEA",
+     "ja": "シアトル・タコマ国際空港",
+     "intlRank": 104
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SEL",
+   "ja": "ソウル",
+   "country": "KR",
+   "countryJa": "韓国",
+   "airports": [
+    {
+     "code": "ICN",
+     "ja": "仁川国際空港",
+     "intlRank": 13
+    },
+    {
+     "code": "GMP",
+     "ja": "金浦国際空港",
+     "intlRank": 260
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SFO",
+   "ja": "サンフランシスコ",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "SFO",
+     "ja": "サンフランシスコ国際空港",
+     "intlRank": 67
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SGN",
+   "ja": "ホーチミン",
+   "country": "VN",
+   "countryJa": "ベトナム",
+   "airports": [
+    {
+     "code": "SGN",
+     "ja": "タンソンニャット国際空港",
+     "intlRank": 127
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SHA",
+   "ja": "上海",
+   "country": "CN",
+   "countryJa": "中国",
+   "airports": [
+    {
+     "code": "PVG",
+     "ja": "上海浦東国際空港",
+     "intlRank": 61
+    },
+    {
+     "code": "SHA",
+     "ja": "上海虹橋国際空港",
+     "intlRank": 410
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SHJ",
+   "ja": "シャールジャ",
+   "country": "AE",
+   "countryJa": "アラブ首長国連邦",
+   "airports": [
+    {
+     "code": "SHJ",
+     "ja": "シャールジャ国際空港",
+     "intlRank": 109
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SIN",
+   "ja": "シンガポール",
+   "country": "SG",
+   "countryJa": "シンガポール",
+   "airports": [
+    {
+     "code": "SIN",
+     "ja": "シンガポール・チャンギ国際空港",
+     "intlRank": 14
+    },
+    {
+     "code": "XSP",
+     "ja": "セレター空港",
+     "intlRank": 463
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SIP",
+   "ja": "シンフェロポリ",
+   "country": "UA",
+   "countryJa": "ウクライナ",
+   "airports": [
+    {
+     "code": "SIP",
+     "ja": "シンフェロポリ国際空港",
+     "intlRank": 115
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SJC",
+   "ja": "サンノゼ",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "SJC",
+     "ja": "ノーマン・Y・ミネタ・サンノゼ国際空港",
+     "intlRank": 375
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "SJD",
+   "ja": "サン・ホセ・デル・カボ",
+   "country": "MX",
+   "countryJa": "メキシコ",
+   "airports": [
+    {
+     "code": "SJD",
+     "ja": "ロス・カボス国際空港",
+     "intlRank": 128
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SJO",
+   "ja": "サンホセ",
+   "country": "CR",
+   "countryJa": "コスタリカ",
+   "airports": [
+    {
+     "code": "SJO",
+     "ja": "フアン・サンタマリーア国際空港",
+     "intlRank": 121
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SJU",
+   "ja": "サン・フアン",
+   "country": "PR",
+   "countryJa": "プエルトリコ",
+   "airports": [
+    {
+     "code": "SJU",
+     "ja": "ルイス・ムニョス・マリン国際空港",
+     "intlRank": 42
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SOF",
+   "ja": "ソフィア",
+   "country": "BG",
+   "countryJa": "ブルガリア",
+   "airports": [
+    {
+     "code": "SOF",
+     "ja": "ソフィア空港",
+     "intlRank": 129
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "STO",
+   "ja": "ストックホルム",
+   "country": "SE",
+   "countryJa": "スウェーデン",
+   "airports": [
+    {
+     "code": "ARN",
+     "ja": "ストックホルム・アーランダ空港",
+     "intlRank": 30
+    },
+    {
+     "code": "NYO",
+     "ja": "ストックホルム・スカブスタ空港",
+     "intlRank": 430
+    },
+    {
+     "code": "BMA",
+     "ja": "ストックホルム・ブロンマ空港",
+     "intlRank": 529
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "STR",
+   "ja": "シュトゥットガルト",
+   "country": "DE",
+   "countryJa": "ドイツ",
+   "airports": [
+    {
+     "code": "STR",
+     "ja": "シュトゥットガルト空港",
+     "intlRank": 80
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SXM",
+   "ja": "シント・マールテン",
+   "country": "SX",
+   "countryJa": "シント・マールテン",
+   "airports": [
+    {
+     "code": "SXM",
+     "ja": "プリンセス・ジュリアナ国際空港",
+     "intlRank": 144
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "SYD",
+   "ja": "シドニー",
+   "country": "AU",
+   "countryJa": "オーストラリア",
+   "airports": [
+    {
+     "code": "SYD",
+     "ja": "シドニー国際空港",
+     "intlRank": 96
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "TAO",
+   "ja": "青島",
+   "country": "CN",
+   "countryJa": "中国",
+   "airports": [
+    {
+     "code": "TAO",
+     "ja": "青島膠東国際空港",
+     "intlRank": 359
+    }
+   ],
+   "from": [
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "TLV",
+   "ja": "テルアビブ",
+   "country": "IL",
+   "countryJa": "イスラエル",
+   "airports": [
+    {
+     "code": "TLV",
+     "ja": "ベン・グリオン国際空港",
+     "intlRank": 36
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "TPE",
+   "ja": "台北",
+   "country": "TW",
+   "countryJa": "台湾",
+   "airports": [
+    {
+     "code": "TPE",
+     "ja": "台湾桃園国際空港",
+     "intlRank": 23
+    },
+    {
+     "code": "TSA",
+     "ja": "台北松山空港",
+     "intlRank": 314
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "TUN",
+   "ja": "チュニス",
+   "country": "TN",
+   "countryJa": "チュニジア",
+   "airports": [
+    {
+     "code": "TUN",
+     "ja": "チュニス・カルタゴ国際空港",
+     "intlRank": 126
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "VCE",
+   "ja": "ヴェネツィア",
+   "country": "IT",
+   "countryJa": "イタリア",
+   "airports": [
+    {
+     "code": "VCE",
+     "ja": "ヴェネツィア・マルコ・ポーロ空港",
+     "intlRank": 100
+    },
+    {
+     "code": "TSF",
+     "ja": "トレヴィーゾ空港",
+     "intlRank": 543
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "VIE",
+   "ja": "ウィーン",
+   "country": "AT",
+   "countryJa": "オーストリア",
+   "airports": [
+    {
+     "code": "VIE",
+     "ja": "ウィーン国際空港",
+     "intlRank": 12
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "WAS",
+   "ja": "ワシントンD.C.",
+   "country": "US",
+   "countryJa": "アメリカ",
+   "airports": [
+    {
+     "code": "IAD",
+     "ja": "ワシントン・ダレス国際空港",
+     "intlRank": 84
+    },
+    {
+     "code": "BWI",
+     "ja": "ボルチモア・ワシントン国際空港",
+     "intlRank": 325
+    },
+    {
+     "code": "DCA",
+     "ja": "ロナルド・レーガン・ワシントン・ナショナル空港",
+     "intlRank": 365
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "WAW",
+   "ja": "ワルシャワ",
+   "country": "PL",
+   "countryJa": "ポーランド",
+   "airports": [
+    {
+     "code": "WAW",
+     "ja": "ワルシャワ・ショパン空港",
+     "intlRank": 29
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "YMQ",
+   "ja": "モントリオール",
+   "country": "CA",
+   "countryJa": "カナダ",
+   "airports": [
+    {
+     "code": "YUL",
+     "ja": "モントリオール・ピエール・エリオット・トルドー国際空港",
+     "intlRank": 55
+    }
+   ],
+   "from": [
+    "optd-top"
+   ]
+  },
+  {
+   "cityCode": "YTO",
+   "ja": "トロント",
+   "country": "CA",
+   "countryJa": "カナダ",
+   "airports": [
+    {
+     "code": "YYZ",
+     "ja": "トロント・ピアソン国際空港",
+     "intlRank": 10
+    },
+    {
+     "code": "YTZ",
+     "ja": "ビリー・ビショップ・トロント・シティー空港",
+     "intlRank": 262
+    },
+    {
+     "code": "YHM",
+     "ja": "ハミルトン・ジョン・C・マンロ国際空港",
+     "intlRank": 949
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "YVR",
+   "ja": "バンクーバー",
+   "country": "CA",
+   "countryJa": "カナダ",
+   "airports": [
+    {
+     "code": "YVR",
+     "ja": "バンクーバー国際空港",
+     "intlRank": 66
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "YYC",
+   "ja": "カルガリー",
+   "country": "CA",
+   "countryJa": "カナダ",
+   "airports": [
+    {
+     "code": "YYC",
+     "ja": "カルガリー国際空港",
+     "intlRank": 119
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
+   "cityCode": "ZRH",
+   "ja": "チューリッヒ",
+   "country": "CH",
+   "countryJa": "スイス",
+   "airports": [
+    {
+     "code": "ZRH",
+     "ja": "チューリッヒ空港",
+     "intlRank": 11
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  }
+ ],
+ "missing": [
+  "CGN（都市名が決まらない）",
+  "PMI（都市名が決まらない）",
+  "SAO（都市名が決まらない）",
+  "TCI（都市名が決まらない）"
+ ]
+}

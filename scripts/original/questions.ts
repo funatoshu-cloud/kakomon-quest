@@ -347,19 +347,44 @@ function codes(): Draft[] {
   const ref = `${oa.name}（${oa.url}）、${optd.name}（${optd.url}）、${wdSrc.name}`;
   const drafts: Draft[] = [];
 
+  // 使うのは主要都市の表（content/original/tables/cities-major.json）にある都市と空港だけ
+  const M = JSON.parse(readFileSync(join(root, 'content/original/tables/cities-major.json'), 'utf8')) as {
+    cities: {
+      cityCode: string;
+      ja: string;
+      country: string;
+      countryJa: string;
+      airports: { code: string; ja: string }[];
+    }[];
+  };
+  const majorCity = (cc: string) => {
+    const c = M.cities.find((x) => x.cityCode === cc);
+    if (!c) throw new Error(`主要都市の表にない都市: ${cc}`);
+    return c;
+  };
+  const airportsOfCity = (cc: string) => majorCity(cc).airports.map((a) => a.code);
   const airport = (code: string) => {
     const a = C.airport(code);
     if (!a.ourAirports?.scheduled) throw new Error(`${code}: 定期便のある空港でない`);
     const optdA = a.optd.find((p) => p.type.includes('A'));
     if (!optdA) throw new Error(`${code}: OpenTravelData に空港がない`);
     if (optdA.country !== a.ourAirports.country) throw new Error(`${code}: 国が食い違う`);
-    if (!a.ja || a.jaCity.length === 0) throw new Error(`${code}: 日本語名がない`);
-    return { ...a, country: a.ourAirports.country, cityCodes: optdA.cities };
+    const cityCodes = M.cities.filter((c) => c.airports.some((x) => x.code === code)).map((c) => c.cityCode);
+    const home = cityCodes.includes(optdA.cities[0] as string) ? optdA.cities[0] : cityCodes[0];
+    if (!home) throw new Error(`主要都市の表にない空港: ${code}`);
+    const city = majorCity(home as string);
+    return {
+      code,
+      ja: city.airports.find((x) => x.code === code)?.ja as string,
+      country: a.ourAirports.country,
+      city: city.ja,
+      jaCountry: city.countryJa,
+      cityCodes,
+    };
   };
   const place = (code: string) => {
     const a = airport(code);
-    const city = cityName(code);
-    return a.jaCountry && a.jaCountry !== city ? `${city}、${a.jaCountry}` : city;
+    return a.jaCountry !== a.city ? `${a.city}、${a.jaCountry}` : a.city;
   };
   const cityCodeNote = (code: string) => {
     const cs = airport(code).cityCodes;
@@ -373,11 +398,7 @@ function codes(): Draft[] {
     OneWorld: 'ワンワールド',
     Skyteam: 'スカイチーム',
   };
-  const cityName = (code: string, prefer?: string) => {
-    const a = airport(code);
-    const name = prefer && a.jaCity.includes(prefer) ? prefer : a.jaCity[0];
-    return name as string;
-  };
+  const cityName = (code: string) => airport(code).city;
 
   // 空港コード → 都市
   const codeToCity = (code: string, others: string[]) => {
@@ -418,7 +439,7 @@ function codes(): Draft[] {
       why:
         zrh.country === cc
           ? `ZRH は${zrh.ja}（${COUNTRY[cc]}）。スイスにはほかに GVA（${airport('GVA').ja}）がある。`
-          : `ZRH は${COUNTRY[cc]}ではなく、スイスの${zrh.jaCity[0]}にある。${COUNTRY[cc]}の空港の例: ${EXAMPLE[cc]}（${airport(EXAMPLE[cc] as string).ja}）。`,
+          : `ZRH は${COUNTRY[cc]}ではなく、スイスの${zrh.city}にある。${COUNTRY[cc]}の空港の例: ${EXAMPLE[cc]}（${airport(EXAMPLE[cc] as string).ja}）。`,
     })),
     keyPoint: `ZRH はスイスの${zrh.ja}。`,
     reference: ref,
@@ -447,9 +468,8 @@ function codes(): Draft[] {
   cityToCode('DOH', ['AUH', 'DXB', 'BAH']);
 
   // 都市コード CHI に属する空港の組合せ
-  const chi = C.airportsOfCity('CHI');
-  if (C.cityCode('CHI').length === 0 || chi.includes('CHI'))
-    throw new Error('CHI は空港コードと異なる都市コード');
+  const chi = airportsOfCity('CHI');
+  if (chi.includes('CHI')) throw new Error('CHI は空港コードと異なる都市コード');
   const combos: [string, string][] = [
     ['ORD', 'MDW'],
     ['ORD', 'IAH'],
@@ -475,17 +495,16 @@ function codes(): Draft[] {
   });
 
   // 都市コード WAS → 都市
-  const was = C.airportsOfCity('WAS');
-  if (C.cityCode('WAS').length === 0 || was.includes('WAS'))
-    throw new Error('WAS は空港コードと異なる都市コード');
+  const was = airportsOfCity('WAS');
+  if (was.includes('WAS')) throw new Error('WAS は空港コードと異なる都市コード');
   const cityOpts: [string, string, string][] = [
     ['dc', 'ワシントンD.C.', 'WAS'],
-    ['bal', 'ボルティモア', 'BWI'],
+    ['bos', 'ボストン', 'BOS'],
     ['phl', 'フィラデルフィア', 'PHL'],
     ['nyc', 'ニューヨーク', 'NYC'],
   ];
-  for (const [, , cc] of cityOpts)
-    if (C.cityCode(cc).length === 0) throw new Error(`都市コードがない: ${cc}`);
+  for (const [, name, cc] of cityOpts)
+    if (majorCity(cc).ja !== name) throw new Error(`都市名が表と違う: ${cc} ${name}`);
   drafts.push({
     id: 'code-city-was-city',
     category: 'kaigai.practice',
@@ -498,7 +517,7 @@ function codes(): Draft[] {
         cc === 'WAS'
           ? `WAS はワシントンD.C. の都市コード（${was.join('、')} が属する）。`
           : (() => {
-              const aps = C.airportsOfCity(cc);
+              const aps = airportsOfCity(cc);
               const alsoWas = aps.filter((x) => was.includes(x));
               return `${name}の都市コードは ${cc}（${
                 aps.length === 1 && aps[0] === cc ? '空港コードと同じ' : `${aps.join('、')} が属する`

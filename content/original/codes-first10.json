@@ -270,7 +270,7 @@
       ],
       "points": 2,
       "explanation": {
-        "keyPoint": "都市コード CHI（シカゴ）には MDW と ORD が属する。",
+        "keyPoint": "都市コード CHI（シカゴ）には ORD と MDW が属する。",
         "perOption": {
           "a": "誤り。ORD はシカゴ・オヘア国際空港（都市コードは CHI）、IAH はジョージ・ブッシュ・インターコンチネンタル空港（都市コードは HOU）。",
           "b": "誤り。MDW はシカゴ・ミッドウェー国際空港（都市コードは CHI）、IAD はワシントン・ダレス国際空港（都市コードは WAS）。",
@@ -310,7 +310,7 @@
         },
         {
           "id": "d",
-          "text": "ボルティモア"
+          "text": "ボストン"
         }
       ],
       "answer": [
@@ -320,10 +320,10 @@
       "explanation": {
         "keyPoint": "WAS はワシントンD.C. の都市コード。IAD（ダレス）と DCA（レーガン・ナショナル）が属する。",
         "perOption": {
-          "a": "誤り。フィラデルフィアの都市コードは PHL（PHL、TTN が属する）。",
-          "b": "該当する。WAS はワシントンD.C. の都市コード（BWI、DCA、IAD が属する）。",
-          "c": "誤り。ニューヨークの都市コードは NYC（EWR、JFK、LGA、NYS、SWF が属する）。",
-          "d": "誤り。ボルティモアの都市コードは BWI（空港コードと同じ）。BWI は WAS にも属する。"
+          "a": "誤り。フィラデルフィアの都市コードは PHL（空港コードと同じ）。",
+          "b": "該当する。WAS はワシントンD.C. の都市コード（IAD、BWI、DCA が属する）。",
+          "c": "誤り。ニューヨークの都市コードは NYC（JFK、EWR、LGA が属する）。",
+          "d": "誤り。ボストンの都市コードは BOS（空港コードと同じ）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -370,7 +370,7 @@
         "perOption": {
           "a": "誤り。ロナルド・レーガン・ワシントン・ナショナル空港の空港コードは DCA。都市コードは WAS。",
           "b": "該当する。ワシントン・ダレス国際空港の空港コードは IAD。都市コードは WAS。",
-          "c": "誤り。ボルチモア・ワシントン国際空港の空港コードは BWI。都市コードは WAS、BWI。",
+          "c": "誤り。ボルチモア・ワシントン国際空港の空港コードは BWI。都市コードは WAS。",
           "d": "誤り。ジョージ・ブッシュ・インターコンチネンタル空港の空港コードは IAH。都市コードは HOU。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",

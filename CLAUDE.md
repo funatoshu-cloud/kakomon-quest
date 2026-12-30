@@ -27,6 +27,7 @@
 - 公開データは取得してよい。出典 URL、取得日、ライセンスを記録する。
 - 公開データから作る自作問題は `content/original/`（コミットする）。ID は `geo-` / `code-` で始める。正解は照合表から計算し、別解がないことを検査する。本人が確認するまで `needs_review`。確認したら `content/original/checked.json` に日付を書いて作り直す。
   - 照合表を作る: `npx tsx scripts/original/tables.ts`（入力は `content/private/public/raw/`）
+  - 主要都市の表を作る: `npx tsx scripts/original/past-codes.ts` → `npx tsx scripts/original/fetch-wikidata.ts` → `npx tsx scripts/original/cities.ts`（コード問題はこの表の都市と空港だけを使う）
   - 問題を作る: `npx tsx scripts/original/questions.ts`
   - 照合用ページ: `npx tsx scripts/review.ts content/original/<name>.json`
 - 生成問題の ID は `gen.<生成器ID>.v<版>.<種>`。DB の questions には保存しない。

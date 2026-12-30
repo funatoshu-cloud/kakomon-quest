@@ -1,8 +1,9 @@
 // 公開データから作った自作問題のテスト。
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { pastCodes } from '../../scripts/original/past-codes';
 import { finish, type Draft } from '../../scripts/original/questions';
 import { checkOriginal } from '../../scripts/validate-original';
 
@@ -58,5 +59,56 @@ describe('checkOriginal（content/original の検査）', () => {
       'a.json: sample-x: 出題する自作問題は source.checkedAt が必須',
       'checked.json: 問題がない: geo-nothing',
     ]);
+  });
+});
+
+describe('主要都市の表（content/original/tables/cities-major.json）', () => {
+  const t = JSON.parse(
+    readFileSync(join(__dirname, '../../content/original/tables/cities-major.json'), 'utf8'),
+  ) as {
+    cities: {
+      cityCode: string;
+      ja: string;
+      country: string;
+      countryJa: string;
+      airports: { code: string; ja: string }[];
+    }[];
+  };
+  it('日本の都市を含まず、都市コードが重複せず、名前がそろっている', () => {
+    expect(t.cities.length).toBeGreaterThan(100);
+    expect(t.cities.filter((c) => c.country === 'JP')).toEqual([]);
+    expect(new Set(t.cities.map((c) => c.cityCode)).size).toBe(t.cities.length);
+    for (const c of t.cities) {
+      expect(c.ja && c.countryJa && c.airports.length > 0 && c.airports.every((a) => a.ja)).toBe(true);
+      expect(c.ja).not.toMatch(/(特別市)$/);
+    }
+  });
+  it('コード問題に出る空港と都市は、すべて表にある', () => {
+    const bank = JSON.parse(
+      readFileSync(join(__dirname, '../../content/original/codes-first10.json'), 'utf8'),
+    ) as {
+      questions: {
+        id: string;
+        prompt: string;
+        choices: { text: string }[];
+        explanation: { perOption: Record<string, string> };
+      }[];
+    };
+    const known = new Set(t.cities.flatMap((c) => [c.cityCode, ...c.airports.map((a) => a.code)]));
+    for (const q of bank.questions.filter((x) => !x.id.startsWith('code-airline-'))) {
+      const text = [
+        q.prompt,
+        ...q.choices.map((c) => c.text),
+        ...Object.values(q.explanation.perOption),
+      ].join(' ');
+      for (const code of text.match(/\b[A-Z]{3}\b/g) ?? []) expect(known, `${q.id}: ${code}`).toContain(code);
+    }
+  });
+});
+
+describe('pastCodes（過去問のコード）', () => {
+  it('かっこと区切りの間の3文字だけを数え、運賃用語は数えない', () => {
+    const m = pastCodes(['リマ（LIM）に行く', 'TOKYO(TYO) − LAX/SFO、SEA', 'NUC と ROE（ROE）', 'ABC Stadium']);
+    expect([...m.keys()].sort()).toEqual(['LAX', 'LIM', 'SEA', 'SFO', 'TYO']);
   });
 });
