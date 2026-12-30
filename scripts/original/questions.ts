@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { questionBankSchema, type Question } from '../../src/content/schema';
+import { rngFrom, seedOf, shuffled } from '../../src/domain/random';
 import { tables } from './tables';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -63,23 +64,32 @@ export interface Draft {
   source: { url: string; retrievedAt: string };
 }
 
-export function finish(d: Draft, checked: Record<string, string>): Question {
-  const answer = d.choices.filter((c) => c.ok).map((c) => c.id);
-  if (answer.length !== 1) throw new Error(`${d.id}: 正解がちょうど1つでない（${answer.length}）`);
+/** target: 正解を置く位置（問題集の中で正解の位置が偏らないように main で割り当てる） */
+export function finish(d: Draft, checked: Record<string, string>, target?: number): Question {
+  const okCount = d.choices.filter((c) => c.ok).length;
+  if (okCount !== 1) throw new Error(`${d.id}: 正解がちょうど1つでない（${okCount}）`);
+  // 初めて見るときは並びがそのまま出るので、作るときに並べ替える（問題 ID を種にして毎回同じ並び）。
+  // 選択肢 ID は a〜d にして、ID から正解がわからないようにする。
+  let order = shuffled(d.choices, rngFrom(seedOf(d.id)));
+  if (target !== undefined) {
+    const right = order.find((c) => c.ok) as (typeof order)[number];
+    order = order.filter((c) => !c.ok);
+    order.splice(Math.min(target, order.length), 0, right);
+  }
+  const choices = order.map((c, i) => ({ ...c, id: 'abcdefgh'[i] as string }));
+  const answer = choices.filter((c) => c.ok).map((c) => c.id);
   const checkedAt = checked[d.id];
   return {
     id: d.id,
     format: 'single',
     category: d.category,
     prompt: d.prompt,
-    choices: d.choices.map(({ id, text }) => ({ id, text })),
+    choices: choices.map(({ id, text }) => ({ id, text })),
     answer,
     points: 2,
     explanation: {
       keyPoint: d.keyPoint,
-      perOption: Object.fromEntries(
-        d.choices.map((c) => [c.id, `${c.ok ? '該当する。' : '誤り。'}${c.why}`]),
-      ),
+      perOption: Object.fromEntries(choices.map((c) => [c.id, `${c.ok ? '該当する。' : '誤り。'}${c.why}`])),
       reference: d.reference,
       status: 'draft',
     },
@@ -116,6 +126,36 @@ function geo(): Draft[] {
   const pref = `${P.source.name}（${P.source.url}）`;
   const jp = (ps: string[]) => ps.join('・');
   const drafts: Draft[] = [];
+  const shortName = (n: string) =>
+    q(
+      n
+        .replace(/[‐-].*$/, '')
+        .replace(/（.*）$/, '')
+        .replace(/[ \u3000].*$/, ''),
+    );
+  /** その県について覚えておくとよいこと（世界遺産と国立公園）。except は説明中の資産・公園 */
+  const prefFacts = (p: string, except: string[] = []) => {
+    const ws = W.sites
+      .filter((x) => x.prefectures.includes(p) && !except.includes(x.name))
+      .map((x) => shortName(x.name));
+    const ps = P.parks
+      .filter((x) => x.prefectures.includes(p) && !except.includes(x.name))
+      .map((x) => x.name);
+    const list = (xs: string[]) => (xs.length > 3 ? `${xs.slice(0, 3).join('、')}など` : xs.join('、'));
+    if (!ws.length && !ps.length) return `${p}には世界遺産も国立公園もない。`;
+    const w = ws.length ? `${p}の世界遺産は${list(ws)}。` : `${p}に世界遺産はない。`;
+    const n = ps.length ? `国立公園は${list(ps)}。` : '国立公園はない。';
+    return w + n;
+  };
+  /** 同じ県にあるほかの世界遺産 */
+  const neighbours = (s: (typeof W.sites)[number]) => {
+    const others = W.sites
+      .filter((x) => x.name !== s.name && x.prefectures.some((p) => s.prefectures.includes(p)))
+      .map((x) => shortName(x.name));
+    return others.length
+      ? `同じ都道府県にはほかに${others.slice(0, 3).join('、')}${others.length > 3 ? 'など' : ''}がある。`
+      : '';
+  };
 
   // 名所 → 県（世界遺産）
   const sitePref = (key: string, name: string, others: string[]) => {
@@ -132,8 +172,8 @@ function geo(): Draft[] {
         text: p,
         ok: s.prefectures.includes(p),
         why: s.prefectures.includes(p)
-          ? `${q(s.name)}は${p}にあり、${s.year}年に世界${s.type}遺産に記載された。`
-          : `${q(s.name)}は${p}ではなく${answerPref}にある。`,
+          ? `${q(s.name)}は${p}にあり、${s.year}年に世界${s.type}遺産に記載された。${neighbours(s)}`
+          : `${q(s.name)}は${p}ではなく${answerPref}にある。${prefFacts(p)}`,
       })),
       keyPoint: `${q(s.name)}は${answerPref}（${s.year}年記載、${s.type}遺産）。`,
       reference: wref,
@@ -162,7 +202,7 @@ function geo(): Draft[] {
           id: `s${i + 1}`,
           text: s.name,
           ok: test(s),
-          why: `${q(s.name)}は${jp(s.prefectures)}にあり、${s.year}年に世界${s.type}遺産に記載された。`,
+          why: `${q(s.name)}は${jp(s.prefectures)}にあり、${s.year}年に世界${s.type}遺産に記載された。${neighbours(s)}`,
         };
       }),
       keyPoint,
@@ -230,7 +270,13 @@ function geo(): Draft[] {
           ok: same(p.prefectures, ps),
           why: same(p.prefectures, ps)
             ? `${p.name}は${jp(p.prefectures)}${p.prefectures.length === 1 ? 'にある' : 'にまたがる'}（${p.designated.slice(0, 4)}年指定）。`
-            : `${p.name}は${jp(p.prefectures)}にある。${owner ? `${jp(ps)}にまたがるのは${owner.name}。` : ''}`,
+            : `${p.name}は${jp(p.prefectures)}にある。${
+                owner
+                  ? `${jp(ps)}にまたがるのは${owner.name}。`
+                  : ps.length === 1
+                    ? prefFacts(ps[0] as string, [p.name])
+                    : ''
+              }`,
         };
       }),
       keyPoint,
@@ -310,6 +356,23 @@ function codes(): Draft[] {
     if (!a.ja || a.jaCity.length === 0) throw new Error(`${code}: 日本語名がない`);
     return { ...a, country: a.ourAirports.country, cityCodes: optdA.cities };
   };
+  const place = (code: string) => {
+    const a = airport(code);
+    const city = cityName(code);
+    return a.jaCountry && a.jaCountry !== city ? `${city}、${a.jaCountry}` : city;
+  };
+  const cityCodeNote = (code: string) => {
+    const cs = airport(code).cityCodes;
+    if (cs.length === 0) return '';
+    return cs.length === 1 && cs[0] === code
+      ? '都市コードは空港コードと同じ。'
+      : `都市コードは ${cs.join('、')}。`;
+  };
+  const ALLIANCE: Record<string, string> = {
+    'Star Alliance': 'スターアライアンス',
+    OneWorld: 'ワンワールド',
+    Skyteam: 'スカイチーム',
+  };
   const cityName = (code: string, prefer?: string) => {
     const a = airport(code);
     const name = prefer && a.jaCity.includes(prefer) ? prefer : a.jaCity[0];
@@ -327,7 +390,7 @@ function codes(): Draft[] {
         id: c.toLowerCase(),
         text: cityName(c),
         ok: c === code,
-        why: `${cityName(c)}の空港は ${c}（${airport(c).ja}）。`,
+        why: `${cityName(c)}（${airport(c).jaCountry}）の空港は ${c}（${airport(c).ja}）。`,
       })),
       keyPoint: `${code} は${airport(code).ja}（${cityName(code)}）。`,
       reference: ref,
@@ -339,6 +402,10 @@ function codes(): Draft[] {
 
   // 空港コード → 国
   const COUNTRY: Record<string, string> = { CH: 'スイス', DE: 'ドイツ', AT: 'オーストリア', FR: 'フランス' };
+  const EXAMPLE: Record<string, string> = { DE: 'FRA', AT: 'VIE', FR: 'CDG' };
+  for (const [cc, code] of Object.entries(EXAMPLE)) {
+    if (airport(code).country !== cc) throw new Error(`${code} は ${cc} の空港でない`);
+  }
   const zrh = airport('ZRH');
   drafts.push({
     id: 'code-airport-zrh-country',
@@ -350,8 +417,8 @@ function codes(): Draft[] {
       ok: zrh.country === cc,
       why:
         zrh.country === cc
-          ? `ZRH は${zrh.ja}（${COUNTRY[cc]}）。`
-          : `ZRH は${COUNTRY[cc]}ではなく、スイスの${zrh.jaCity[0]}にある。`,
+          ? `ZRH は${zrh.ja}（${COUNTRY[cc]}）。スイスにはほかに GVA（${airport('GVA').ja}）がある。`
+          : `ZRH は${COUNTRY[cc]}ではなく、スイスの${zrh.jaCity[0]}にある。${COUNTRY[cc]}の空港の例: ${EXAMPLE[cc]}（${airport(EXAMPLE[cc] as string).ja}）。`,
     })),
     keyPoint: `ZRH はスイスの${zrh.ja}。`,
     reference: ref,
@@ -369,7 +436,7 @@ function codes(): Draft[] {
         id: c.toLowerCase(),
         text: c,
         ok: c === code,
-        why: `${c} は${airport(c).ja}（${cityName(c)}）。`,
+        why: `${c} は${airport(c).ja}（${place(c)}）。`,
       })),
       keyPoint: `${name}の空港は ${code}（${airport(code).ja}）。`,
       reference: ref,
@@ -386,7 +453,7 @@ function codes(): Draft[] {
   const combos: [string, string][] = [
     ['ORD', 'MDW'],
     ['ORD', 'IAH'],
-    ['MDW', 'DFW'],
+    ['MDW', 'IAD'],
     ['IAH', 'HOU'],
   ];
   drafts.push({
@@ -397,7 +464,10 @@ function codes(): Draft[] {
       id: `c${i + 1}`,
       text: `${a} と ${b}`,
       ok: chi.includes(a) && chi.includes(b),
-      why: `${a} は${airport(a).ja}、${b} は${airport(b).ja}。`,
+      why: `${a} は${airport(a).ja}（${cityCodeNote(a)}）、${b} は${airport(b).ja}（${cityCodeNote(b)}）。`.replace(
+        /。）/g,
+        '）',
+      ),
     })),
     keyPoint: `都市コード CHI（シカゴ）には ${chi.filter((c) => ['ORD', 'MDW'].includes(c)).join(' と ')} が属する。`,
     reference: ref,
@@ -426,8 +496,14 @@ function codes(): Draft[] {
       ok: cc === 'WAS',
       why:
         cc === 'WAS'
-          ? `WAS はワシントンD.C. の都市コード（${was.filter((c) => ['IAD', 'DCA'].includes(c)).join('、')} などが属する）。`
-          : `${name}の都市コードは ${cc}。`,
+          ? `WAS はワシントンD.C. の都市コード（${was.join('、')} が属する）。`
+          : (() => {
+              const aps = C.airportsOfCity(cc);
+              const alsoWas = aps.filter((x) => was.includes(x));
+              return `${name}の都市コードは ${cc}（${
+                aps.length === 1 && aps[0] === cc ? '空港コードと同じ' : `${aps.join('、')} が属する`
+              }）。${alsoWas.length ? `${alsoWas.join('、')} は WAS にも属する。` : ''}`;
+            })(),
     })),
     keyPoint: 'WAS はワシントンD.C. の都市コード。IAD（ダレス）と DCA（レーガン・ナショナル）が属する。',
     reference: ref,
@@ -444,7 +520,7 @@ function codes(): Draft[] {
       id: c.toLowerCase(),
       text: airport(c).ja as string,
       ok: c === 'IAD',
-      why: `${airport(c).ja}の空港コードは ${c}。`,
+      why: `${airport(c).ja}の空港コードは ${c}。${cityCodeNote(c)}`,
     })),
     keyPoint: 'IAD はワシントン・ダレス国際空港。DCA はレーガン・ナショナル空港。',
     reference: ref,
@@ -459,6 +535,13 @@ function codes(): Draft[] {
     const w = a.wikidata.find((x) => x.en === en || x.en.startsWith(en));
     if (!w) throw new Error(`${code}: Wikidata に ${en} がない`);
     return w.ja;
+  };
+  /** 航空会社の国とアライアンス */
+  const airlineNote = (code: string, en: string) => {
+    const a = C.airline(code);
+    const w = a.wikidata.find((x) => x.en === en || x.en.startsWith(en));
+    const al = a.active.find((x) => x.name === en)?.alliance ?? '';
+    return `${w?.country ?? ''}、${al ? (ALLIANCE[al] ?? al) : 'アライアンス非加盟'}`;
   };
   const AIRLINES: Record<string, string> = {
     LH: 'Lufthansa',
@@ -478,7 +561,7 @@ function codes(): Draft[] {
       id: c.toLowerCase(),
       text: airline(c, AIRLINES[c] as string),
       ok: c === 'LH',
-      why: `${airline(c, AIRLINES[c] as string)}のコードは ${c}。`,
+      why: `${airline(c, AIRLINES[c] as string)}（${airlineNote(c, AIRLINES[c] as string)}）のコードは ${c}。`,
     })),
     keyPoint: `LH は${airline('LH', 'Lufthansa')}。`,
     reference: ref,
@@ -492,7 +575,7 @@ function codes(): Draft[] {
       id: c.toLowerCase(),
       text: c,
       ok: c === 'QR',
-      why: `${c} は${airline(c, AIRLINES[c] as string)}。`,
+      why: `${c} は${airline(c, AIRLINES[c] as string)}（${airlineNote(c, AIRLINES[c] as string)}）。`,
     })),
     keyPoint: `QR は${airline('QR', 'Qatar Airways')}。EK はエミレーツ航空、EY はエティハド航空。`,
     reference: ref,
@@ -510,7 +593,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ['geo-first10', geo()],
     ['codes-first10', codes()],
   ] as const) {
-    const bank = questionBankSchema.parse({ version: 1, questions: drafts.map((d) => finish(d, checked)) });
+    // 正解の位置を a〜d に均等に割り振る（並びは問題集の名前を種にして毎回同じ）
+    const targets = shuffled(
+      drafts.map((_, i) => i % 4),
+      rngFrom(seedOf(name)),
+    );
+    const bank = questionBankSchema.parse({
+      version: 1,
+      questions: drafts.map((d, i) => finish(d, checked, targets[i])),
+    });
     writeFileSync(join(outDir, `${name}.json`), JSON.stringify(bank, null, 2) + '\n');
     const active = bank.questions.filter((q) => q.status === 'active').length;
     console.log(

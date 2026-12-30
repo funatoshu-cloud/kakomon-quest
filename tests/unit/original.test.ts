@@ -25,12 +25,18 @@ describe('finish（自作問題の組み立て）', () => {
     expect(finish(draft([true, false, false, false]), {}).status).toBe('needs_review');
     const q = finish(draft([true, false, false, false]), { 'geo-test-pref': '2026-12-31' });
     expect(q).toMatchObject({ status: 'active', source: { checkedAt: '2026-12-31', kind: 'original' } });
-    expect(q.explanation.perOption).toEqual({
-      c0: '該当する。理由0',
-      c1: '誤り。理由1',
-      c2: '誤り。理由2',
-      c3: '誤り。理由3',
-    });
+    // 選択肢 ID は a〜d に振り直し、理由は選択肢についていく
+    expect(q.choices.map((c) => c.id)).toEqual(['a', 'b', 'c', 'd']);
+    for (const c of q.choices) {
+      const n = c.text.replace('選択肢', '');
+      expect(q.explanation.perOption[c.id]).toBe(`${n === '0' ? '該当する。' : '誤り。'}理由${n}`);
+    }
+    expect(q.choices.find((c) => c.id === q.answer[0])?.text).toBe('選択肢0');
+  });
+  it('target の位置に正解を置く', () => {
+    for (const t of [0, 1, 2, 3]) {
+      expect(finish(draft([true, false, false, false]), {}, t).answer).toEqual(['abcd'[t]]);
+    }
   });
 });
 

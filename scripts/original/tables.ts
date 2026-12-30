@@ -176,6 +176,8 @@ function codes() {
       code: r[li('2char_code')] as string,
       name: r[li('name')] as string,
       icao: r[li('3char_code')] as string,
+      /** 加盟しているアライアンス（Member のときだけ） */
+      alliance: r[li('alliance_status')] === 'Member' ? (r[li('alliance_code')] as string) : '',
     }));
 
   const wdAirports = wd('wikidata-airports.json');
@@ -217,6 +219,7 @@ function codes() {
         optd: optd.get(code) ?? [],
         ja: jaAirport(code),
         jaCity: jaCity(code),
+        jaCountry: wdAirports.find((x) => x.code?.value === code && x.countryLabel)?.countryLabel?.value,
       };
     },
     cityCode(code: string) {

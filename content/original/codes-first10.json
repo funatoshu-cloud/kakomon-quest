@@ -9,33 +9,33 @@
       "prompt": "空港コード「LIS」の空港がある都市はどれか。",
       "choices": [
         {
-          "id": "lis",
-          "text": "リスボン"
-        },
-        {
-          "id": "mad",
-          "text": "マドリード"
-        },
-        {
-          "id": "opo",
+          "id": "a",
           "text": "ポルト"
         },
         {
-          "id": "bcn",
+          "id": "b",
+          "text": "リスボン"
+        },
+        {
+          "id": "c",
           "text": "バルセロナ"
+        },
+        {
+          "id": "d",
+          "text": "マドリード"
         }
       ],
       "answer": [
-        "lis"
+        "b"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "LIS はウンベルト・デルガード空港（リスボン）。",
         "perOption": {
-          "lis": "該当する。リスボンの空港は LIS（ウンベルト・デルガード空港）。",
-          "mad": "誤り。マドリードの空港は MAD（アドルフォ・スアレス・マドリード＝バラハス空港）。",
-          "opo": "誤り。ポルトの空港は OPO（フランシスコ・サ・カルネイロ空港）。",
-          "bcn": "誤り。バルセロナの空港は BCN（バルセロナ＝エル・プラット空港）。"
+          "a": "誤り。ポルト（ポルトガル）の空港は OPO（フランシスコ・サ・カルネイロ空港）。",
+          "b": "該当する。リスボン（ポルトガル）の空港は LIS（ウンベルト・デルガード空港）。",
+          "c": "誤り。バルセロナ（スペイン）の空港は BCN（バルセロナ＝エル・プラット空港）。",
+          "d": "誤り。マドリード（スペイン）の空港は MAD（アドルフォ・スアレス・マドリード＝バラハス空港）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -57,33 +57,33 @@
       "prompt": "空港コード「YVR」の空港がある都市はどれか。",
       "choices": [
         {
-          "id": "yvr",
+          "id": "a",
           "text": "バンクーバー"
         },
         {
-          "id": "yyc",
-          "text": "カルガリー"
-        },
-        {
-          "id": "yyz",
+          "id": "b",
           "text": "トロント"
         },
         {
-          "id": "yul",
+          "id": "c",
           "text": "モントリオール"
+        },
+        {
+          "id": "d",
+          "text": "カルガリー"
         }
       ],
       "answer": [
-        "yvr"
+        "a"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "YVR はバンクーバー国際空港（バンクーバー）。",
         "perOption": {
-          "yvr": "該当する。バンクーバーの空港は YVR（バンクーバー国際空港）。",
-          "yyc": "誤り。カルガリーの空港は YYC（カルガリー国際空港）。",
-          "yyz": "誤り。トロントの空港は YYZ（トロント・ピアソン国際空港）。",
-          "yul": "誤り。モントリオールの空港は YUL（モントリオール・ピエール・エリオット・トルドー国際空港）。"
+          "a": "該当する。バンクーバー（カナダ）の空港は YVR（バンクーバー国際空港）。",
+          "b": "誤り。トロント（カナダ）の空港は YYZ（トロント・ピアソン国際空港）。",
+          "c": "誤り。モントリオール（カナダ）の空港は YUL（モントリオール・ピエール・エリオット・トルドー国際空港）。",
+          "d": "誤り。カルガリー（カナダ）の空港は YYC（カルガリー国際空港）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -105,33 +105,33 @@
       "prompt": "空港コード「ZRH」の空港がある国はどれか。",
       "choices": [
         {
-          "id": "ch",
+          "id": "a",
           "text": "スイス"
         },
         {
-          "id": "de",
-          "text": "ドイツ"
-        },
-        {
-          "id": "at",
+          "id": "b",
           "text": "オーストリア"
         },
         {
-          "id": "fr",
+          "id": "c",
+          "text": "ドイツ"
+        },
+        {
+          "id": "d",
           "text": "フランス"
         }
       ],
       "answer": [
-        "ch"
+        "a"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "ZRH はスイスのチューリッヒ空港。",
         "perOption": {
-          "ch": "該当する。ZRH はチューリッヒ空港（スイス）。",
-          "de": "誤り。ZRH はドイツではなく、スイスのチューリッヒにある。",
-          "at": "誤り。ZRH はオーストリアではなく、スイスのチューリッヒにある。",
-          "fr": "誤り。ZRH はフランスではなく、スイスのチューリッヒにある。"
+          "a": "該当する。ZRH はチューリッヒ空港（スイス）。スイスにはほかに GVA（ジュネーブ空港）がある。",
+          "b": "誤り。ZRH はオーストリアではなく、スイスのチューリッヒにある。オーストリアの空港の例: VIE（ウィーン国際空港）。",
+          "c": "誤り。ZRH はドイツではなく、スイスのチューリッヒにある。ドイツの空港の例: FRA（フランクフルト空港）。",
+          "d": "誤り。ZRH はフランスではなく、スイスのチューリッヒにある。フランスの空港の例: CDG（パリ＝シャルル・ド・ゴール空港）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -153,33 +153,33 @@
       "prompt": "アテネの空港の空港コードはどれか。",
       "choices": [
         {
-          "id": "ath",
-          "text": "ATH"
-        },
-        {
-          "id": "ist",
-          "text": "IST"
-        },
-        {
-          "id": "sof",
+          "id": "a",
           "text": "SOF"
         },
         {
-          "id": "beg",
+          "id": "b",
+          "text": "IST"
+        },
+        {
+          "id": "c",
+          "text": "ATH"
+        },
+        {
+          "id": "d",
           "text": "BEG"
         }
       ],
       "answer": [
-        "ath"
+        "c"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "アテネの空港は ATH（アテネ国際空港）。",
         "perOption": {
-          "ath": "該当する。ATH はアテネ国際空港（アテネ）。",
-          "ist": "誤り。IST はイスタンブール空港（イスタンブール）。",
-          "sof": "誤り。SOF はソフィア空港（ソフィア）。",
-          "beg": "誤り。BEG はベオグラード・ニコラ・テスラ空港（ベオグラード）。"
+          "a": "誤り。SOF はソフィア空港（ソフィア、ブルガリア）。",
+          "b": "誤り。IST はイスタンブール空港（イスタンブール、トルコ）。",
+          "c": "該当する。ATH はアテネ国際空港（アテネ、ギリシャ）。",
+          "d": "誤り。BEG はベオグラード・ニコラ・テスラ空港（ベオグラード、セルビア）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -201,33 +201,33 @@
       "prompt": "ドーハの空港の空港コードはどれか。",
       "choices": [
         {
-          "id": "doh",
-          "text": "DOH"
-        },
-        {
-          "id": "auh",
+          "id": "a",
           "text": "AUH"
         },
         {
-          "id": "dxb",
-          "text": "DXB"
+          "id": "b",
+          "text": "BAH"
         },
         {
-          "id": "bah",
-          "text": "BAH"
+          "id": "c",
+          "text": "DOH"
+        },
+        {
+          "id": "d",
+          "text": "DXB"
         }
       ],
       "answer": [
-        "doh"
+        "c"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "ドーハの空港は DOH（ハマド国際空港）。",
         "perOption": {
-          "doh": "該当する。DOH はハマド国際空港（ドーハ）。",
-          "auh": "誤り。AUH はザイード国際空港（アブダビ）。",
-          "dxb": "誤り。DXB はドバイ国際空港（ドバイ）。",
-          "bah": "誤り。BAH はバーレーン国際空港（バーレーン）。"
+          "a": "誤り。AUH はザイード国際空港（アブダビ、アラブ首長国連邦）。",
+          "b": "誤り。BAH はバーレーン国際空港（バーレーン）。",
+          "c": "該当する。DOH はハマド国際空港（ドーハ、カタール）。",
+          "d": "誤り。DXB はドバイ国際空港（ドバイ、アラブ首長国連邦）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -249,33 +249,33 @@
       "prompt": "都市コード「CHI」に属する空港の組合せはどれか。",
       "choices": [
         {
-          "id": "c1",
-          "text": "ORD と MDW"
-        },
-        {
-          "id": "c2",
+          "id": "a",
           "text": "ORD と IAH"
         },
         {
-          "id": "c3",
-          "text": "MDW と DFW"
+          "id": "b",
+          "text": "MDW と IAD"
         },
         {
-          "id": "c4",
+          "id": "c",
           "text": "IAH と HOU"
+        },
+        {
+          "id": "d",
+          "text": "ORD と MDW"
         }
       ],
       "answer": [
-        "c1"
+        "d"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "都市コード CHI（シカゴ）には MDW と ORD が属する。",
         "perOption": {
-          "c1": "該当する。ORD はシカゴ・オヘア国際空港、MDW はシカゴ・ミッドウェー国際空港。",
-          "c2": "誤り。ORD はシカゴ・オヘア国際空港、IAH はジョージ・ブッシュ・インターコンチネンタル空港。",
-          "c3": "誤り。MDW はシカゴ・ミッドウェー国際空港、DFW はダラス・フォートワース国際空港。",
-          "c4": "誤り。IAH はジョージ・ブッシュ・インターコンチネンタル空港、HOU はウィリアム・P・ホビー空港。"
+          "a": "誤り。ORD はシカゴ・オヘア国際空港（都市コードは CHI）、IAH はジョージ・ブッシュ・インターコンチネンタル空港（都市コードは HOU）。",
+          "b": "誤り。MDW はシカゴ・ミッドウェー国際空港（都市コードは CHI）、IAD はワシントン・ダレス国際空港（都市コードは WAS）。",
+          "c": "誤り。IAH はジョージ・ブッシュ・インターコンチネンタル空港（都市コードは HOU）、HOU はウィリアム・P・ホビー空港（都市コードは空港コードと同じ）。",
+          "d": "該当する。ORD はシカゴ・オヘア国際空港（都市コードは CHI）、MDW はシカゴ・ミッドウェー国際空港（都市コードは CHI）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -297,33 +297,33 @@
       "prompt": "都市コード「WAS」の都市はどれか。",
       "choices": [
         {
-          "id": "dc",
-          "text": "ワシントンD.C."
-        },
-        {
-          "id": "bal",
-          "text": "ボルティモア"
-        },
-        {
-          "id": "phl",
+          "id": "a",
           "text": "フィラデルフィア"
         },
         {
-          "id": "nyc",
+          "id": "b",
+          "text": "ワシントンD.C."
+        },
+        {
+          "id": "c",
           "text": "ニューヨーク"
+        },
+        {
+          "id": "d",
+          "text": "ボルティモア"
         }
       ],
       "answer": [
-        "dc"
+        "b"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "WAS はワシントンD.C. の都市コード。IAD（ダレス）と DCA（レーガン・ナショナル）が属する。",
         "perOption": {
-          "dc": "該当する。WAS はワシントンD.C. の都市コード（DCA、IAD などが属する）。",
-          "bal": "誤り。ボルティモアの都市コードは BWI。",
-          "phl": "誤り。フィラデルフィアの都市コードは PHL。",
-          "nyc": "誤り。ニューヨークの都市コードは NYC。"
+          "a": "誤り。フィラデルフィアの都市コードは PHL（PHL、TTN が属する）。",
+          "b": "該当する。WAS はワシントンD.C. の都市コード（BWI、DCA、IAD が属する）。",
+          "c": "誤り。ニューヨークの都市コードは NYC（EWR、JFK、LGA、NYS、SWF が属する）。",
+          "d": "誤り。ボルティモアの都市コードは BWI（空港コードと同じ）。BWI は WAS にも属する。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -345,33 +345,33 @@
       "prompt": "空港コード「IAD」の空港はどれか。",
       "choices": [
         {
-          "id": "iad",
-          "text": "ワシントン・ダレス国際空港"
-        },
-        {
-          "id": "dca",
+          "id": "a",
           "text": "ロナルド・レーガン・ワシントン・ナショナル空港"
         },
         {
-          "id": "bwi",
+          "id": "b",
+          "text": "ワシントン・ダレス国際空港"
+        },
+        {
+          "id": "c",
           "text": "ボルチモア・ワシントン国際空港"
         },
         {
-          "id": "iah",
+          "id": "d",
           "text": "ジョージ・ブッシュ・インターコンチネンタル空港"
         }
       ],
       "answer": [
-        "iad"
+        "b"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "IAD はワシントン・ダレス国際空港。DCA はレーガン・ナショナル空港。",
         "perOption": {
-          "iad": "該当する。ワシントン・ダレス国際空港の空港コードは IAD。",
-          "dca": "誤り。ロナルド・レーガン・ワシントン・ナショナル空港の空港コードは DCA。",
-          "bwi": "誤り。ボルチモア・ワシントン国際空港の空港コードは BWI。",
-          "iah": "誤り。ジョージ・ブッシュ・インターコンチネンタル空港の空港コードは IAH。"
+          "a": "誤り。ロナルド・レーガン・ワシントン・ナショナル空港の空港コードは DCA。都市コードは WAS。",
+          "b": "該当する。ワシントン・ダレス国際空港の空港コードは IAD。都市コードは WAS。",
+          "c": "誤り。ボルチモア・ワシントン国際空港の空港コードは BWI。都市コードは WAS、BWI。",
+          "d": "誤り。ジョージ・ブッシュ・インターコンチネンタル空港の空港コードは IAH。都市コードは HOU。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -393,33 +393,33 @@
       "prompt": "航空会社コード「LH」の航空会社はどれか。",
       "choices": [
         {
-          "id": "lh",
+          "id": "a",
           "text": "ルフトハンザドイツ航空"
         },
         {
-          "id": "lx",
-          "text": "スイスインターナショナルエアラインズ"
+          "id": "b",
+          "text": "スカンジナビア航空"
         },
         {
-          "id": "os",
+          "id": "c",
           "text": "オーストリア航空"
         },
         {
-          "id": "sk",
-          "text": "スカンジナビア航空"
+          "id": "d",
+          "text": "スイスインターナショナルエアラインズ"
         }
       ],
       "answer": [
-        "lh"
+        "a"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "LH はルフトハンザドイツ航空。",
         "perOption": {
-          "lh": "該当する。ルフトハンザドイツ航空のコードは LH。",
-          "lx": "誤り。スイスインターナショナルエアラインズのコードは LX。",
-          "os": "誤り。オーストリア航空のコードは OS。",
-          "sk": "誤り。スカンジナビア航空のコードは SK。"
+          "a": "該当する。ルフトハンザドイツ航空（ドイツ、スターアライアンス）のコードは LH。",
+          "b": "誤り。スカンジナビア航空（デンマーク、スカイチーム）のコードは SK。",
+          "c": "誤り。オーストリア航空（オーストリア、スターアライアンス）のコードは OS。",
+          "d": "誤り。スイスインターナショナルエアラインズ（スイス、スターアライアンス）のコードは LX。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -441,33 +441,33 @@
       "prompt": "カタール航空の航空会社コードはどれか。",
       "choices": [
         {
-          "id": "qr",
-          "text": "QR"
+          "id": "a",
+          "text": "GF"
         },
         {
-          "id": "ek",
+          "id": "b",
           "text": "EK"
         },
         {
-          "id": "ey",
+          "id": "c",
           "text": "EY"
         },
         {
-          "id": "gf",
-          "text": "GF"
+          "id": "d",
+          "text": "QR"
         }
       ],
       "answer": [
-        "qr"
+        "d"
       ],
       "points": 2,
       "explanation": {
         "keyPoint": "QR はカタール航空。EK はエミレーツ航空、EY はエティハド航空。",
         "perOption": {
-          "qr": "該当する。QR はカタール航空。",
-          "ek": "誤り。EK はエミレーツ航空。",
-          "ey": "誤り。EY はエティハド航空。",
-          "gf": "誤り。GF はガルフ・エア。"
+          "a": "誤り。GF はガルフ・エア（バーレーン、アライアンス非加盟）。",
+          "b": "誤り。EK はエミレーツ航空（アラブ首長国連邦、アライアンス非加盟）。",
+          "c": "誤り。EY はエティハド航空（アラブ首長国連邦、アライアンス非加盟）。",
+          "d": "該当する。QR はカタール航空（カタール、ワンワールド）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
