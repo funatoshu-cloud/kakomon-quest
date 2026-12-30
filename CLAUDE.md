@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-- 仕様は PLAN.md（CONTENT_SPEC.md を統合済み）。矛盾や不足があれば、実装前に質問する。
+- 仕様は PLAN.md。矛盾や不足があれば、実装前に質問する。
 - iPhone 縦持ちを先に作り、375px と 390px で確認する。
 - content/private/ の内容を、コミット、ログ、テスト、サンプルに含めない。
 - 令和7・8年度とボス用の問題は、本人への報告に問題番号と件数だけを出す。令和7・8年度を作問の材料にしない。
@@ -23,6 +23,8 @@
 - 自作サンプルの ID は `sample-` で始め、`source.kind: 'original'` にする。過去問の ID は `r{年度}-{科目}-q{番号}`。
 - スキーマは `src/content/schema.ts`、グループ定義は `src/config/areas.ts`。
 - 復習キー: 省略時は `q:<問題ID>`。旧形式の Attempt も同じ規則で補い、記録は書き換えない（`src/domain/reviewKey.ts`）。
+- `content/law/`（法令と告示の原文）はコミットする。モデル宿泊約款、運送約款、JR の規則は `content/private/`。
+- 公開データは取得してよい。出典 URL、取得日、ライセンスを記録する。
 - 生成問題の ID は `gen.<生成器ID>.v<版>.<種>`。DB の questions には保存しない。
 
 ## 過去問データの作り方（Phase 1 で確立）
