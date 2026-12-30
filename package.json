@@ -19,9 +19,10 @@
     "e2e": "playwright test",
     "validate:sample": "tsx scripts/validate-sample.ts",
     "check:private": "tsx scripts/check-private.ts",
-    "ci": "npm run lint && npm run typecheck && npm run test && npm run validate:sample && npm run build && npm run check:private && npm run e2e",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run validate:sample && npm run validate:original && npm run build && npm run check:private && npm run e2e",
     "extract:text": "tsx scripts/pdf-text.ts",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "validate:original": "tsx scripts/validate-original.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

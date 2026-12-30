@@ -36,12 +36,16 @@ export async function importJson(json: string, d: AppDB = db): Promise<ImportRes
   return importBank(r.bank, d);
 }
 
-/** 通常戦に出せる問題。過去問を読み込んだらサンプルは出さない。ボス用・未確認・void は出さない。 */
+export const isSample = (q: Pick<Question, 'id'>) => q.id.startsWith('sample-');
+
+/**
+ * 通常戦に出せる問題。ボス用・未確認・void は出さない。
+ * 過去問や自作問題（サンプル以外）を読み込んだら、同梱のサンプルは出さない。
+ */
 export function practicePool(questions: readonly Question[]): Question[] {
-  const hasPast = questions.some((q) => q.source.kind === 'past');
-  return questions.filter(
-    (q) => q.status === 'active' && q.pool === 'practice' && (!hasPast || q.source.kind === 'past'),
-  );
+  const ready = questions.filter((q) => q.status === 'active' && q.pool === 'practice');
+  const hasReal = ready.some((q) => !isSample(q));
+  return ready.filter((q) => !hasReal || !isSample(q));
 }
 
 export function toLessonQuestions(qs: readonly Question[]): LessonQuestion[] {

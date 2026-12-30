@@ -18,6 +18,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run validate:sample
+      - run: npm run validate:original
       - run: npm run build
       - name: 過去問がリポジトリとビルド成果物に含まれないことを検査
         run: npm run check:private

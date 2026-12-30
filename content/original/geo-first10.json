@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "contexts": [],
+  "questions": [
+    {
+      "id": "geo-whs-iwami-ginzan-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「石見銀山遺跡とその文化的景観」がある県はどれか。",
+      "choices": [
+        {
+          "id": "shimane",
+          "text": "島根県"
+        },
+        {
+          "id": "tottori",
+          "text": "鳥取県"
+        },
+        {
+          "id": "yamaguchi",
+          "text": "山口県"
+        },
+        {
+          "id": "hiroshima",
+          "text": "広島県"
+        }
+      ],
+      "answer": [
+        "shimane"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「石見銀山遺跡とその文化的景観」は島根県（2007年記載、文化遺産）。",
+        "perOption": {
+          "shimane": "該当する。「石見銀山遺跡とその文化的景観」は島根県にあり、2007年に世界文化遺産に記載された。",
+          "tottori": "誤り。「石見銀山遺跡とその文化的景観」は鳥取県ではなく島根県にある。",
+          "yamaguchi": "誤り。「石見銀山遺跡とその文化的景観」は山口県ではなく島根県にある。",
+          "hiroshima": "誤り。「石見銀山遺跡とその文化的景観」は広島県ではなく島根県にある。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-whs-tomioka-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「富岡製糸場と絹産業遺産群」がある県はどれか。",
+      "choices": [
+        {
+          "id": "gunma",
+          "text": "群馬県"
+        },
+        {
+          "id": "tochigi",
+          "text": "栃木県"
+        },
+        {
+          "id": "saitama",
+          "text": "埼玉県"
+        },
+        {
+          "id": "nagano",
+          "text": "長野県"
+        }
+      ],
+      "answer": [
+        "gunma"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「富岡製糸場と絹産業遺産群」は群馬県（2014年記載、文化遺産）。",
+        "perOption": {
+          "gunma": "該当する。「富岡製糸場と絹産業遺産群」は群馬県にあり、2014年に世界文化遺産に記載された。",
+          "tochigi": "誤り。「富岡製糸場と絹産業遺産群」は栃木県ではなく群馬県にある。",
+          "saitama": "誤り。「富岡製糸場と絹産業遺産群」は埼玉県ではなく群馬県にある。",
+          "nagano": "誤り。「富岡製糸場と絹産業遺産群」は長野県ではなく群馬県にある。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-whs-munakata-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産『「神宿る島」宗像・沖ノ島と関連遺産群』がある県はどれか。",
+      "choices": [
+        {
+          "id": "fukuoka",
+          "text": "福岡県"
+        },
+        {
+          "id": "saga",
+          "text": "佐賀県"
+        },
+        {
+          "id": "nagasaki",
+          "text": "長崎県"
+        },
+        {
+          "id": "oita",
+          "text": "大分県"
+        }
+      ],
+      "answer": [
+        "fukuoka"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "『「神宿る島」宗像・沖ノ島と関連遺産群』は福岡県（2017年記載、文化遺産）。",
+        "perOption": {
+          "fukuoka": "該当する。『「神宿る島」宗像・沖ノ島と関連遺産群』は福岡県にあり、2017年に世界文化遺産に記載された。",
+          "saga": "誤り。『「神宿る島」宗像・沖ノ島と関連遺産群』は佐賀県ではなく福岡県にある。",
+          "nagasaki": "誤り。『「神宿る島」宗像・沖ノ島と関連遺産群』は長崎県ではなく福岡県にある。",
+          "oita": "誤り。『「神宿る島」宗像・沖ノ島と関連遺産群』は大分県ではなく福岡県にある。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-whs-shirakami",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "1993年に世界自然遺産に記載された資産のうち、青森県と秋田県にまたがるものはどれか。",
+      "choices": [
+        {
+          "id": "s1",
+          "text": "白神山地"
+        },
+        {
+          "id": "s2",
+          "text": "屋久島"
+        },
+        {
+          "id": "s3",
+          "text": "知床"
+        },
+        {
+          "id": "s4",
+          "text": "小笠原諸島"
+        }
+      ],
+      "answer": [
+        "s1"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "白神山地は青森県・秋田県にまたがり、屋久島とともに1993年に日本初の世界自然遺産になった。",
+        "perOption": {
+          "s1": "該当する。「白神山地」は青森県・秋田県にあり、1993年に世界自然遺産に記載された。",
+          "s2": "誤り。「屋久島」は鹿児島県にあり、1993年に世界自然遺産に記載された。",
+          "s3": "誤り。「知床」は北海道にあり、2005年に世界自然遺産に記載された。",
+          "s4": "誤り。「小笠原諸島」は東京都にあり、2011年に世界自然遺産に記載された。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-whs-shiretoko",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "2005年に世界自然遺産に記載された、北海道にある資産はどれか。",
+      "choices": [
+        {
+          "id": "s1",
+          "text": "知床"
+        },
+        {
+          "id": "s2",
+          "text": "白神山地"
+        },
+        {
+          "id": "s3",
+          "text": "小笠原諸島"
+        },
+        {
+          "id": "s4",
+          "text": "屋久島"
+        }
+      ],
+      "answer": [
+        "s1"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "知床は北海道にあり、2005年に世界自然遺産に記載された。",
+        "perOption": {
+          "s1": "該当する。「知床」は北海道にあり、2005年に世界自然遺産に記載された。",
+          "s2": "誤り。「白神山地」は青森県・秋田県にあり、1993年に世界自然遺産に記載された。",
+          "s3": "誤り。「小笠原諸島」は東京都にあり、2011年に世界自然遺産に記載された。",
+          "s4": "誤り。「屋久島」は鹿児島県にあり、1993年に世界自然遺産に記載された。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-whs-same-pref-pair",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "次の世界遺産の組合せのうち、2つとも同じ県にあるものはどれか。",
+      "choices": [
+        {
+          "id": "p1",
+          "text": "厳島神社 と 原爆ドーム"
+        },
+        {
+          "id": "p2",
+          "text": "姫路城 と 法隆寺地域の仏教建造物"
+        },
+        {
+          "id": "p3",
+          "text": "日光の社寺 と 富岡製糸場と絹産業遺産群"
+        },
+        {
+          "id": "p4",
+          "text": "平泉‐仏国土（浄土）を表す建築・庭園及び考古学的遺跡群‐ と 白神山地"
+        }
+      ],
+      "answer": [
+        "p1"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "広島県には世界遺産が2つある（原爆ドーム、厳島神社。ともに1996年記載）。",
+        "perOption": {
+          "p1": "該当する。「厳島神社」は広島県、「原爆ドーム」は広島県にある。",
+          "p2": "誤り。「姫路城」は兵庫県、「法隆寺地域の仏教建造物」は奈良県にある。",
+          "p3": "誤り。「日光の社寺」は栃木県、「富岡製糸場と絹産業遺産群」は群馬県にある。",
+          "p4": "誤り。「平泉‐仏国土（浄土）を表す建築・庭園及び考古学的遺跡群‐」は岩手県、「白神山地」は青森県・秋田県にある。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-np-aso-kuju-prefs",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "阿蘇くじゅう国立公園がまたがる県の組合せはどれか。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "熊本県・大分県"
+        },
+        {
+          "id": "c2",
+          "text": "熊本県・宮崎県"
+        },
+        {
+          "id": "c3",
+          "text": "大分県・宮崎県"
+        },
+        {
+          "id": "c4",
+          "text": "熊本県・鹿児島県"
+        }
+      ],
+      "answer": [
+        "c1"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "阿蘇くじゅう国立公園は熊本県・大分県にまたがる。",
+        "perOption": {
+          "c1": "該当する。阿蘇くじゅう国立公園は熊本県・大分県にまたがる（1934年指定）。",
+          "c2": "誤り。阿蘇くじゅう国立公園は熊本県・大分県にある。",
+          "c3": "誤り。阿蘇くじゅう国立公園は熊本県・大分県にある。",
+          "c4": "誤り。阿蘇くじゅう国立公園は熊本県・大分県にある。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-np-towada-hachimantai-prefs",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "十和田八幡平国立公園がまたがる県の組合せはどれか。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "青森県・岩手県・秋田県"
+        },
+        {
+          "id": "c2",
+          "text": "青森県・岩手県・宮城県"
+        },
+        {
+          "id": "c3",
+          "text": "岩手県・秋田県・山形県"
+        },
+        {
+          "id": "c4",
+          "text": "青森県・秋田県・山形県"
+        }
+      ],
+      "answer": [
+        "c1"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "十和田八幡平国立公園は青森県・岩手県・秋田県。青森県・岩手県・宮城県の沿岸は三陸復興国立公園。",
+        "perOption": {
+          "c1": "該当する。十和田八幡平国立公園は青森県・岩手県・秋田県にまたがる（1936年指定）。",
+          "c2": "誤り。十和田八幡平国立公園は青森県・岩手県・秋田県にある。青森県・岩手県・宮城県にまたがるのは三陸復興国立公園。",
+          "c3": "誤り。十和田八幡平国立公園は青森県・岩手県・秋田県にある。",
+          "c4": "誤り。十和田八幡平国立公園は青森県・岩手県・秋田県にある。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-np-ise-shima-prefs",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "伊勢志摩国立公園がある県はどれか。",
+      "choices": [
+        {
+          "id": "mie",
+          "text": "三重県"
+        },
+        {
+          "id": "nara",
+          "text": "奈良県"
+        },
+        {
+          "id": "wakayama",
+          "text": "和歌山県"
+        },
+        {
+          "id": "aichi",
+          "text": "愛知県"
+        }
+      ],
+      "answer": [
+        "mie"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "伊勢志摩国立公園は三重県だけにある。",
+        "perOption": {
+          "mie": "該当する。伊勢志摩国立公園は三重県にある（1946年指定）。",
+          "nara": "誤り。伊勢志摩国立公園は三重県にある。",
+          "wakayama": "誤り。伊勢志摩国立公園は三重県にある。",
+          "aichi": "誤り。伊勢志摩国立公園は三重県にある。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-np-yanbaru",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "沖縄県にある国立公園のうち、2016年に指定されたものはどれか。",
+      "choices": [
+        {
+          "id": "n1",
+          "text": "やんばる国立公園"
+        },
+        {
+          "id": "n2",
+          "text": "慶良間諸島国立公園"
+        },
+        {
+          "id": "n3",
+          "text": "西表石垣国立公園"
+        },
+        {
+          "id": "n4",
+          "text": "奄美群島国立公園"
+        }
+      ],
+      "answer": [
+        "n1"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "やんばる国立公園は沖縄島北部にあり、2016年に指定された。",
+        "perOption": {
+          "n1": "該当する。やんばる国立公園は沖縄県にあり、2016年に指定された。",
+          "n2": "誤り。慶良間諸島国立公園は沖縄県にあり、2014年に指定された。",
+          "n3": "誤り。西表石垣国立公園は沖縄県にあり、1972年に指定された。",
+          "n4": "誤り。奄美群島国立公園は鹿児島県にあり、2017年に指定された。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "manual",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    }
+  ]
+}

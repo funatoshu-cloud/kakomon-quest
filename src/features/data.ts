@@ -33,7 +33,7 @@ export async function loadLibrary(): Promise<Library> {
     lessonPool: toLessonQuestions(pool),
     byId: new Map(all.map((q) => [q.id, q])),
     contexts: new Map(contexts.map((c) => [c.id, c])),
-    hasPast: all.some((q) => q.source.kind === 'past'),
+    hasPast: pool.some((q) => !q.id.startsWith('sample-')),
   };
 }
 

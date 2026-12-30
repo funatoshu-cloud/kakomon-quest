@@ -25,6 +25,10 @@
 - 復習キー: 省略時は `q:<問題ID>`。旧形式の Attempt も同じ規則で補い、記録は書き換えない（`src/domain/reviewKey.ts`）。
 - `content/law/`（法令と告示の原文）はコミットする。モデル宿泊約款、運送約款、JR の規則は `content/private/`。
 - 公開データは取得してよい。出典 URL、取得日、ライセンスを記録する。
+- 公開データから作る自作問題は `content/original/`（コミットする）。ID は `geo-` / `code-` で始める。正解は照合表から計算し、別解がないことを検査する。本人が確認するまで `needs_review`。確認したら `content/original/checked.json` に日付を書いて作り直す。
+  - 照合表を作る: `npx tsx scripts/original/tables.ts`（入力は `content/private/public/raw/`）
+  - 問題を作る: `npx tsx scripts/original/questions.ts`
+  - 照合用ページ: `npx tsx scripts/review.ts content/original/<name>.json`
 - 生成問題の ID は `gen.<生成器ID>.v<版>.<種>`。DB の questions には保存しない。
 
 ## 過去問データの作り方（Phase 1 で確立）
@@ -54,5 +58,6 @@
 | 単体テスト                     | `npm test`                               |
 | E2E（WebKit 375/390）          | `npm run e2e`                            |
 | サンプルの検査                 | `npm run validate:sample`                |
+| 自作問題の検査                 | `npm run validate:original`              |
 | 過去問の混入検査（build の後） | `npm run build && npm run check:private` |
 | CI と同じ一式                  | `npm run ci`                             |

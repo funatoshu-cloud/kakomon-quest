@@ -10,11 +10,15 @@ import type { QuestionBank } from '../src/content/schema';
 import { CATEGORY_LABELS } from '../src/config/areas';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const name = process.argv[2];
-if (!name) throw new Error('使い方: review.ts <name>');
+const arg = process.argv[2];
+if (!arg) throw new Error('使い方: review.ts <name> または review.ts <path.json>');
+// 名前だけなら content/private/dist/<name>.json、.json で終わればそのパス（例: content/original/geo-first10.json）
+const isPath = arg.endsWith('.json');
+const name = isPath ? (arg.split('/').pop() as string).replace(/\.json$/, '') : arg;
 const bank = JSON.parse(
-  readFileSync(join(root, 'content/private/dist', `${name}.json`), 'utf8'),
+  readFileSync(isPath ? resolve(arg) : join(root, 'content/private/dist', `${name}.json`), 'utf8'),
 ) as QuestionBank;
+const isPast = bank.questions.some((q) => q.source.kind === 'past');
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
 
@@ -28,14 +32,14 @@ const cards = bank.questions
       })
       .join('');
     return `<section id="${q.id}">
-      <h2>問${q.source.questionNo} <small>${q.format === 'multi' ? 'すべて選ぶ' : '一つ選ぶ'} ・ ${q.points}点 ・ ${esc(CATEGORY_LABELS[q.category])} ・ ${q.status}</small></h2>
+      <h2>${q.source.kind === 'past' ? `問${q.source.questionNo}` : esc(q.id)} <small>${q.format === 'multi' ? 'すべて選ぶ' : '一つ選ぶ'} ・ ${q.points}点 ・ ${esc(CATEGORY_LABELS[q.category])} ・ ${q.status}</small></h2>
       <p class="prompt">${esc(q.prompt)}</p>
       <ul>${choices}</ul>
       <p class="key">覚える規則: ${esc(q.explanation.keyPoint)}</p>
-      <p class="ref">参照: ${esc(q.explanation.reference)}（解説は未確認の下書き）</p>
+      <p class="ref">参照: ${esc(q.explanation.reference)}（解説は未確認の下書き）${q.source.url && !isPast ? `<br>出典: <a href="${esc(q.source.url)}">${esc(q.source.url)}</a>（取得 ${esc(q.source.retrievedAt ?? '')}）` : ''}</p>
       <p class="check">
-        <label><input type="checkbox"> 問題文・選択肢が PDF と一致</label>
-        <label><input type="checkbox"> 正解が正解表と一致</label>
+        <label><input type="checkbox"> ${isPast ? '問題文・選択肢が PDF と一致' : '問題文と選択肢の事実が出典と一致'}</label>
+        <label><input type="checkbox"> ${isPast ? '正解が正解表と一致' : '正解が1つだけで、日本語名が正しい'}</label>
         <label><input type="checkbox"> 解説が理由として役立つ</label>
       </p>
     </section>`;
@@ -55,7 +59,7 @@ li.ok{background:#2e7d3222}.tag{font-size:.75rem;background:#2e7d32;color:#fff;p
 .key{font-weight:600}.ref{color:#888;font-size:.85rem}.check label{display:block;font-size:.9rem}
 </style></head><body>
 <h1>照合用: ${esc(name)}（${bank.questions.length} 問）</h1>
-<p>元の PDF と照合してください。正解は公式の正解表から取っています。解説は AI の下書きで、条文番号は未確認です。</p>
+<p>${isPast ? '元の PDF と照合してください。正解は公式の正解表から取っています。解説は AI の下書きで、条文番号は未確認です。' : '自作問題です。出典のリンク先と照合してください。正解は照合表から計算しています。'}</p>
 ${cards}
 </body></html>`;
 mkdirSync(join(root, 'content/private/review'), { recursive: true });

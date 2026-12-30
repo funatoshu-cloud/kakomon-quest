@@ -106,6 +106,7 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
       <p className="meta">
         {q.format === 'multi' ? 'すべて選ぶ' : '一つ選ぶ'}
         {q.source.kind === 'past' && ` ・ 令和${q.source.year}年度 問${q.source.questionNo}`}
+        {q.source.kind === 'original' && <span className="badge own">自作</span>}
       </p>
       <h1 className="prompt">{q.prompt}</h1>
       {context && (

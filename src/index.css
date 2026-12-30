@@ -417,6 +417,10 @@ h3 {
   font-size: 0.85rem;
   margin-top: 4px !important;
 }
+.badge.own {
+  background: var(--sel);
+  color: var(--accent);
+}
 .badge {
   display: inline-block;
   margin-left: 6px;

@@ -65,6 +65,16 @@ describe('practicePool', () => {
     expect(practicePool(sample)).toHaveLength(12);
     expect(practicePool([...sample, past]).map((q) => q.id)).toEqual(['r5-gyoho-q1']);
   });
+  it('サンプル以外の自作問題は、過去問と一緒に出す（サンプルは出さない）', () => {
+    const own: Question = { ...sample[1]!, id: 'geo-whs-test-pref' };
+    expect(practicePool([...sample, own]).map((q) => q.id)).toEqual(['geo-whs-test-pref']);
+    expect(
+      practicePool([...sample, own, past])
+        .map((q) => q.id)
+        .sort(),
+    ).toEqual(['geo-whs-test-pref', 'r5-gyoho-q1']);
+    expect(practicePool([...sample, { ...own, status: 'needs_review' }])).toHaveLength(12);
+  });
   it('ボス用・needs_review・void は出さない', () => {
     const qs: Question[] = [
       { ...past, id: 'r5-gyoho-q2', pool: 'midBoss' },
