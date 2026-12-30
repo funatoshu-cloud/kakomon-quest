@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { pastCodes } from '../../scripts/original/past-codes';
+import { pastCodes, pastNames } from '../../scripts/original/past-codes';
 import { finish, type Draft } from '../../scripts/original/questions';
 import { checkOriginal } from '../../scripts/validate-original';
 
@@ -108,7 +108,19 @@ describe('主要都市の表（content/original/tables/cities-major.json）', ()
 
 describe('pastCodes（過去問のコード）', () => {
   it('かっこと区切りの間の3文字だけを数え、運賃用語は数えない', () => {
-    const m = pastCodes(['リマ（LIM）に行く', 'TOKYO(TYO) − LAX/SFO、SEA', 'NUC と ROE（ROE）', 'ABC Stadium']);
+    const m = pastCodes([
+      'リマ（LIM）に行く',
+      'TOKYO(TYO) − LAX/SFO、SEA',
+      'NUC と ROE（ROE）',
+      'ABC Stadium',
+    ]);
     expect([...m.keys()].sort()).toEqual(['LAX', 'LIM', 'SEA', 'SFO', 'TYO']);
+  });
+});
+
+describe('pastNames（過去問での地名の表記）', () => {
+  it('かっこの前の日本語名を取り、「発」を外し、運賃用語は取らない', () => {
+    const m = pastNames(['23：30 発 リマ（LIM） 05：15', 'チューリヒ（ZRH）', '換算レート（ROE）']);
+    expect(Object.fromEntries(m)).toEqual({ LIM: ['リマ'], ZRH: ['チューリヒ'] });
   });
 });

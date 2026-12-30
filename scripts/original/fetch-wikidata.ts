@@ -67,7 +67,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   for (const part of chunks(codes, 80)) {
     airportParts.push(
       await sparql(
-        `SELECT ?code ?item ?itemLabel ?city ?cityLabel ?country ?countryLabel WHERE { VALUES ?code { ${values(part)} } ?item wdt:P238 ?code . OPTIONAL { ?item wdt:P931 ?city } OPTIONAL { ?item wdt:P17 ?country } SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }`,
+        `SELECT ?jawiki ?code ?item ?itemLabel ?city ?cityLabel ?country ?countryLabel WHERE { VALUES ?code { ${values(part)} } ?item wdt:P238 ?code . OPTIONAL { ?item wdt:P931 ?city } OPTIONAL { ?item wdt:P17 ?country } OPTIONAL { ?article schema:about ?item ; schema:isPartOf <https://ja.wikipedia.org/> ; schema:name ?jawiki } SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }`,
       ),
     );
   }
@@ -78,7 +78,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   for (const part of chunks(gns, 80)) {
     cityParts.push(
       await sparql(
-        `SELECT ?gn ?item ?itemLabel ?country ?countryLabel WHERE { VALUES ?gn { ${values(part)} } ?item wdt:P1566 ?gn . OPTIONAL { ?item wdt:P17 ?country } SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }`,
+        `SELECT ?jawiki ?gn ?item ?itemLabel ?country ?countryLabel WHERE { VALUES ?gn { ${values(part)} } ?item wdt:P1566 ?gn . OPTIONAL { ?item wdt:P17 ?country } OPTIONAL { ?article schema:about ?item ; schema:isPartOf <https://ja.wikipedia.org/> ; schema:name ?jawiki } SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }`,
       ),
     );
   }
@@ -91,7 +91,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   writeFileSync(raw('wikidata-countries.json'), JSON.stringify(countries));
   console.log(`空港 ${codes.length}、都市 ${gns.length} の日本語名を取得`);
   const airlines = await sparql(
-    `SELECT ?code ?item ?itemLabel ?enLabel ?country ?countryLabel WHERE { VALUES ?code { ${values(AIRLINE_CODES)} } ?item wdt:P229 ?code . OPTIONAL { ?item wdt:P17 ?country } OPTIONAL { ?item rdfs:label ?enLabel FILTER(lang(?enLabel)="en") } SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }`,
+    `SELECT ?jawiki ?code ?item ?itemLabel ?enLabel ?country ?countryLabel WHERE { VALUES ?code { ${values(AIRLINE_CODES)} } ?item wdt:P229 ?code . OPTIONAL { ?article schema:about ?item ; schema:isPartOf <https://ja.wikipedia.org/> ; schema:name ?jawiki } OPTIONAL { ?item wdt:P17 ?country } OPTIONAL { ?item rdfs:label ?enLabel FILTER(lang(?enLabel)="en") } SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }`,
   );
   writeFileSync(raw('wikidata-airlines.json'), JSON.stringify(airlines));
   console.log('Wikidata の空港と航空会社を保存');

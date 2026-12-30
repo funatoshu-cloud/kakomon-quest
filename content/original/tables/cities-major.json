@@ -27,6 +27,7 @@
   {
    "cityCode": "ADD",
    "ja": "アディスアベバ",
+   "nameFrom": "Wikidata",
    "country": "ET",
    "countryJa": "エチオピア",
    "airports": [
@@ -43,6 +44,7 @@
   {
    "cityCode": "AGP",
    "ja": "マラガ",
+   "nameFrom": "Wikidata",
    "country": "ES",
    "countryJa": "スペイン",
    "airports": [
@@ -59,6 +61,7 @@
   {
    "cityCode": "AKL",
    "ja": "オークランド",
+   "nameFrom": "過去問",
    "country": "NZ",
    "countryJa": "ニュージーランド",
    "airports": [
@@ -76,12 +79,13 @@
   {
    "cityCode": "ALC",
    "ja": "アリカンテ",
+   "nameFrom": "Wikidata",
    "country": "ES",
    "countryJa": "スペイン",
    "airports": [
     {
      "code": "ALC",
-     "ja": "アリカンテ＝エルチェ空港",
+     "ja": "アリカンテ＝エルチェ・ミゲル・エルナンデス空港",
      "intlRank": 117
     }
    ],
@@ -92,6 +96,7 @@
   {
    "cityCode": "ALG",
    "ja": "アルジェ",
+   "nameFrom": "Wikidata",
    "country": "DZ",
    "countryJa": "アルジェリア",
    "airports": [
@@ -108,6 +113,7 @@
   {
    "cityCode": "AMM",
    "ja": "アンマン",
+   "nameFrom": "Wikidata",
    "country": "JO",
    "countryJa": "ヨルダン",
    "airports": [
@@ -124,6 +130,7 @@
   {
    "cityCode": "AMS",
    "ja": "アムステルダム",
+   "nameFrom": "Wikidata",
    "country": "NL",
    "countryJa": "オランダ",
    "airports": [
@@ -140,6 +147,7 @@
   {
    "cityCode": "ATH",
    "ja": "アテネ",
+   "nameFrom": "Wikidata",
    "country": "GR",
    "countryJa": "ギリシャ",
    "airports": [
@@ -157,6 +165,7 @@
   {
    "cityCode": "ATL",
    "ja": "アトランタ",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -174,6 +183,7 @@
   {
    "cityCode": "AUH",
    "ja": "アブダビ",
+   "nameFrom": "過去問",
    "country": "AE",
    "countryJa": "アラブ首長国連邦",
    "airports": [
@@ -191,6 +201,7 @@
   {
    "cityCode": "AYT",
    "ja": "アンタルヤ",
+   "nameFrom": "Wikidata",
    "country": "TR",
    "countryJa": "トルコ",
    "airports": [
@@ -207,6 +218,7 @@
   {
    "cityCode": "BAH",
    "ja": "バーレーン",
+   "nameFrom": "Wikidata",
    "country": "BH",
    "countryJa": "バーレーン",
    "airports": [
@@ -223,6 +235,7 @@
   {
    "cityCode": "BCN",
    "ja": "バルセロナ",
+   "nameFrom": "Wikidata",
    "country": "ES",
    "countryJa": "スペイン",
    "airports": [
@@ -239,6 +252,7 @@
   {
    "cityCode": "BEG",
    "ja": "ベオグラード",
+   "nameFrom": "Wikidata",
    "country": "RS",
    "countryJa": "セルビア",
    "airports": [
@@ -255,6 +269,7 @@
   {
    "cityCode": "BER",
    "ja": "ベルリン",
+   "nameFrom": "Wikidata",
    "country": "DE",
    "countryJa": "ドイツ",
    "airports": [
@@ -271,6 +286,7 @@
   {
    "cityCode": "BEY",
    "ja": "ベイルート",
+   "nameFrom": "Wikidata",
    "country": "LB",
    "countryJa": "レバノン",
    "airports": [
@@ -287,6 +303,7 @@
   {
    "cityCode": "BHX",
    "ja": "バーミンガム",
+   "nameFrom": "Wikidata",
    "country": "GB",
    "countryJa": "イギリス",
    "airports": [
@@ -303,6 +320,7 @@
   {
    "cityCode": "BJS",
    "ja": "北京",
+   "nameFrom": "Wikidata",
    "country": "CN",
    "countryJa": "中国",
    "airports": [
@@ -324,6 +342,7 @@
   {
    "cityCode": "BKK",
    "ja": "バンコク",
+   "nameFrom": "過去問",
    "country": "TH",
    "countryJa": "タイ",
    "airports": [
@@ -346,6 +365,7 @@
   {
    "cityCode": "BLQ",
    "ja": "ボローニャ",
+   "nameFrom": "Wikidata",
    "country": "IT",
    "countryJa": "イタリア",
    "airports": [
@@ -362,6 +382,7 @@
   {
    "cityCode": "BOG",
    "ja": "ボゴタ",
+   "nameFrom": "Wikidata",
    "country": "CO",
    "countryJa": "コロンビア",
    "airports": [
@@ -378,12 +399,13 @@
   {
    "cityCode": "BOM",
    "ja": "ムンバイ",
+   "nameFrom": "Wikidata",
    "country": "IN",
    "countryJa": "インド",
    "airports": [
     {
      "code": "BOM",
-     "ja": "チャットラパティー・シヴァージー国際空港",
+     "ja": "チャトラパティ・シヴァージー国際空港",
      "intlRank": 103
     }
    ],
@@ -394,6 +416,7 @@
   {
    "cityCode": "BOS",
    "ja": "ボストン",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -410,6 +433,7 @@
   {
    "cityCode": "BRS",
    "ja": "ブリストル",
+   "nameFrom": "Wikidata",
    "country": "GB",
    "countryJa": "イギリス",
    "airports": [
@@ -426,6 +450,7 @@
   {
    "cityCode": "BRU",
    "ja": "ブリュッセル",
+   "nameFrom": "Wikidata",
    "country": "BE",
    "countryJa": "ベルギー",
    "airports": [
@@ -448,6 +473,7 @@
   {
    "cityCode": "BUD",
    "ja": "ブダペスト",
+   "nameFrom": "Wikidata",
    "country": "HU",
    "countryJa": "ハンガリー",
    "airports": [
@@ -464,6 +490,7 @@
   {
    "cityCode": "BUE",
    "ja": "ブエノスアイレス",
+   "nameFrom": "Wikidata",
    "country": "AR",
    "countryJa": "アルゼンチン",
    "airports": [
@@ -485,6 +512,7 @@
   {
    "cityCode": "BUH",
    "ja": "ブカレスト",
+   "nameFrom": "Wikidata",
    "country": "RO",
    "countryJa": "ルーマニア",
    "airports": [
@@ -501,6 +529,7 @@
   {
    "cityCode": "CAI",
    "ja": "カイロ",
+   "nameFrom": "過去問",
    "country": "EG",
    "countryJa": "エジプト",
    "airports": [
@@ -518,6 +547,7 @@
   {
    "cityCode": "CAN",
    "ja": "広州",
+   "nameFrom": "Wikidata",
    "country": "CN",
    "countryJa": "中国",
    "airports": [
@@ -534,6 +564,7 @@
   {
    "cityCode": "CHI",
    "ja": "シカゴ",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -561,6 +592,7 @@
   {
    "cityCode": "CLT",
    "ja": "シャーロット",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -577,6 +609,7 @@
   {
    "cityCode": "CMB",
    "ja": "コロンボ",
+   "nameFrom": "Wikidata",
    "country": "LK",
    "countryJa": "スリランカ",
    "airports": [
@@ -593,6 +626,7 @@
   {
    "cityCode": "CMN",
    "ja": "カサブランカ",
+   "nameFrom": "Wikidata",
    "country": "MA",
    "countryJa": "モロッコ",
    "airports": [
@@ -609,6 +643,7 @@
   {
    "cityCode": "CPH",
    "ja": "コペンハーゲン",
+   "nameFrom": "Wikidata",
    "country": "DK",
    "countryJa": "デンマーク",
    "airports": [
@@ -630,6 +665,7 @@
   {
    "cityCode": "CUN",
    "ja": "カンクン",
+   "nameFrom": "Wikidata",
    "country": "MX",
    "countryJa": "メキシコ",
    "airports": [
@@ -646,12 +682,13 @@
   {
    "cityCode": "DAC",
    "ja": "ダッカ",
+   "nameFrom": "Wikidata",
    "country": "BD",
    "countryJa": "バングラデシュ",
    "airports": [
     {
      "code": "DAC",
-     "ja": "シャージャラル国際空港",
+     "ja": "ハズラット・シャージャラール国際空港",
      "intlRank": 135
     }
    ],
@@ -662,6 +699,7 @@
   {
    "cityCode": "DEL",
    "ja": "デリー",
+   "nameFrom": "過去問",
    "country": "IN",
    "countryJa": "インド",
    "airports": [
@@ -679,6 +717,7 @@
   {
    "cityCode": "DEN",
    "ja": "デンバー",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -695,6 +734,7 @@
   {
    "cityCode": "DFW",
    "ja": "ダラス",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -712,6 +752,7 @@
   {
    "cityCode": "DLC",
    "ja": "大連",
+   "nameFrom": "Wikidata",
    "country": "CN",
    "countryJa": "中国",
    "airports": [
@@ -728,6 +769,7 @@
   {
    "cityCode": "DMM",
    "ja": "ダンマーム",
+   "nameFrom": "Wikidata",
    "country": "SA",
    "countryJa": "サウジアラビア",
    "airports": [
@@ -744,6 +786,7 @@
   {
    "cityCode": "DOH",
    "ja": "ドーハ",
+   "nameFrom": "Wikidata",
    "country": "QA",
    "countryJa": "カタール",
    "airports": [
@@ -761,6 +804,7 @@
   {
    "cityCode": "DPS",
    "ja": "デンパサール",
+   "nameFrom": "Wikidata",
    "country": "ID",
    "countryJa": "インドネシア",
    "airports": [
@@ -777,12 +821,13 @@
   {
    "cityCode": "DRW",
    "ja": "ダーウィン",
+   "nameFrom": "過去問",
    "country": "AU",
    "countryJa": "オーストラリア",
    "airports": [
     {
      "code": "DRW",
-     "ja": "ダーウィン空軍基地",
+     "ja": "ダーウィン国際空港",
      "intlRank": 694
     }
    ],
@@ -793,6 +838,7 @@
   {
    "cityCode": "DUB",
    "ja": "ダブリン",
+   "nameFrom": "Wikidata",
    "country": "IE",
    "countryJa": "アイルランド",
    "airports": [
@@ -809,6 +855,7 @@
   {
    "cityCode": "DUS",
    "ja": "デュッセルドルフ",
+   "nameFrom": "Wikidata",
    "country": "DE",
    "countryJa": "ドイツ",
    "airports": [
@@ -831,6 +878,7 @@
   {
    "cityCode": "DXB",
    "ja": "ドバイ",
+   "nameFrom": "過去問",
    "country": "AE",
    "countryJa": "アラブ首長国連邦",
    "airports": [
@@ -851,29 +899,9 @@
    ]
   },
   {
-   "cityCode": "EAP",
-   "ja": "ユーロエアポート",
-   "country": "FR",
-   "countryJa": "フランス",
-   "airports": [
-    {
-     "code": "BSL",
-     "ja": "ユーロエアポート",
-     "intlRank": 102
-    },
-    {
-     "code": "MLH",
-     "ja": "ユーロエアポート",
-     "intlRank": 500
-    }
-   ],
-   "from": [
-    "optd-top"
-   ]
-  },
-  {
    "cityCode": "EDI",
    "ja": "エディンバラ",
+   "nameFrom": "過去問",
    "country": "GB",
    "countryJa": "イギリス",
    "airports": [
@@ -891,6 +919,7 @@
   {
    "cityCode": "EIN",
    "ja": "アイントホーフェン",
+   "nameFrom": "Wikidata",
    "country": "NL",
    "countryJa": "オランダ",
    "airports": [
@@ -907,6 +936,7 @@
   {
    "cityCode": "FAO",
    "ja": "ファロ",
+   "nameFrom": "Wikidata",
    "country": "PT",
    "countryJa": "ポルトガル",
    "airports": [
@@ -922,7 +952,8 @@
   },
   {
    "cityCode": "FLL",
-   "ja": "フォート・ローダーデイル",
+   "ja": "フォートローダーデール",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -930,11 +961,6 @@
      "code": "FLL",
      "ja": "フォートローダーデール・ハリウッド国際空港",
      "intlRank": 78
-    },
-    {
-     "code": "FXE",
-     "ja": "フォートローダデール・エグゼクティブ空港",
-     "intlRank": 1102
     }
    ],
    "from": [
@@ -944,6 +970,7 @@
   {
    "cityCode": "FRA",
    "ja": "フランクフルト・アム・マイン",
+   "nameFrom": "Wikidata",
    "country": "DE",
    "countryJa": "ドイツ",
    "airports": [
@@ -966,12 +993,13 @@
   {
    "cityCode": "GDL",
    "ja": "グアダラハラ",
+   "nameFrom": "Wikidata",
    "country": "MX",
    "countryJa": "メキシコ",
    "airports": [
     {
      "code": "GDL",
-     "ja": "ドン・ミゲル・イダルゴ・イ・コスティージャ国際空港",
+     "ja": "グアダラハラ国際空港",
      "intlRank": 132
     }
    ],
@@ -982,12 +1010,13 @@
   {
    "cityCode": "GOT",
    "ja": "ヨーテボリ",
+   "nameFrom": "Wikidata",
    "country": "SE",
    "countryJa": "スウェーデン",
    "airports": [
     {
      "code": "GOT",
-     "ja": "イェーテボリ・ランドヴェッテル空港",
+     "ja": "ヨーテボリ・ランドヴェッテル空港",
      "intlRank": 141
     }
    ],
@@ -998,6 +1027,7 @@
   {
    "cityCode": "GUA",
    "ja": "グアテマラシティ",
+   "nameFrom": "Wikidata",
    "country": "GT",
    "countryJa": "グアテマラ",
    "airports": [
@@ -1014,12 +1044,13 @@
   {
    "cityCode": "GVA",
    "ja": "ジュネーヴ",
+   "nameFrom": "Wikidata",
    "country": "CH",
    "countryJa": "スイス",
    "airports": [
     {
      "code": "GVA",
-     "ja": "ジュネーブ空港",
+     "ja": "ジュネーヴ空港",
      "intlRank": 31
     }
    ],
@@ -1031,6 +1062,7 @@
   {
    "cityCode": "HAM",
    "ja": "ハンブルク",
+   "nameFrom": "Wikidata",
    "country": "DE",
    "countryJa": "ドイツ",
    "airports": [
@@ -1038,16 +1070,6 @@
      "code": "HAM",
      "ja": "ハンブルク空港",
      "intlRank": 71
-    },
-    {
-     "code": "LBC",
-     "ja": "リューベック空港",
-     "intlRank": 1132
-    },
-    {
-     "code": "XFW",
-     "ja": "ハンブルク・フィンケンヴェルダー空港",
-     "intlRank": 1140
     }
    ],
    "from": [
@@ -1057,6 +1079,7 @@
   {
    "cityCode": "HAN",
    "ja": "ハノイ",
+   "nameFrom": "過去問",
    "country": "VN",
    "countryJa": "ベトナム",
    "airports": [
@@ -1073,6 +1096,7 @@
   {
    "cityCode": "HEL",
    "ja": "ヘルシンキ",
+   "nameFrom": "過去問",
    "country": "FI",
    "countryJa": "フィンランド",
    "airports": [
@@ -1090,6 +1114,7 @@
   {
    "cityCode": "HER",
    "ja": "イラクリオン",
+   "nameFrom": "Wikidata",
    "country": "GR",
    "countryJa": "ギリシャ",
    "airports": [
@@ -1106,6 +1131,7 @@
   {
    "cityCode": "HKG",
    "ja": "香港",
+   "nameFrom": "過去問",
    "country": "HK",
    "countryJa": "香港",
    "airports": [
@@ -1123,12 +1149,13 @@
   {
    "cityCode": "HNL",
    "ja": "ホノルル",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
     {
      "code": "HNL",
-     "ja": "パールハーバー・ヒッカム統合基地",
+     "ja": "ダニエル・K・イノウエ国際空港",
      "intlRank": 202
     }
    ],
@@ -1139,6 +1166,7 @@
   {
    "cityCode": "HOU",
    "ja": "ヒューストン",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1161,6 +1189,7 @@
   {
    "cityCode": "IEV",
    "ja": "キーウ",
+   "nameFrom": "Wikidata",
    "country": "UA",
    "countryJa": "ウクライナ",
    "airports": [
@@ -1182,6 +1211,7 @@
   {
    "cityCode": "IST",
    "ja": "イスタンブール",
+   "nameFrom": "Wikidata",
    "country": "TR",
    "countryJa": "トルコ",
    "airports": [
@@ -1204,6 +1234,7 @@
   {
    "cityCode": "JED",
    "ja": "ジッダ",
+   "nameFrom": "Wikidata",
    "country": "SA",
    "countryJa": "サウジアラビア",
    "airports": [
@@ -1220,6 +1251,7 @@
   {
    "cityCode": "JKT",
    "ja": "ジャカルタ",
+   "nameFrom": "Wikidata",
    "country": "ID",
    "countryJa": "インドネシア",
    "airports": [
@@ -1236,12 +1268,13 @@
   {
    "cityCode": "JNB",
    "ja": "ヨハネスブルグ",
+   "nameFrom": "Wikidata",
    "country": "ZA",
    "countryJa": "南アフリカ",
    "airports": [
     {
      "code": "JNB",
-     "ja": "ヨハネスブルグ国際空港",
+     "ja": "O・R・タンボ国際空港",
      "intlRank": 70
     }
    ],
@@ -1252,6 +1285,7 @@
   {
    "cityCode": "KUL",
    "ja": "クアラルンプール",
+   "nameFrom": "Wikidata",
    "country": "MY",
    "countryJa": "マレーシア",
    "airports": [
@@ -1273,6 +1307,7 @@
   {
    "cityCode": "KWI",
    "ja": "クウェート市",
+   "nameFrom": "Wikidata",
    "country": "KW",
    "countryJa": "クウェート",
    "airports": [
@@ -1289,6 +1324,7 @@
   {
    "cityCode": "LAS",
    "ja": "ラスベガス",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1305,6 +1341,7 @@
   {
    "cityCode": "LAX",
    "ja": "ロサンゼルス",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1327,6 +1364,7 @@
   {
    "cityCode": "LCA",
    "ja": "ラルナカ",
+   "nameFrom": "Wikidata",
    "country": "CY",
    "countryJa": "キプロス",
    "airports": [
@@ -1343,6 +1381,7 @@
   {
    "cityCode": "LED",
    "ja": "サンクトペテルブルク",
+   "nameFrom": "Wikidata",
    "country": "RU",
    "countryJa": "ロシア",
    "airports": [
@@ -1359,6 +1398,7 @@
   {
    "cityCode": "LIM",
    "ja": "リマ",
+   "nameFrom": "過去問",
    "country": "PE",
    "countryJa": "ペルー",
    "airports": [
@@ -1376,6 +1416,7 @@
   {
    "cityCode": "LIS",
    "ja": "リスボン",
+   "nameFrom": "過去問",
    "country": "PT",
    "countryJa": "ポルトガル",
    "airports": [
@@ -1393,6 +1434,7 @@
   {
    "cityCode": "LON",
    "ja": "ロンドン",
+   "nameFrom": "Wikidata",
    "country": "GB",
    "countryJa": "イギリス",
    "airports": [
@@ -1435,12 +1477,13 @@
   {
    "cityCode": "LUX",
    "ja": "ルクセンブルク市",
+   "nameFrom": "Wikidata",
    "country": "LU",
    "countryJa": "ルクセンブルク",
    "airports": [
     {
      "code": "LUX",
-     "ja": "ルクセンブルク-フィンデル空港",
+     "ja": "ルクセンブルク＝フィンデル空港",
      "intlRank": 68
     }
    ],
@@ -1451,6 +1494,7 @@
   {
    "cityCode": "LXR",
    "ja": "ルクソール",
+   "nameFrom": "Wikidata",
    "country": "EG",
    "countryJa": "エジプト",
    "airports": [
@@ -1467,18 +1511,14 @@
   {
    "cityCode": "LYS",
    "ja": "リヨン",
+   "nameFrom": "Wikidata",
    "country": "FR",
    "countryJa": "フランス",
    "airports": [
     {
      "code": "LYS",
-     "ja": "サン＝テグジュペリ国際空港",
+     "ja": "リヨン・サン＝テグジュペリ空港",
      "intlRank": 98
-    },
-    {
-     "code": "GNB",
-     "ja": "グルノーブル空港",
-     "intlRank": 734
     }
    ],
    "from": [
@@ -1488,6 +1528,7 @@
   {
    "cityCode": "MAD",
    "ja": "マドリード",
+   "nameFrom": "過去問",
    "country": "ES",
    "countryJa": "スペイン",
    "airports": [
@@ -1505,6 +1546,7 @@
   {
    "cityCode": "MAN",
    "ja": "マンチェスター",
+   "nameFrom": "Wikidata",
    "country": "GB",
    "countryJa": "イギリス",
    "airports": [
@@ -1521,6 +1563,7 @@
   {
    "cityCode": "MBJ",
    "ja": "モンテゴ・ベイ",
+   "nameFrom": "Wikidata",
    "country": "JM",
    "countryJa": "ジャマイカ",
    "airports": [
@@ -1537,6 +1580,7 @@
   {
    "cityCode": "MCT",
    "ja": "マスカット",
+   "nameFrom": "Wikidata",
    "country": "OM",
    "countryJa": "オマーン",
    "airports": [
@@ -1553,6 +1597,7 @@
   {
    "cityCode": "MEL",
    "ja": "メルボルン",
+   "nameFrom": "過去問",
    "country": "AU",
    "countryJa": "オーストラリア",
    "airports": [
@@ -1575,6 +1620,7 @@
   {
    "cityCode": "MEX",
    "ja": "メキシコシティ",
+   "nameFrom": "過去問",
    "country": "MX",
    "countryJa": "メキシコ",
    "airports": [
@@ -1592,6 +1638,7 @@
   {
    "cityCode": "MFM",
    "ja": "マカオ",
+   "nameFrom": "Wikidata",
    "country": "MO",
    "countryJa": "マカオ",
    "airports": [
@@ -1608,6 +1655,7 @@
   {
    "cityCode": "MIA",
    "ja": "マイアミ",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1620,11 +1668,6 @@
      "code": "FLL",
      "ja": "フォートローダーデール・ハリウッド国際空港",
      "intlRank": 78
-    },
-    {
-     "code": "FXE",
-     "ja": "フォートローダデール・エグゼクティブ空港",
-     "intlRank": 1102
     }
    ],
    "from": [
@@ -1635,6 +1678,7 @@
   {
    "cityCode": "MIL",
    "ja": "ミラノ",
+   "nameFrom": "過去問",
    "country": "IT",
    "countryJa": "イタリア",
    "airports": [
@@ -1645,7 +1689,7 @@
     },
     {
      "code": "LIN",
-     "ja": "ミラノ・リナーテ国際空港",
+     "ja": "ミラノ・リナーテ空港",
      "intlRank": 110
     },
     {
@@ -1662,6 +1706,7 @@
   {
    "cityCode": "MNL",
    "ja": "マニラ",
+   "nameFrom": "Wikidata",
    "country": "PH",
    "countryJa": "フィリピン",
    "airports": [
@@ -1678,6 +1723,7 @@
   {
    "cityCode": "MOW",
    "ja": "モスクワ",
+   "nameFrom": "Wikidata",
    "country": "RU",
    "countryJa": "ロシア",
    "airports": [
@@ -1710,6 +1756,7 @@
   {
    "cityCode": "MRS",
    "ja": "マルセイユ",
+   "nameFrom": "Wikidata",
    "country": "FR",
    "countryJa": "フランス",
    "airports": [
@@ -1727,6 +1774,7 @@
   {
    "cityCode": "MUC",
    "ja": "ミュンヘン",
+   "nameFrom": "Wikidata",
    "country": "DE",
    "countryJa": "ドイツ",
    "airports": [
@@ -1734,11 +1782,6 @@
      "code": "MUC",
      "ja": "ミュンヘン空港",
      "intlRank": 7
-    },
-    {
-     "code": "AGB",
-     "ja": "アウクスブルク空港",
-     "intlRank": 1125
     }
    ],
    "from": [
@@ -1749,6 +1792,7 @@
   {
    "cityCode": "NBO",
    "ja": "ナイロビ",
+   "nameFrom": "過去問",
    "country": "KE",
    "countryJa": "ケニア",
    "airports": [
@@ -1756,11 +1800,6 @@
      "code": "NBO",
      "ja": "ジョモ・ケニヤッタ国際空港",
      "intlRank": 106
-    },
-    {
-     "code": "WIL",
-     "ja": "ウィルソン空港",
-     "intlRank": 530
     }
    ],
    "from": [
@@ -1771,6 +1810,7 @@
   {
    "cityCode": "NCE",
    "ja": "ニース",
+   "nameFrom": "Wikidata",
    "country": "FR",
    "countryJa": "フランス",
    "airports": [
@@ -1788,6 +1828,7 @@
   {
    "cityCode": "NYC",
    "ja": "ニューヨーク",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1798,7 +1839,7 @@
     },
     {
      "code": "EWR",
-     "ja": "ニューアーク・リバティー国際空港駅",
+     "ja": "ニューアーク・リバティー国際空港",
      "intlRank": 33
     },
     {
@@ -1815,6 +1856,7 @@
   {
    "cityCode": "OOL",
    "ja": "ゴールドコースト",
+   "nameFrom": "Wikidata",
    "country": "AU",
    "countryJa": "オーストラリア",
    "airports": [
@@ -1831,6 +1873,7 @@
   {
    "cityCode": "OPO",
    "ja": "ポルト",
+   "nameFrom": "Wikidata",
    "country": "PT",
    "countryJa": "ポルトガル",
    "airports": [
@@ -1847,6 +1890,7 @@
   {
    "cityCode": "ORL",
    "ja": "オーランド",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1864,6 +1908,7 @@
   {
    "cityCode": "OSL",
    "ja": "オスロ",
+   "nameFrom": "過去問",
    "country": "NO",
    "countryJa": "ノルウェー",
    "airports": [
@@ -1871,11 +1916,6 @@
      "code": "OSL",
      "ja": "オスロ空港",
      "intlRank": 49
-    },
-    {
-     "code": "TRF",
-     "ja": "オスロ・トルプ",
-     "intlRank": 391
     }
    ],
    "from": [
@@ -1886,6 +1926,7 @@
   {
    "cityCode": "PAR",
    "ja": "パリ",
+   "nameFrom": "過去問",
    "country": "FR",
    "countryJa": "フランス",
    "airports": [
@@ -1918,6 +1959,7 @@
   {
    "cityCode": "PHL",
    "ja": "フィラデルフィア",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1934,6 +1976,7 @@
   {
    "cityCode": "PHX",
    "ja": "フェニックス",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -1941,11 +1984,6 @@
      "code": "PHX",
      "ja": "フェニックス・スカイハーバー国際空港",
      "intlRank": 209
-    },
-    {
-     "code": "AZA",
-     "ja": "Williams Gateway 空港",
-     "intlRank": 1076
     }
    ],
    "from": [
@@ -1955,6 +1993,7 @@
   {
    "cityCode": "PNH",
    "ja": "プノンペン",
+   "nameFrom": "Wikidata",
    "country": "KH",
    "countryJa": "カンボジア",
    "airports": [
@@ -1971,6 +2010,7 @@
   {
    "cityCode": "PRG",
    "ja": "プラハ",
+   "nameFrom": "Wikidata",
    "country": "CZ",
    "countryJa": "チェコ",
    "airports": [
@@ -1987,6 +2027,7 @@
   {
    "cityCode": "PTY",
    "ja": "パナマ市",
+   "nameFrom": "Wikidata",
    "country": "PA",
    "countryJa": "パナマ",
    "airports": [
@@ -2003,6 +2044,7 @@
   {
    "cityCode": "PUJ",
    "ja": "プンタ・カナ",
+   "nameFrom": "Wikidata",
    "country": "DO",
    "countryJa": "ドミニカ共和国",
    "airports": [
@@ -2019,6 +2061,7 @@
   {
    "cityCode": "REK",
    "ja": "レイキャヴィーク",
+   "nameFrom": "Wikidata",
    "country": "IS",
    "countryJa": "アイスランド",
    "airports": [
@@ -2040,6 +2083,7 @@
   {
    "cityCode": "RIO",
    "ja": "リオデジャネイロ",
+   "nameFrom": "過去問",
    "country": "BR",
    "countryJa": "ブラジル",
    "airports": [
@@ -2056,12 +2100,13 @@
   {
    "cityCode": "RIX",
    "ja": "リーガ",
+   "nameFrom": "Wikidata",
    "country": "LV",
    "countryJa": "ラトビア",
    "airports": [
     {
      "code": "RIX",
-     "ja": "リガ国際空港",
+     "ja": "リーガ国際空港",
      "intlRank": 87
     }
    ],
@@ -2072,6 +2117,7 @@
   {
    "cityCode": "ROM",
    "ja": "ローマ",
+   "nameFrom": "Wikidata",
    "country": "IT",
    "countryJa": "イタリア",
    "airports": [
@@ -2094,6 +2140,7 @@
   {
    "cityCode": "RUH",
    "ja": "リヤド",
+   "nameFrom": "Wikidata",
    "country": "SA",
    "countryJa": "サウジアラビア",
    "airports": [
@@ -2110,6 +2157,7 @@
   {
    "cityCode": "SAL",
    "ja": "サンサルバドル",
+   "nameFrom": "Wikidata",
    "country": "SV",
    "countryJa": "エルサルバドル",
    "airports": [
@@ -2124,8 +2172,32 @@
    ]
   },
   {
+   "cityCode": "SAO",
+   "ja": "サンパウロ",
+   "nameFrom": "過去問",
+   "country": "BR",
+   "countryJa": "ブラジル",
+   "airports": [
+    {
+     "code": "GRU",
+     "ja": "グアルーリョス国際空港",
+     "intlRank": 85
+    },
+    {
+     "code": "VCP",
+     "ja": "ヴィラコッポス国際空港",
+     "intlRank": 576
+    }
+   ],
+   "from": [
+    "optd-top",
+    "past-r4-r6"
+   ]
+  },
+  {
    "cityCode": "SCL",
    "ja": "サンティアゴ",
+   "nameFrom": "Wikidata",
    "country": "CL",
    "countryJa": "チリ",
    "airports": [
@@ -2141,7 +2213,8 @@
   },
   {
    "cityCode": "SDQ",
-   "ja": "サント・ドミンゴ",
+   "ja": "サントドミンゴ",
+   "nameFrom": "Wikidata",
    "country": "DO",
    "countryJa": "ドミニカ共和国",
    "airports": [
@@ -2149,11 +2222,6 @@
      "code": "SDQ",
      "ja": "ラス・アメリカス国際空港",
      "intlRank": 116
-    },
-    {
-     "code": "JBQ",
-     "ja": "ラ・イサベラ国際空港",
-     "intlRank": 626
     }
    ],
    "from": [
@@ -2163,6 +2231,7 @@
   {
    "cityCode": "SEA",
    "ja": "シアトル",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -2180,6 +2249,7 @@
   {
    "cityCode": "SEL",
    "ja": "ソウル",
+   "nameFrom": "Wikidata",
    "country": "KR",
    "countryJa": "韓国",
    "airports": [
@@ -2202,6 +2272,7 @@
   {
    "cityCode": "SFO",
    "ja": "サンフランシスコ",
+   "nameFrom": "過去問",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -2219,6 +2290,7 @@
   {
    "cityCode": "SGN",
    "ja": "ホーチミン",
+   "nameFrom": "過去問",
    "country": "VN",
    "countryJa": "ベトナム",
    "airports": [
@@ -2236,6 +2308,7 @@
   {
    "cityCode": "SHA",
    "ja": "上海",
+   "nameFrom": "過去問",
    "country": "CN",
    "countryJa": "中国",
    "airports": [
@@ -2258,6 +2331,7 @@
   {
    "cityCode": "SHJ",
    "ja": "シャールジャ",
+   "nameFrom": "Wikidata",
    "country": "AE",
    "countryJa": "アラブ首長国連邦",
    "airports": [
@@ -2274,6 +2348,7 @@
   {
    "cityCode": "SIN",
    "ja": "シンガポール",
+   "nameFrom": "過去問",
    "country": "SG",
    "countryJa": "シンガポール",
    "airports": [
@@ -2296,6 +2371,7 @@
   {
    "cityCode": "SIP",
    "ja": "シンフェロポリ",
+   "nameFrom": "Wikidata",
    "country": "UA",
    "countryJa": "ウクライナ",
    "airports": [
@@ -2312,6 +2388,7 @@
   {
    "cityCode": "SJC",
    "ja": "サンノゼ",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -2328,6 +2405,7 @@
   {
    "cityCode": "SJD",
    "ja": "サン・ホセ・デル・カボ",
+   "nameFrom": "Wikidata",
    "country": "MX",
    "countryJa": "メキシコ",
    "airports": [
@@ -2344,6 +2422,7 @@
   {
    "cityCode": "SJO",
    "ja": "サンホセ",
+   "nameFrom": "Wikidata",
    "country": "CR",
    "countryJa": "コスタリカ",
    "airports": [
@@ -2359,7 +2438,8 @@
   },
   {
    "cityCode": "SJU",
-   "ja": "サン・フアン",
+   "ja": "サンフアン",
+   "nameFrom": "Wikidata",
    "country": "PR",
    "countryJa": "プエルトリコ",
    "airports": [
@@ -2376,6 +2456,7 @@
   {
    "cityCode": "SOF",
    "ja": "ソフィア",
+   "nameFrom": "Wikidata",
    "country": "BG",
    "countryJa": "ブルガリア",
    "airports": [
@@ -2392,6 +2473,7 @@
   {
    "cityCode": "STO",
    "ja": "ストックホルム",
+   "nameFrom": "Wikidata",
    "country": "SE",
    "countryJa": "スウェーデン",
    "airports": [
@@ -2419,6 +2501,7 @@
   {
    "cityCode": "STR",
    "ja": "シュトゥットガルト",
+   "nameFrom": "Wikidata",
    "country": "DE",
    "countryJa": "ドイツ",
    "airports": [
@@ -2435,6 +2518,7 @@
   {
    "cityCode": "SXM",
    "ja": "シント・マールテン",
+   "nameFrom": "Wikidata",
    "country": "SX",
    "countryJa": "シント・マールテン",
    "airports": [
@@ -2451,6 +2535,7 @@
   {
    "cityCode": "SYD",
    "ja": "シドニー",
+   "nameFrom": "過去問",
    "country": "AU",
    "countryJa": "オーストラリア",
    "airports": [
@@ -2468,6 +2553,7 @@
   {
    "cityCode": "TAO",
    "ja": "青島",
+   "nameFrom": "Wikidata",
    "country": "CN",
    "countryJa": "中国",
    "airports": [
@@ -2484,6 +2570,7 @@
   {
    "cityCode": "TLV",
    "ja": "テルアビブ",
+   "nameFrom": "Wikidata",
    "country": "IL",
    "countryJa": "イスラエル",
    "airports": [
@@ -2500,6 +2587,7 @@
   {
    "cityCode": "TPE",
    "ja": "台北",
+   "nameFrom": "Wikidata",
    "country": "TW",
    "countryJa": "台湾",
    "airports": [
@@ -2521,6 +2609,7 @@
   {
    "cityCode": "TUN",
    "ja": "チュニス",
+   "nameFrom": "Wikidata",
    "country": "TN",
    "countryJa": "チュニジア",
    "airports": [
@@ -2537,6 +2626,7 @@
   {
    "cityCode": "VCE",
    "ja": "ヴェネツィア",
+   "nameFrom": "Wikidata",
    "country": "IT",
    "countryJa": "イタリア",
    "airports": [
@@ -2558,6 +2648,7 @@
   {
    "cityCode": "VIE",
    "ja": "ウィーン",
+   "nameFrom": "過去問",
    "country": "AT",
    "countryJa": "オーストリア",
    "airports": [
@@ -2575,6 +2666,7 @@
   {
    "cityCode": "WAS",
    "ja": "ワシントンD.C.",
+   "nameFrom": "Wikidata",
    "country": "US",
    "countryJa": "アメリカ",
    "airports": [
@@ -2602,6 +2694,7 @@
   {
    "cityCode": "WAW",
    "ja": "ワルシャワ",
+   "nameFrom": "Wikidata",
    "country": "PL",
    "countryJa": "ポーランド",
    "airports": [
@@ -2618,6 +2711,7 @@
   {
    "cityCode": "YMQ",
    "ja": "モントリオール",
+   "nameFrom": "Wikidata",
    "country": "CA",
    "countryJa": "カナダ",
    "airports": [
@@ -2634,6 +2728,7 @@
   {
    "cityCode": "YTO",
    "ja": "トロント",
+   "nameFrom": "Wikidata",
    "country": "CA",
    "countryJa": "カナダ",
    "airports": [
@@ -2661,6 +2756,7 @@
   {
    "cityCode": "YVR",
    "ja": "バンクーバー",
+   "nameFrom": "過去問",
    "country": "CA",
    "countryJa": "カナダ",
    "airports": [
@@ -2678,6 +2774,7 @@
   {
    "cityCode": "YYC",
    "ja": "カルガリー",
+   "nameFrom": "Wikidata",
    "country": "CA",
    "countryJa": "カナダ",
    "airports": [
@@ -2694,7 +2791,8 @@
   },
   {
    "cityCode": "ZRH",
-   "ja": "チューリッヒ",
+   "ja": "チューリヒ",
+   "nameFrom": "過去問",
    "country": "CH",
    "countryJa": "スイス",
    "airports": [
@@ -2712,8 +2810,8 @@
  ],
  "missing": [
   "CGN（都市名が決まらない）",
+  "EAP（都市ではない（ユーロエアポート・バーゼル＝ミュールーズ空港））",
   "PMI（都市名が決まらない）",
-  "SAO（都市名が決まらない）",
   "TCI（都市名が決まらない）"
  ]
 }

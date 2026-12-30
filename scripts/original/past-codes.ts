@@ -32,6 +32,23 @@ export const NOT_CODES = new Set([
   'EUR',
 ]);
 
+/** 「リマ（LIM）」のように、かっこの前に書かれた日本語の地名。試験での表記 */
+export function pastNames(texts: string[]): Map<string, string[]> {
+  const m = new Map<string, Set<string>>();
+  for (const t of texts) {
+    const flat = t.replace(/[ \u3000]/g, '');
+    for (const x of flat.matchAll(
+      /([\u30A1-\u30FA\u30FC\u30FB\uFF1D\u4E00-\u9FFF]{2,20})[（(]([A-Z]{3})[）)]/g,
+    )) {
+      const code = x[2] as string;
+      if (NOT_CODES.has(code)) continue;
+      const name = (x[1] as string).replace(/^(発|着|経由)/, '');
+      m.set(code, (m.get(code) ?? new Set()).add(name));
+    }
+  }
+  return new Map([...m].map(([k, v]) => [k, [...v]]));
+}
+
 export function pastCodes(texts: string[]): Map<string, number> {
   const counts = new Map<string, number>();
   for (const t of texts) {
@@ -45,11 +62,17 @@ export function pastCodes(texts: string[]): Map<string, number> {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const files = readdirSync(textDir).filter((f) => PAST_FILES.test(f));
-  const counts = pastCodes(files.map((f) => readFileSync(join(textDir, f), 'utf8')));
+  const texts = files.map((f) => readFileSync(join(textDir, f), 'utf8'));
+  const counts = pastCodes(texts);
+  const names = pastNames(texts);
   const out = join(root, 'content/private/public/past-codes.json');
   writeFileSync(
     out,
-    JSON.stringify({ files, codes: Object.fromEntries([...counts].sort()) }, null, 1) + '\n',
+    JSON.stringify(
+      { files, codes: Object.fromEntries([...counts].sort()), names: Object.fromEntries([...names].sort()) },
+      null,
+      1,
+    ) + '\n',
   );
   console.log(
     `${files.length} ファイルから ${counts.size} 個の3文字を集めた（照合表で空港・都市コードか確かめる）`,

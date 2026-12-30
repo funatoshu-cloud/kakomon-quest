@@ -236,7 +236,8 @@ function codes() {
       const ja = wdAirlines
         .filter((x) => x.code?.value === code && !/^Q\d+$/.test(x.itemLabel?.value ?? ''))
         .map((x) => ({
-          ja: x.itemLabel?.value as string,
+          // 日本語版ウィキペディアの記事名、なければ Wikidata のラベル
+          ja: (x.jawiki?.value.replace(/ \(.*\)$/, '') ?? x.itemLabel?.value) as string,
           en: x.enLabel?.value ?? '',
           country: x.countryLabel?.value ?? '',
         }));

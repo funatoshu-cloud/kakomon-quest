@@ -5,7 +5,7 @@
  * 1. OpenTravelData の路線表（optd_airline_por.csv）で、国際線の便数が多い空港の上位 TOP 位（日本の空港を除く）
  * 2. 令和4〜6年度の過去問に出た空港・都市コード（content/private/public/past-codes.json）
  * の都市を合わせる。各都市の空港は、上の 1 か 2 に入るもの、または国際線が1便でもあるものに限る
- * （国内線だけの小さな空港を外す）。都市名の末尾の「市」「特別市」は外す（国名と同じになるときは残す）。日本語名は Wikidata（空港は IATA コード、都市は GeoNames ID）から取る。
+ * （国内線だけの小さな空港を外す）。都市名は、過去問に「リマ（LIM）」のように書かれていればその表記を使う。都市名の末尾の「市」「特別市」は外す（国名と同じになるときは残す）。日本語名は Wikidata（空港は IATA コード、都市は GeoNames ID）から取る。
  *
  * 使い方:
  *   npx tsx scripts/original/past-codes.ts      （過去問のコード）
@@ -164,8 +164,13 @@ export function majorCities() {
   const cand = candidates();
   const wdCities = wd('wikidata-cities.json');
   const wdAirports = wd('wikidata-airports.json');
+  /** 日本語版ウィキペディアの記事名（「ポルト (ポルトガル)」の括弧は外す） */
+  const title = (b: WdBinding) => b.jawiki?.value.replace(/ \(.*\)$/, '');
+  /** 都市名: 日本語版ウィキペディアの記事名、なければ Wikidata のラベル */
   const cityJa = (g: string) => {
-    const names = [...new Set(wdCities.filter((b) => b.gn?.value === g).map((b) => b.itemLabel?.value))];
+    const names = [
+      ...new Set(wdCities.filter((b) => b.gn?.value === g).map((b) => title(b) ?? b.itemLabel?.value)),
+    ];
     return names.filter(isLabel) as string[];
   };
   const wdCountries = wd('wikidata-countries.json');
@@ -190,7 +195,18 @@ export function majorCities() {
    * 都市名: GeoNames ID で引いた名前が1つならそれ。2つ以上なら空港の所在地と一致するもの。
    * なければ空港の所在地のうち最も多いもの（同数なら決めずに外す）。
    */
+  const pastFile = join(root, 'content/private/public/past-codes.json');
+  const pastNames = existsSync(pastFile)
+    ? ((JSON.parse(readFileSync(pastFile, 'utf8')) as { names?: Record<string, string[]> }).names ?? {})
+    : {};
+  /** 過去問での表記（都市コードか、その都市の空港コードの前に書かれた名前）。1つに決まるときだけ */
+  const examName = (c: Candidate) => {
+    const ns = new Set([c.cityCode, ...c.airports.map((a) => a.code)].flatMap((k) => pastNames[k] ?? []));
+    return ns.size === 1 ? [...ns][0] : undefined;
+  };
   const cityName = (c: Candidate) => {
+    const exam = examName(c);
+    if (exam) return exam;
     const byGn = cityJa(c.geonameId);
     const served = servedJa(c.airports.map((a) => a.code));
     if (byGn.length === 1) return byGn[0];
@@ -202,8 +218,19 @@ export function majorCities() {
     if (!first || (second && second[1] === first[1])) return undefined;
     return first[0];
   };
-  const airportJa = (code: string) =>
-    wdAirports.find((b) => b.code?.value === code && isLabel(b.itemLabel?.value))?.itemLabel?.value;
+  /** 空港名: 日本語版ウィキペディアの記事名。記事のない空港は小さいので表に入れない */
+  const airportJa = (code: string) => {
+    // 同じコードに駅や基地の項目もあるので、記事名が「空港」で終わるものだけを見る
+    const ts = [
+      ...new Set(
+        wdAirports
+          .filter((b) => b.code?.value === code)
+          .map(title)
+          .filter((t): t is string => !!t && /空港$/.test(t)),
+      ),
+    ];
+    return ts.length === 1 ? ts[0] : undefined;
+  };
 
   const missing: string[] = [];
   const cities = [];
@@ -212,20 +239,16 @@ export function majorCities() {
     const full = cityName(c);
     const short = full?.replace(/(特別市|市)$/, '');
     const ja = short && short !== country ? short : full;
-    const airports = c.airports.map((a) => ({
-      code: a.code,
-      ja: airportJa(a.code),
-      intlRank: a.rank ?? null,
-    }));
-    if (!ja || !country || airports.some((a) => !a.ja)) {
+    const airports = c.airports
+      .map((a) => ({ code: a.code, ja: airportJa(a.code), intlRank: a.rank ?? null }))
+      .filter((a) => a.ja);
+    const notCity = !!ja && /空港$|エアポート$/.test(ja);
+    if (!ja || notCity || !country || airports.length === 0) {
       const why = [
         !ja && '都市名が決まらない',
         !country && '国名がない',
-        airports.some((a) => !a.ja) &&
-          `空港名なし ${airports
-            .filter((a) => !a.ja)
-            .map((a) => a.code)
-            .join(',')}`,
+        notCity && `都市ではない（${ja}）`,
+        airports.length === 0 && '日本語版ウィキペディアに記事のある空港がない',
       ];
       missing.push(`${c.cityCode}（${why.filter(Boolean).join('、')}）`);
       continue;
@@ -233,6 +256,7 @@ export function majorCities() {
     cities.push({
       cityCode: c.cityCode,
       ja,
+      nameFrom: examName(c) ? '過去問' : 'Wikidata',
       country: c.country,
       countryJa: country,
       airports,

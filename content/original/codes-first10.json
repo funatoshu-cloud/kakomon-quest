@@ -128,10 +128,10 @@
       "explanation": {
         "keyPoint": "ZRH はスイスのチューリッヒ空港。",
         "perOption": {
-          "a": "該当する。ZRH はチューリッヒ空港（スイス）。スイスにはほかに GVA（ジュネーブ空港）がある。",
-          "b": "誤り。ZRH はオーストリアではなく、スイスのチューリッヒにある。オーストリアの空港の例: VIE（ウィーン国際空港）。",
-          "c": "誤り。ZRH はドイツではなく、スイスのチューリッヒにある。ドイツの空港の例: FRA（フランクフルト空港）。",
-          "d": "誤り。ZRH はフランスではなく、スイスのチューリッヒにある。フランスの空港の例: CDG（パリ＝シャルル・ド・ゴール空港）。"
+          "a": "該当する。ZRH はチューリッヒ空港（スイス）。スイスにはほかに GVA（ジュネーヴ空港）がある。",
+          "b": "誤り。ZRH はオーストリアではなく、スイスのチューリヒにある。オーストリアの空港の例: VIE（ウィーン国際空港）。",
+          "c": "誤り。ZRH はドイツではなく、スイスのチューリヒにある。ドイツの空港の例: FRA（フランクフルト空港）。",
+          "d": "誤り。ZRH はフランスではなく、スイスのチューリヒにある。フランスの空港の例: CDG（パリ＝シャルル・ド・ゴール空港）。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
@@ -406,7 +406,7 @@
         },
         {
           "id": "d",
-          "text": "スイスインターナショナルエアラインズ"
+          "text": "スイス インターナショナル エアラインズ"
         }
       ],
       "answer": [
@@ -419,7 +419,7 @@
           "a": "該当する。ルフトハンザドイツ航空（ドイツ、スターアライアンス）のコードは LH。",
           "b": "誤り。スカンジナビア航空（デンマーク、スカイチーム）のコードは SK。",
           "c": "誤り。オーストリア航空（オーストリア、スターアライアンス）のコードは OS。",
-          "d": "誤り。スイスインターナショナルエアラインズ（スイス、スターアライアンス）のコードは LX。"
+          "d": "誤り。スイス インターナショナル エアラインズ（スイス、スターアライアンス）のコードは LX。"
         },
         "reference": "OurAirports（airports.csv）（https://ourairports.com/data/）、OpenTravelData（optd_por_public.csv、optd_airlines.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）",
         "status": "draft"
