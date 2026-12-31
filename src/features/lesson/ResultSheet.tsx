@@ -1,5 +1,6 @@
 import type { Question } from '../../content/schema';
 import { grade } from '../../domain/scoring';
+import { Yomi } from '../Furigana';
 import type { Pending } from '../../domain/session';
 
 interface Props {
@@ -26,8 +27,12 @@ export function ResultSheet({ question: q, pending, order, reported, onGuess, on
       shown.add(id);
       return (
         <li key={id}>
-          <p className="opt">{label ? label(id) : text(id)}</p>
-          <p className="why">{why(id)}</p>
+          <p className="opt">
+            <Yomi text={label ? label(id) : text(id)} />
+          </p>
+          <p className="why">
+            <Yomi text={why(id)} />
+          </p>
         </li>
       );
     });
@@ -68,7 +73,9 @@ export function ResultSheet({ question: q, pending, order, reported, onGuess, on
         {yourWrong}
         <section>
           <h3>正解の根拠</h3>
-          <p className="answer-line">正解: {q.answer.map(text).join('、')}</p>
+          <p className="answer-line">
+            正解: <Yomi text={q.answer.map(text).join('、')} />
+          </p>
           {isCombo ? (
             <ul className="reasons">{(q.statements ?? []).map((s) => reasonList([s.id], statementLabel))}</ul>
           ) : (
@@ -77,9 +84,11 @@ export function ResultSheet({ question: q, pending, order, reported, onGuess, on
         </section>
         <section className="keypoint">
           <h3>覚える規則</h3>
-          <p>{ex.keyPoint}</p>
+          <p>
+            <Yomi text={ex.keyPoint} />
+          </p>
           <p className="ref">
-            参照: {ex.reference}
+            参照: <Yomi text={ex.reference} />
             {ex.status === 'draft' && <span className="badge">未確認</span>}
           </p>
         </section>
@@ -89,8 +98,12 @@ export function ResultSheet({ question: q, pending, order, reported, onGuess, on
             <ul className="reasons">
               {restIds.map((id) => (
                 <li key={id}>
-                  <p className="opt">{text(id)}</p>
-                  <p className="why">{why(id)}</p>
+                  <p className="opt">
+                    <Yomi text={text(id)} />
+                  </p>
+                  <p className="why">
+                    <Yomi text={why(id)} />
+                  </p>
                 </li>
               ))}
             </ul>

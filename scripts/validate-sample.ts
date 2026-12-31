@@ -8,7 +8,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const dir = join(root, 'content/sample');
 let failed = false;
 
-for (const name of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+for (const name of readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'readings.json')) {
   const result = parseQuestionBank(readFileSync(join(dir, name), 'utf8'));
   if (result.ok) {
     const byFormat: Record<string, number> = {};

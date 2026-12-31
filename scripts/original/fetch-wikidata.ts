@@ -42,7 +42,7 @@ export const AIRPORT_CODES = [
 ];
 export const AIRLINE_CODES = ['LH', 'LX', 'OS', 'SK', 'QR', 'EK', 'EY', 'GF'];
 
-async function sparql(query: string): Promise<unknown> {
+export async function sparql(query: string): Promise<unknown> {
   const url = `https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`;
   const res = await fetch(url, {
     headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'kakomon-quest-data-check/0.1' },

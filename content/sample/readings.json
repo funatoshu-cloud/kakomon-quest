@@ -1,0 +1,817 @@
+{
+  "version": 1,
+  "words": {
+    "に関する": {
+      "kana": "にかんする",
+      "from": "dict"
+    },
+    "一つ": {
+      "kana": "ひとつ",
+      "from": "dict"
+    },
+    "一致": {
+      "kana": "いっち",
+      "from": "dict"
+    },
+    "一般的": {
+      "kana": "いっぱんてき",
+      "from": "dict"
+    },
+    "三重県": {
+      "kana": "みえけん",
+      "from": "wikidata"
+    },
+    "下呂": {
+      "kana": "げろ",
+      "from": "dict"
+    },
+    "世界": {
+      "kana": "せかい",
+      "from": "dict"
+    },
+    "両方": {
+      "kana": "りょうほう",
+      "from": "dict"
+    },
+    "主たる": {
+      "kana": "しゅたる",
+      "from": "dict"
+    },
+    "代表的": {
+      "kana": "だいひょうてき",
+      "from": "dict"
+    },
+    "以上": {
+      "kana": "いじょう",
+      "from": "dict"
+    },
+    "伊勢湾": {
+      "kana": "いせわん",
+      "from": "dict"
+    },
+    "使う": {
+      "kana": "つかう",
+      "from": "dict"
+    },
+    "使える": {
+      "kana": "つかえる",
+      "from": "dict"
+    },
+    "全客室": {
+      "kana": "ぜんきゃくしつ",
+      "from": "dict"
+    },
+    "兼六園": {
+      "kana": "けんろくえん",
+      "from": "dict"
+    },
+    "内容": {
+      "kana": "ないよう",
+      "from": "dict"
+    },
+    "内陸": {
+      "kana": "ないりく",
+      "from": "dict"
+    },
+    "冬季": {
+      "kana": "とうき",
+      "from": "dict"
+    },
+    "出典": {
+      "kana": "しゅってん",
+      "from": "dict"
+    },
+    "出発": {
+      "kana": "しゅっぱつ",
+      "from": "dict"
+    },
+    "分前": {
+      "kana": "ふんまえ",
+      "from": "dict"
+    },
+    "分後": {
+      "kana": "ふんご",
+      "from": "dict"
+    },
+    "別": {
+      "kana": "べつ",
+      "from": "dict"
+    },
+    "別府": {
+      "kana": "べっぷ",
+      "from": "dict"
+    },
+    "利用": {
+      "kana": "りよう",
+      "from": "dict"
+    },
+    "到着": {
+      "kana": "とうちゃく",
+      "from": "dict"
+    },
+    "到着地": {
+      "kana": "とうちゃくち",
+      "from": "dict"
+    },
+    "到着時": {
+      "kana": "とうちゃくじ",
+      "from": "dict"
+    },
+    "前": {
+      "kana": "まえ",
+      "from": "dict"
+    },
+    "北西部": {
+      "kana": "ほくせいぶ",
+      "from": "dict"
+    },
+    "半島": {
+      "kana": "はんとう",
+      "from": "dict"
+    },
+    "取り違え": {
+      "kana": "とりちがえ",
+      "from": "dict"
+    },
+    "取扱": {
+      "kana": "とりあつかい",
+      "from": "dict"
+    },
+    "同じ": {
+      "kana": "おなじ",
+      "from": "dict"
+    },
+    "名園": {
+      "kana": "めいえん",
+      "from": "dict"
+    },
+    "名所": {
+      "kana": "めいしょ",
+      "from": "dict"
+    },
+    "含ま": {
+      "kana": "ふくま",
+      "from": "dict"
+    },
+    "営業所": {
+      "kana": "えいぎょうしょ",
+      "from": "dict"
+    },
+    "営業所ごと": {
+      "kana": "えいぎょうしょごと",
+      "from": "dict"
+    },
+    "四国": {
+      "kana": "しこく",
+      "from": "dict"
+    },
+    "国": {
+      "kana": "くに",
+      "from": "dict"
+    },
+    "国内": {
+      "kana": "こくない",
+      "from": "dict"
+    },
+    "国際": {
+      "kana": "こくさい",
+      "from": "dict"
+    },
+    "地理": {
+      "kana": "ちり",
+      "from": "dict"
+    },
+    "埼玉": {
+      "kana": "さいたま",
+      "from": "dict"
+    },
+    "場合": {
+      "kana": "ばあい",
+      "from": "dict"
+    },
+    "夏時間": {
+      "kana": "なつじかん",
+      "from": "dict"
+    },
+    "大分": {
+      "kana": "おおいた",
+      "from": "dict"
+    },
+    "大分県": {
+      "kana": "おおいたけん",
+      "from": "wikidata"
+    },
+    "大名": {
+      "kana": "だいみょう",
+      "from": "dict"
+    },
+    "太平洋": {
+      "kana": "たいへいよう",
+      "from": "dict"
+    },
+    "失効": {
+      "kana": "しっこう",
+      "from": "dict"
+    },
+    "奈良": {
+      "kana": "なら",
+      "from": "dict"
+    },
+    "奈良県": {
+      "kana": "ならけん",
+      "from": "wikidata"
+    },
+    "定め": {
+      "kana": "さだめ",
+      "from": "dict"
+    },
+    "宮殿": {
+      "kana": "きゅうでん",
+      "from": "dict"
+    },
+    "小石川": {
+      "kana": "こいしかわ",
+      "from": "dict"
+    },
+    "山中": {
+      "kana": "さんちゅう",
+      "from": "dict"
+    },
+    "山梨": {
+      "kana": "やまなし",
+      "from": "dict"
+    },
+    "岐阜": {
+      "kana": "ぎふ",
+      "from": "dict"
+    },
+    "岐阜県": {
+      "kana": "ぎふけん",
+      "from": "wikidata"
+    },
+    "岡山": {
+      "kana": "おかやま",
+      "from": "dict"
+    },
+    "岡山市": {
+      "kana": "おかやまし",
+      "from": "dict"
+    },
+    "岡山県": {
+      "kana": "おかやまけん",
+      "from": "wikidata"
+    },
+    "差": {
+      "kana": "さ",
+      "from": "dict"
+    },
+    "庭園": {
+      "kana": "ていえん",
+      "from": "dict"
+    },
+    "建造": {
+      "kana": "けんぞう",
+      "from": "dict"
+    },
+    "引い": {
+      "kana": "ひい",
+      "from": "dict"
+    },
+    "引く": {
+      "kana": "ひく",
+      "from": "dict"
+    },
+    "後楽園": {
+      "kana": "こうらくえん",
+      "from": "dict"
+    },
+    "必要": {
+      "kana": "ひつよう",
+      "from": "dict"
+    },
+    "意味": {
+      "kana": "いみ",
+      "from": "dict"
+    },
+    "愛媛県": {
+      "kana": "えひめけん",
+      "from": "wikidata"
+    },
+    "成田": {
+      "kana": "なりた",
+      "from": "dict"
+    },
+    "戻す": {
+      "kana": "もどす",
+      "from": "dict"
+    },
+    "所在": {
+      "kana": "しょざい",
+      "from": "dict"
+    },
+    "所在地": {
+      "kana": "しょざいち",
+      "from": "dict"
+    },
+    "扱う": {
+      "kana": "あつかう",
+      "from": "dict"
+    },
+    "扱える": {
+      "kana": "あつかえる",
+      "from": "dict"
+    },
+    "持つ": {
+      "kana": "もつ",
+      "from": "dict"
+    },
+    "挙げ": {
+      "kana": "あげ",
+      "from": "dict"
+    },
+    "提供": {
+      "kana": "ていきょう",
+      "from": "dict"
+    },
+    "搭乗": {
+      "kana": "とうじょう",
+      "from": "dict"
+    },
+    "数え": {
+      "kana": "かぞえ",
+      "from": "dict"
+    },
+    "文": {
+      "kana": "ぶん",
+      "from": "dict"
+    },
+    "料金": {
+      "kana": "りょうきん",
+      "from": "dict"
+    },
+    "新千歳": {
+      "kana": "しんせんさい",
+      "from": "dict"
+    },
+    "新千歳空港": {
+      "kana": "しんちとせくうこう",
+      "from": "dict"
+    },
+    "旅行": {
+      "kana": "りょこう",
+      "from": "dict"
+    },
+    "旅行業": {
+      "kana": "りょこうぎょう",
+      "from": "dict"
+    },
+    "日": {
+      "kana": "ひ",
+      "from": "dict"
+    },
+    "日本": {
+      "kana": "にっぽん",
+      "from": "dict"
+    },
+    "時刻": {
+      "kana": "じこく",
+      "from": "dict"
+    },
+    "時差": {
+      "kana": "じさ",
+      "from": "dict"
+    },
+    "時差表": {
+      "kana": "じさひょう",
+      "from": "dict"
+    },
+    "時間": {
+      "kana": "じかん",
+      "from": "dict"
+    },
+    "更新": {
+      "kana": "こうしん",
+      "from": "dict"
+    },
+    "書い": {
+      "kana": "かい",
+      "from": "dict"
+    },
+    "最大": {
+      "kana": "さいだい",
+      "from": "dict"
+    },
+    "月": {
+      "kana": "つき",
+      "from": "dict"
+    },
+    "有効": {
+      "kana": "ゆうこう",
+      "from": "dict"
+    },
+    "有名": {
+      "kana": "ゆうめい",
+      "from": "dict"
+    },
+    "有料": {
+      "kana": "ゆうりょう",
+      "from": "dict"
+    },
+    "朝食": {
+      "kana": "ちょうしょく",
+      "from": "dict"
+    },
+    "期間": {
+      "kana": "きかん",
+      "from": "dict"
+    },
+    "未確認": {
+      "kana": "みかくにん",
+      "from": "dict"
+    },
+    "本文": {
+      "kana": "ほんぶん",
+      "from": "dict"
+    },
+    "条文": {
+      "kana": "じょうぶん",
+      "from": "dict"
+    },
+    "東京": {
+      "kana": "とうきょう",
+      "from": "dict"
+    },
+    "松山市": {
+      "kana": "まつやまし",
+      "from": "dict"
+    },
+    "栃木": {
+      "kana": "とちぎ",
+      "from": "dict"
+    },
+    "栃木県": {
+      "kana": "とちぎけん",
+      "from": "wikidata"
+    },
+    "栗林公園": {
+      "kana": "りつりんこうえん",
+      "from": "dict"
+    },
+    "案内": {
+      "kana": "あんない",
+      "from": "dict"
+    },
+    "梅": {
+      "kana": "うめ",
+      "from": "dict"
+    },
+    "業務": {
+      "kana": "ぎょうむ",
+      "from": "dict"
+    },
+    "業法": {
+      "kana": "ぎょうほう",
+      "from": "dict"
+    },
+    "業者": {
+      "kana": "ぎょうしゃ",
+      "from": "dict"
+    },
+    "楽園": {
+      "kana": "らくえん",
+      "from": "dict"
+    },
+    "標準時": {
+      "kana": "ひょうじゅんじ",
+      "from": "dict"
+    },
+    "次": {
+      "kana": "つぎ",
+      "from": "dict"
+    },
+    "正しい": {
+      "kana": "ただしい",
+      "from": "dict"
+    },
+    "水戸": {
+      "kana": "みと",
+      "from": "dict"
+    },
+    "水戸市": {
+      "kana": "みとし",
+      "from": "dict"
+    },
+    "沖縄": {
+      "kana": "おきなわ",
+      "from": "dict"
+    },
+    "海": {
+      "kana": "うみ",
+      "from": "dict"
+    },
+    "海外": {
+      "kana": "かいがい",
+      "from": "dict"
+    },
+    "温泉": {
+      "kana": "おんせん",
+      "from": "dict"
+    },
+    "温泉地": {
+      "kana": "おんせんち",
+      "from": "dict"
+    },
+    "滋賀": {
+      "kana": "しが",
+      "from": "dict"
+    },
+    "無料": {
+      "kana": "むりょう",
+      "from": "dict"
+    },
+    "熊野灘": {
+      "kana": "くまのなだ",
+      "from": "dict"
+    },
+    "物群": {
+      "kana": "ぶつぐん",
+      "from": "dict"
+    },
+    "現地": {
+      "kana": "げんち",
+      "from": "dict"
+    },
+    "町": {
+      "kana": "まち",
+      "from": "dict"
+    },
+    "番号": {
+      "kana": "ばんごう",
+      "from": "dict"
+    },
+    "登録": {
+      "kana": "とうろく",
+      "from": "dict"
+    },
+    "直し": {
+      "kana": "なおし",
+      "from": "dict"
+    },
+    "直す": {
+      "kana": "なおす",
+      "from": "dict"
+    },
+    "県": {
+      "kana": "けん",
+      "from": "dict"
+    },
+    "知事": {
+      "kana": "ちじ",
+      "from": "dict"
+    },
+    "石川県": {
+      "kana": "いしかわけん",
+      "from": "wikidata"
+    },
+    "福岡": {
+      "kana": "ふくおか",
+      "from": "dict"
+    },
+    "福岡空港": {
+      "kana": "ふくおかくうこう",
+      "from": "dict"
+    },
+    "空港": {
+      "kana": "くうこう",
+      "from": "dict"
+    },
+    "空港名": {
+      "kana": "くうこうめい",
+      "from": "dict"
+    },
+    "管理者": {
+      "kana": "かんりしゃ",
+      "from": "dict"
+    },
+    "紀伊": {
+      "kana": "きい",
+      "from": "dict"
+    },
+    "組合せ": {
+      "kana": "くみあわせ",
+      "from": "dict"
+    },
+    "総合": {
+      "kana": "そうごう",
+      "from": "dict"
+    },
+    "締め切る": {
+      "kana": "しめきる",
+      "from": "dict"
+    },
+    "締切": {
+      "kana": "しめきり",
+      "from": "dict"
+    },
+    "群馬": {
+      "kana": "ぐんま",
+      "from": "dict"
+    },
+    "群馬県": {
+      "kana": "ぐんまけん",
+      "from": "wikidata"
+    },
+    "義務": {
+      "kana": "ぎむ",
+      "from": "dict"
+    },
+    "者": {
+      "kana": "もの",
+      "from": "dict"
+    },
+    "聖域": {
+      "kana": "せいいき",
+      "from": "dict"
+    },
+    "茨城県": {
+      "kana": "いばらきけん",
+      "from": "dict"
+    },
+    "草津": {
+      "kana": "くさつ",
+      "from": "dict"
+    },
+    "行う": {
+      "kana": "おこなう",
+      "from": "dict"
+    },
+    "行政庁": {
+      "kana": "ぎょうせいちょう",
+      "from": "dict"
+    },
+    "観光": {
+      "kana": "かんこう",
+      "from": "dict"
+    },
+    "観光庁": {
+      "kana": "かんこうちょう",
+      "from": "dict"
+    },
+    "計算": {
+      "kana": "けいさん",
+      "from": "dict"
+    },
+    "記述": {
+      "kana": "きじゅつ",
+      "from": "dict"
+    },
+    "誤り": {
+      "kana": "あやまり",
+      "from": "dict"
+    },
+    "読み": {
+      "kana": "よみ",
+      "from": "dict"
+    },
+    "資料": {
+      "kana": "しりょう",
+      "from": "dict"
+    },
+    "資格": {
+      "kana": "しかく",
+      "from": "dict"
+    },
+    "起算": {
+      "kana": "きさん",
+      "from": "dict"
+    },
+    "足し": {
+      "kana": "たし",
+      "from": "dict"
+    },
+    "足す": {
+      "kana": "たす",
+      "from": "dict"
+    },
+    "近く": {
+      "kana": "ちかく",
+      "from": "dict"
+    },
+    "近郊": {
+      "kana": "きんこう",
+      "from": "dict"
+    },
+    "追加": {
+      "kana": "ついか",
+      "from": "dict"
+    },
+    "進ん": {
+      "kana": "すすん",
+      "from": "dict"
+    },
+    "道後": {
+      "kana": "どうご",
+      "from": "dict"
+    },
+    "遠州灘": {
+      "kana": "えんしゅうなだ",
+      "from": "dict"
+    },
+    "選べ": {
+      "kana": "えらべ",
+      "from": "dict"
+    },
+    "選任": {
+      "kana": "せんにん",
+      "from": "dict"
+    },
+    "遺産": {
+      "kana": "いさん",
+      "from": "dict"
+    },
+    "遺跡": {
+      "kana": "いせき",
+      "from": "dict"
+    },
+    "那覇": {
+      "kana": "なは",
+      "from": "dict"
+    },
+    "那覇空港": {
+      "kana": "なはくうこう",
+      "from": "dict"
+    },
+    "都市": {
+      "kana": "とし",
+      "from": "dict"
+    },
+    "都道府県": {
+      "kana": "とどうふけん",
+      "from": "dict"
+    },
+    "金沢": {
+      "kana": "かなざわ",
+      "from": "dict"
+    },
+    "金沢市": {
+      "kana": "かなざわし",
+      "from": "dict"
+    },
+    "長官": {
+      "kana": "ちょうかん",
+      "from": "dict"
+    },
+    "長野": {
+      "kana": "ながの",
+      "from": "dict"
+    },
+    "長野県": {
+      "kana": "ながのけん",
+      "from": "wikidata"
+    },
+    "関西国際空港": {
+      "kana": "かんさいこくさいくうこう",
+      "from": "dict"
+    },
+    "限っ": {
+      "kana": "かぎっ",
+      "from": "dict"
+    },
+    "限ら": {
+      "kana": "かぎら",
+      "from": "dict"
+    },
+    "静岡県": {
+      "kana": "しずおかけん",
+      "from": "wikidata"
+    },
+    "面し": {
+      "kana": "めんし",
+      "from": "dict"
+    },
+    "飛行": {
+      "kana": "ひこう",
+      "from": "dict"
+    },
+    "首都": {
+      "kana": "しゅと",
+      "from": "dict"
+    },
+    "香川県": {
+      "kana": "かがわけん",
+      "from": "wikidata"
+    },
+    "駿河湾": {
+      "kana": "するがわん",
+      "from": "dict"
+    },
+    "高松市": {
+      "kana": "たかまつし",
+      "from": "dict"
+    },
+    "高知県": {
+      "kana": "こうちけん",
+      "from": "wikidata"
+    }
+  }
+}

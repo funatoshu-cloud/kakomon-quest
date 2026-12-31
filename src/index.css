@@ -512,3 +512,35 @@ td {
     animation: none !important;
   }
 }
+
+/* 読み仮名（§6-9）: 長押し・ポインタで吹き出し */
+.yomi {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.yomi-bubble {
+  position: fixed;
+  z-index: 50;
+  transform: translateY(calc(-100% - 6px));
+  max-width: calc(100vw - 16px);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: CanvasText;
+  color: Canvas;
+  font-size: 1rem;
+  line-height: 1.3;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+.yomi-bubble .yomi-kana {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.yomi-bubble .yomi-word {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}

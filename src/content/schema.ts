@@ -159,16 +159,27 @@ export const contextSchema = z.object({
   body: z.string().min(1),
 });
 
+/** 漢字の語の読み（§6-9）。draft は本人が未確認。 */
+export const readingSchema = z.object({
+  word: z.string().regex(/\p{Script=Han}/u, '漢字を含まない語'),
+  kana: z.string().regex(/^[\u3041-\u309f\u30fc]+$/, '読みはひらがなだけ'),
+  draft: z.boolean(),
+});
+
 export const questionBankSchema = z
   .object({
     version: z.literal(1),
     contexts: z.array(contextSchema).default([]),
     questions: z.array(questionSchema),
+    readings: z.array(readingSchema).default([]),
   })
   .superRefine((bank, ctx) => {
     const ids = bank.questions.map((q) => q.id);
     for (const d of new Set(duplicates(ids))) {
       ctx.addIssue({ code: 'custom', path: ['questions'], message: `問題 ID が重複: ${d}` });
+    }
+    for (const d of new Set(duplicates(bank.readings.map((r) => r.word)))) {
+      ctx.addIssue({ code: 'custom', path: ['readings'], message: `読みの語が重複: ${d}` });
     }
     const contextIds = bank.contexts.map((c) => c.id);
     for (const d of new Set(duplicates(contextIds))) {
@@ -231,5 +242,6 @@ export type Question = z.infer<typeof questionSchema>;
 export type Explanation = z.infer<typeof explanationSchema>;
 export type QuestionContext = z.infer<typeof contextSchema>;
 export type QuestionBank = z.infer<typeof questionBankSchema>;
+export type Reading = z.infer<typeof readingSchema>;
 export type Attempt = z.infer<typeof attemptSchema>;
 export type Battle = z.infer<typeof battleSchema>;

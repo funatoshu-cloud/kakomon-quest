@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "words": {
+    "一覧": {
+      "kana": "いちらん",
+      "from": "dict"
+    },
+    "三重県": {
+      "kana": "みえけん",
+      "from": "wikidata"
+    },
+    "三陸": {
+      "kana": "さんりく",
+      "from": "dict"
+    },
+    "上信越": {
+      "kana": "じょうしんえつ",
+      "from": "dict"
+    },
+    "世界": {
+      "kana": "せかい",
+      "from": "dict"
+    },
+    "仏": {
+      "kana": "ふつ",
+      "from": "dict"
+    },
+    "仏教": {
+      "kana": "ぶっきょう",
+      "from": "dict"
+    },
+    "伊勢": {
+      "kana": "いせ",
+      "from": "dict"
+    },
+    "伊勢志摩": {
+      "kana": "いせしま",
+      "from": "wikidata"
+    },
+    "伊勢志摩国立公園": {
+      "kana": "いせしまこくりつこうえん",
+      "from": "wikidata"
+    },
+    "会社": {
+      "kana": "かいしゃ",
+      "from": "dict"
+    },
+    "佐賀県": {
+      "kana": "さがけん",
+      "from": "wikidata"
+    },
+    "作品": {
+      "kana": "さくひん",
+      "from": "dict"
+    },
+    "例": {
+      "kana": "れい",
+      "from": "dict"
+    },
+    "八幡平": {
+      "kana": "やわただいら",
+      "from": "dict"
+    },
+    "公園": {
+      "kana": "こうえん",
+      "from": "dict"
+    },
+    "兵庫県": {
+      "kana": "ひょうごけん",
+      "from": "wikidata"
+    },
+    "北": {
+      "kana": "きた",
+      "from": "dict"
+    },
+    "北海道": {
+      "kana": "ほっかいどう",
+      "from": "wikidata"
+    },
+    "北部": {
+      "kana": "ほくぶ",
+      "from": "dict"
+    },
+    "十和田": {
+      "kana": "とわだ",
+      "from": "dict"
+    },
+    "原爆": {
+      "kana": "げんばく",
+      "from": "dict"
+    },
+    "厳島": {
+      "kana": "いつくしま",
+      "from": "dict"
+    },
+    "厳島神社": {
+      "kana": "いつくしまじんじゃ",
+      "from": "wikidata"
+    },
+    "参詣道": {
+      "kana": "さんけいどう",
+      "from": "dict"
+    },
+    "及び": {
+      "kana": "および",
+      "from": "dict"
+    },
+    "古都": {
+      "kana": "こと",
+      "from": "dict"
+    },
+    "吉野": {
+      "kana": "よしの",
+      "from": "dict"
+    },
+    "吉野熊野": {
+      "kana": "よしのくまの",
+      "from": "wikidata"
+    },
+    "吉野熊野国立公園": {
+      "kana": "よしのくまのこくりつこうえん",
+      "from": "wikidata"
+    },
+    "同じ": {
+      "kana": "おなじ",
+      "from": "dict"
+    },
+    "和歌山県": {
+      "kana": "わかやまけん",
+      "from": "wikidata"
+    },
+    "国": {
+      "kana": "くに",
+      "from": "dict"
+    },
+    "国土": {
+      "kana": "こくど",
+      "from": "dict"
+    },
+    "国立": {
+      "kana": "こくりつ",
+      "from": "dict"
+    },
+    "国際": {
+      "kana": "こくさい",
+      "from": "dict"
+    },
+    "地域": {
+      "kana": "ちいき",
+      "from": "dict"
+    },
+    "地方": {
+      "kana": "ちほう",
+      "from": "dict"
+    },
+    "埼玉県": {
+      "kana": "さいたまけん",
+      "from": "wikidata"
+    },
+    "多摩": {
+      "kana": "たま",
+      "from": "dict"
+    },
+    "大分県": {
+      "kana": "おおいたけん",
+      "from": "wikidata"
+    },
+    "大山": {
+      "kana": "おおやま",
+      "from": "dict"
+    },
+    "大山隠岐": {
+      "kana": "だいせんおき",
+      "from": "wikidata"
+    },
+    "大山隠岐国立公園": {
+      "kana": "だいせんおきこくりつこうえん",
+      "from": "wikidata"
+    },
+    "大島": {
+      "kana": "おおしま",
+      "from": "dict"
+    },
+    "天草": {
+      "kana": "あまくさ",
+      "from": "dict",
+      "alt": [
+        "てんぐさ"
+      ]
+    },
+    "奄美": {
+      "kana": "あまみ",
+      "from": "dict"
+    },
+    "奄美群島": {
+      "kana": "あまみぐんとう",
+      "from": "wikidata"
+    },
+    "奄美群島国立公園": {
+      "kana": "あまみぐんとうこくりつこうえん",
+      "from": "wikidata"
+    },
+    "奈良": {
+      "kana": "なら",
+      "from": "dict"
+    },
+    "奈良県": {
+      "kana": "ならけん",
+      "from": "wikidata"
+    },
+    "妙高": {
+      "kana": "みょうだか",
+      "from": "dict"
+    },
+    "妙高戸隠連山": {
+      "kana": "みょうこうとがくしれんざん",
+      "from": "wikidata"
+    },
+    "妙高戸隠連山国立公園": {
+      "kana": "みょうこうとがくしれんざんこくりつこうえん",
+      "from": "wikidata"
+    },
+    "姫路城": {
+      "kana": "ひめじじょう",
+      "from": "dict"
+    },
+    "宗像": {
+      "kana": "むなかた",
+      "from": "dict"
+    },
+    "宮城県": {
+      "kana": "みやぎけん",
+      "from": "wikidata"
+    },
+    "宮崎県": {
+      "kana": "みやざきけん",
+      "from": "wikidata"
+    },
+    "宿る": {
+      "kana": "やどる",
+      "from": "dict"
+    },
+    "富岡": {
+      "kana": "とみおか",
+      "from": "dict"
+    },
+    "小笠原": {
+      "kana": "おがさわら",
+      "from": "wikidata"
+    },
+    "小笠原諸島": {
+      "kana": "おがさわらしょとう",
+      "from": "dict"
+    },
+    "尾瀬": {
+      "kana": "おぜ",
+      "from": "wikidata"
+    },
+    "尾瀬国立公園": {
+      "kana": "おぜこくりつこうえん",
+      "from": "wikidata"
+    },
+    "屋久島": {
+      "kana": "やくしま",
+      "from": "wikidata"
+    },
+    "属する": {
+      "kana": "ぞくする",
+      "from": "dict"
+    },
+    "山口県": {
+      "kana": "やまぐちけん",
+      "from": "wikidata"
+    },
+    "山地": {
+      "kana": "さんち",
+      "from": "dict"
+    },
+    "山形県": {
+      "kana": "やまがたけん",
+      "from": "wikidata"
+    },
+    "山陰": {
+      "kana": "さんいん",
+      "from": "dict"
+    },
+    "山陰海岸": {
+      "kana": "さんいんかいがん",
+      "from": "wikidata"
+    },
+    "山陰海岸国立公園": {
+      "kana": "さんいんかいがんこくりつこうえん",
+      "from": "wikidata"
+    },
+    "岩手県": {
+      "kana": "いわてけん",
+      "from": "wikidata"
+    },
+    "島": {
+      "kana": "しま",
+      "from": "dict"
+    },
+    "島根県": {
+      "kana": "しまねけん",
+      "from": "wikidata"
+    },
+    "平泉": {
+      "kana": "ひらいずみ",
+      "from": "dict"
+    },
+    "広島県": {
+      "kana": "ひろしまけん",
+      "from": "wikidata"
+    },
+    "庭園": {
+      "kana": "ていえん",
+      "from": "dict"
+    },
+    "建築": {
+      "kana": "けんちく",
+      "from": "dict"
+    },
+    "建造物": {
+      "kana": "けんぞうぶつ",
+      "from": "dict"
+    },
+    "復興": {
+      "kana": "ふっこう",
+      "from": "dict"
+    },
+    "徳之島": {
+      "kana": "とくのしま",
+      "from": "dict"
+    },
+    "志摩": {
+      "kana": "しま",
+      "from": "dict"
+    },
+    "愛知県": {
+      "kana": "あいちけん",
+      "from": "dict"
+    },
+    "慶良間": {
+      "kana": "けいよかん",
+      "from": "dict"
+    },
+    "慶良間諸島": {
+      "kana": "けらましょとう",
+      "from": "wikidata"
+    },
+    "慶良間諸島国立公園": {
+      "kana": "けらましょとうこくりつこうえん",
+      "from": "wikidata"
+    },
+    "戸隠": {
+      "kana": "とがくし",
+      "from": "dict"
+    },
+    "指定": {
+      "kana": "してい",
+      "from": "dict"
+    },
+    "文化": {
+      "kana": "ぶんか",
+      "from": "dict"
+    },
+    "文化庁": {
+      "kana": "ぶんかちょう",
+      "from": "dict"
+    },
+    "文化的": {
+      "kana": "ぶんかてき",
+      "from": "dict"
+    },
+    "文化財": {
+      "kana": "ぶんかざい",
+      "from": "dict"
+    },
+    "日光": {
+      "kana": "にっこう",
+      "from": "dict"
+    },
+    "日本": {
+      "kana": "にっぽん",
+      "from": "dict"
+    },
+    "日本初": {
+      "kana": "にっぽんはつ",
+      "from": "dict"
+    },
+    "日本語名": {
+      "kana": "にほんごめい",
+      "from": "dict"
+    },
+    "明治": {
+      "kana": "めいじ",
+      "from": "dict"
+    },
+    "景観": {
+      "kana": "けいかん",
+      "from": "dict"
+    },
+    "東京都": {
+      "kana": "とうきょうと",
+      "from": "wikidata"
+    },
+    "東北": {
+      "kana": "とうほく",
+      "from": "dict"
+    },
+    "栃木県": {
+      "kana": "とちぎけん",
+      "from": "wikidata"
+    },
+    "次": {
+      "kana": "つぎ",
+      "from": "dict"
+    },
+    "沖ノ島": {
+      "kana": "おきのしま",
+      "from": "dict"
+    },
+    "沖縄島": {
+      "kana": "おきなわとう",
+      "from": "dict"
+    },
+    "沖縄県": {
+      "kana": "おきなわけん",
+      "from": "wikidata"
+    },
+    "沿岸": {
+      "kana": "えんがん",
+      "from": "dict"
+    },
+    "法隆寺": {
+      "kana": "ほうりゅうじ",
+      "from": "dict"
+    },
+    "浄土": {
+      "kana": "じょうど",
+      "from": "dict"
+    },
+    "海岸": {
+      "kana": "かいがん",
+      "from": "dict"
+    },
+    "潜伏": {
+      "kana": "せんぷく",
+      "from": "dict"
+    },
+    "瀬戸内海": {
+      "kana": "せとないかい",
+      "from": "dict"
+    },
+    "熊本県": {
+      "kana": "くまもとけん",
+      "from": "wikidata"
+    },
+    "熊野": {
+      "kana": "くまの",
+      "from": "dict"
+    },
+    "環境省": {
+      "kana": "かんきょうしょう",
+      "from": "dict"
+    },
+    "産業": {
+      "kana": "さんぎょう",
+      "from": "dict"
+    },
+    "甲斐": {
+      "kana": "かい",
+      "from": "dict"
+    },
+    "白神": {
+      "kana": "しらかみ",
+      "from": "dict"
+    },
+    "白神山地": {
+      "kana": "しらかみさんち",
+      "from": "wikidata"
+    },
+    "県": {
+      "kana": "けん",
+      "from": "dict"
+    },
+    "知床": {
+      "kana": "しれとこ",
+      "from": "dict"
+    },
+    "石垣": {
+      "kana": "いしがき",
+      "from": "dict"
+    },
+    "石見": {
+      "kana": "いわみ",
+      "from": "dict"
+    },
+    "社寺": {
+      "kana": "しゃじ",
+      "from": "dict"
+    },
+    "神": {
+      "kana": "かみ",
+      "from": "dict"
+    },
+    "神社": {
+      "kana": "じんじゃ",
+      "from": "dict"
+    },
+    "福岡県": {
+      "kana": "ふくおかけん",
+      "from": "wikidata"
+    },
+    "秋田県": {
+      "kana": "あきたけん",
+      "from": "wikidata"
+    },
+    "秩父": {
+      "kana": "ちちぶ",
+      "from": "dict"
+    },
+    "秩父多摩甲斐": {
+      "kana": "ちちぶたまかい",
+      "from": "wikidata"
+    },
+    "秩父多摩甲斐国立公園": {
+      "kana": "ちちぶたまかいこくりつこうえん",
+      "from": "wikidata"
+    },
+    "空港": {
+      "kana": "くうこう",
+      "from": "dict"
+    },
+    "紀伊": {
+      "kana": "きい",
+      "from": "dict"
+    },
+    "組合せ": {
+      "kana": "くみあわせ",
+      "from": "dict"
+    },
+    "絹": {
+      "kana": "きぬ",
+      "from": "dict"
+    },
+    "縄文": {
+      "kana": "じょうもん",
+      "from": "dict"
+    },
+    "群島": {
+      "kana": "ぐんとう",
+      "from": "dict"
+    },
+    "群馬県": {
+      "kana": "ぐんまけん",
+      "from": "wikidata"
+    },
+    "考古学的": {
+      "kana": "こうこがくてき",
+      "from": "dict"
+    },
+    "自然": {
+      "kana": "しぜん",
+      "from": "dict"
+    },
+    "航空": {
+      "kana": "こうくう",
+      "from": "dict"
+    },
+    "表す": {
+      "kana": "あらわす",
+      "from": "dict"
+    },
+    "製糸場": {
+      "kana": "せいしじょう",
+      "from": "dict"
+    },
+    "西海": {
+      "kana": "さいかい",
+      "from": "wikidata",
+      "alt": [
+        "にしうみ"
+      ]
+    },
+    "西海国立公園": {
+      "kana": "さいかいこくりつこうえん",
+      "from": "wikidata"
+    },
+    "西表": {
+      "kana": "いりおもて",
+      "from": "dict"
+    },
+    "西表島": {
+      "kana": "いりおもてじま",
+      "from": "dict"
+    },
+    "西表石垣": {
+      "kana": "いりおもていしがき",
+      "from": "wikidata"
+    },
+    "西表石垣国立公園": {
+      "kana": "いりおもていしがきこくりつこうえん",
+      "from": "wikidata"
+    },
+    "記載": {
+      "kana": "きさい",
+      "from": "dict"
+    },
+    "該当": {
+      "kana": "がいとう",
+      "from": "dict"
+    },
+    "誤り": {
+      "kana": "あやまり",
+      "from": "dict"
+    },
+    "諸島": {
+      "kana": "しょとう",
+      "from": "dict"
+    },
+    "資産": {
+      "kana": "しさん",
+      "from": "dict"
+    },
+    "連山": {
+      "kana": "れんざん",
+      "from": "dict"
+    },
+    "連邦": {
+      "kana": "れんぽう",
+      "from": "dict"
+    },
+    "遺産": {
+      "kana": "いさん",
+      "from": "dict"
+    },
+    "遺産群": {
+      "kana": "いさんぐん",
+      "from": "dict"
+    },
+    "遺跡": {
+      "kana": "いせき",
+      "from": "dict"
+    },
+    "遺跡群": {
+      "kana": "いせきぐん",
+      "from": "dict"
+    },
+    "都市": {
+      "kana": "とし",
+      "from": "dict"
+    },
+    "都道府県": {
+      "kana": "とどうふけん",
+      "from": "dict"
+    },
+    "銀山": {
+      "kana": "ぎんざん",
+      "from": "dict"
+    },
+    "長崎": {
+      "kana": "ながさき",
+      "from": "dict"
+    },
+    "長崎県": {
+      "kana": "ながさきけん",
+      "from": "wikidata"
+    },
+    "長野県": {
+      "kana": "ながのけん",
+      "from": "wikidata"
+    },
+    "関連": {
+      "kana": "かんれん",
+      "from": "dict"
+    },
+    "阿蘇": {
+      "kana": "あそ",
+      "from": "dict"
+    },
+    "隠岐": {
+      "kana": "おき",
+      "from": "dict"
+    },
+    "雲仙": {
+      "kana": "うんぜん",
+      "from": "dict"
+    },
+    "霊場": {
+      "kana": "れいじょう",
+      "from": "dict"
+    },
+    "青森県": {
+      "kana": "あおもりけん",
+      "from": "wikidata"
+    },
+    "非加盟": {
+      "kana": "ひかめい",
+      "from": "dict"
+    },
+    "革命": {
+      "kana": "かくめい",
+      "from": "dict"
+    },
+    "首長国": {
+      "kana": "しゅちょうこく",
+      "from": "dict"
+    },
+    "高原": {
+      "kana": "こうげん",
+      "from": "dict"
+    },
+    "鳥取県": {
+      "kana": "とっとりけん",
+      "from": "wikidata"
+    },
+    "鹿児島県": {
+      "kana": "かごしまけん",
+      "from": "wikidata"
+    }
+  }
+}

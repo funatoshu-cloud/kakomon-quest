@@ -5,6 +5,7 @@
  * 使い方: npx tsx scripts/original/questions.ts
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { withReadings } from '../readings';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { questionBankSchema, type Question } from '../../src/content/schema';
@@ -617,10 +618,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       drafts.map((_, i) => i % 4),
       rngFrom(seedOf(name)),
     );
-    const bank = questionBankSchema.parse({
-      version: 1,
-      questions: drafts.map((d, i) => finish(d, checked, targets[i])),
-    });
+    const bank = withReadings(
+      questionBankSchema.parse({
+        version: 1,
+        questions: drafts.map((d, i) => finish(d, checked, targets[i])),
+      }),
+      join(outDir, 'readings.json'),
+    );
     writeFileSync(join(outDir, `${name}.json`), JSON.stringify(bank, null, 2) + '\n');
     const active = bank.questions.filter((q) => q.status === 'active').length;
     console.log(

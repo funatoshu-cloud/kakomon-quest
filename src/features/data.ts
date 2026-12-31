@@ -3,6 +3,7 @@ import sampleJson from '../../content/sample/questions.json';
 import { questionBankSchema, type Question, type QuestionContext } from '../content/schema';
 import { db } from '../db/db';
 import { getMeta, importBank, practicePool, requestPersist, setMeta, toLessonQuestions } from '../db/repo';
+import { makeDictionary, type Dictionary } from '../domain/furigana';
 import type { LessonQuestion } from '../domain/lesson';
 
 const SAMPLE_KEY = 'sampleImported';
@@ -23,10 +24,16 @@ export interface Library {
   byId: Map<string, Question>;
   contexts: Map<string, QuestionContext>;
   hasPast: boolean;
+  /** 読み仮名（§6-9） */
+  dict: Dictionary;
 }
 
 export async function loadLibrary(): Promise<Library> {
-  const [all, contexts] = await Promise.all([db.questions.toArray(), db.contexts.toArray()]);
+  const [all, contexts, readings] = await Promise.all([
+    db.questions.toArray(),
+    db.contexts.toArray(),
+    db.readings.toArray(),
+  ]);
   const pool = practicePool(all);
   return {
     pool,
@@ -34,6 +41,7 @@ export async function loadLibrary(): Promise<Library> {
     byId: new Map(all.map((q) => [q.id, q])),
     contexts: new Map(contexts.map((c) => [c.id, c])),
     hasPast: pool.some((q) => !q.id.startsWith('sample-')),
+    dict: makeDictionary(readings),
   };
 }
 

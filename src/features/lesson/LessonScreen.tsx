@@ -12,6 +12,7 @@ import {
 } from '../../domain/session';
 import type { Library } from '../data';
 import { ContextSheet } from './ContextSheet';
+import { Yomi } from '../Furigana';
 import { ResultSheet } from './ResultSheet';
 
 interface Props {
@@ -108,7 +109,9 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
         {q.source.kind === 'past' && ` ・ 令和${q.source.year}年度 問${q.source.questionNo}`}
         {q.source.kind === 'original' && <span className="badge own">自作</span>}
       </p>
-      <h1 className="prompt">{q.prompt}</h1>
+      <h1 className="prompt">
+        <Yomi text={q.prompt} />
+      </h1>
       {context && (
         <button type="button" className="btn ghost" onClick={() => setContextOpen(true)}>
           資料を見る: {context.title}
@@ -118,7 +121,7 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
         <ol className="statements">
           {q.statements.map((s) => (
             <li key={s.id}>
-              <b>{s.id}.</b> {s.text}
+              <b>{s.id}.</b> <Yomi text={s.text} />
             </li>
           ))}
         </ol>
@@ -141,7 +144,9 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
                 <span className="box" aria-hidden="true">
                   {q.format === 'multi' ? (on ? '☑' : '☐') : on ? '◉' : '○'}
                 </span>
-                <span>{text(id)}</span>
+                <span>
+                  <Yomi text={text(id)} />
+                </span>
                 {mark === 'is-answer' && <span className="mark">○ 正解</span>}
                 {mark === 'is-wrong' && <span className="mark">× 誤り</span>}
               </button>

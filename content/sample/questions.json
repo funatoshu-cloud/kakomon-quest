@@ -14,12 +14,26 @@
       "category": "kokunai.geo",
       "prompt": "「日本三名園」に含まれない庭園はどれか。",
       "choices": [
-        { "id": "kenrokuen", "text": "兼六園" },
-        { "id": "korakuen", "text": "後楽園" },
-        { "id": "kairakuen", "text": "偕楽園" },
-        { "id": "ritsurin", "text": "栗林公園" }
+        {
+          "id": "kenrokuen",
+          "text": "兼六園"
+        },
+        {
+          "id": "korakuen",
+          "text": "後楽園"
+        },
+        {
+          "id": "kairakuen",
+          "text": "偕楽園"
+        },
+        {
+          "id": "ritsurin",
+          "text": "栗林公園"
+        }
       ],
-      "answer": ["ritsurin"],
+      "answer": [
+        "ritsurin"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "日本三名園は、金沢の兼六園、岡山の後楽園、水戸の偕楽園。",
@@ -33,7 +47,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -43,12 +59,26 @@
       "category": "kaigai.geo",
       "prompt": "アンコール・ワットがある国はどれか。",
       "choices": [
-        { "id": "thailand", "text": "タイ" },
-        { "id": "cambodia", "text": "カンボジア" },
-        { "id": "laos", "text": "ラオス" },
-        { "id": "vietnam", "text": "ベトナム" }
+        {
+          "id": "thailand",
+          "text": "タイ"
+        },
+        {
+          "id": "cambodia",
+          "text": "カンボジア"
+        },
+        {
+          "id": "laos",
+          "text": "ラオス"
+        },
+        {
+          "id": "vietnam",
+          "text": "ベトナム"
+        }
       ],
-      "answer": ["cambodia"],
+      "answer": [
+        "cambodia"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "アンコール・ワットはカンボジアのシェムリアップ近郊にある。",
@@ -62,7 +92,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -72,12 +104,26 @@
       "category": "gyoho.registration",
       "prompt": "旅行業の登録の有効期間として正しいものはどれか。",
       "choices": [
-        { "id": "y3", "text": "登録の日から起算して3年" },
-        { "id": "y5", "text": "登録の日から起算して5年" },
-        { "id": "y10", "text": "登録の日から起算して10年" },
-        { "id": "none", "text": "有効期間の定めはない" }
+        {
+          "id": "y3",
+          "text": "登録の日から起算して3年"
+        },
+        {
+          "id": "y5",
+          "text": "登録の日から起算して5年"
+        },
+        {
+          "id": "y10",
+          "text": "登録の日から起算して10年"
+        },
+        {
+          "id": "none",
+          "text": "有効期間の定めはない"
+        }
       ],
-      "answer": ["y5"],
+      "answer": [
+        "y5"
+      ],
       "points": 4,
       "explanation": {
         "keyPoint": "旅行業の登録の有効期間は5年。更新しないと失効する。",
@@ -91,7 +137,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -102,12 +150,26 @@
       "prompt": "資料の時差を使う。東京を1月10日10時00分に出発し、飛行時間12時間でロンドンに到着した。到着時の現地時刻はどれか。",
       "contextId": "sample-ctx-tz",
       "choices": [
-        { "id": "d10-1300", "text": "1月10日 13時00分" },
-        { "id": "d10-2200", "text": "1月10日 22時00分" },
-        { "id": "d11-0700", "text": "1月11日 7時00分" },
-        { "id": "d10-0100", "text": "1月10日 1時00分" }
+        {
+          "id": "d10-1300",
+          "text": "1月10日 13時00分"
+        },
+        {
+          "id": "d10-2200",
+          "text": "1月10日 22時00分"
+        },
+        {
+          "id": "d11-0700",
+          "text": "1月11日 7時00分"
+        },
+        {
+          "id": "d10-0100",
+          "text": "1月10日 1時00分"
+        }
       ],
-      "answer": ["d10-1300"],
+      "answer": [
+        "d10-1300"
+      ],
       "points": 4,
       "explanation": {
         "keyPoint": "出発時刻を UTC に直してから飛行時間を足し、到着地の時差を戻す。",
@@ -126,7 +188,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -136,12 +200,26 @@
       "category": "kaigai.english",
       "prompt": "次の案内文を読み、出発時刻が14時30分の便に搭乗する場合、チェックインの締切時刻はどれか。\n\n\"Check-in for all flights closes 60 minutes before the scheduled departure time. Passengers arriving after this time will not be accepted.\"",
       "choices": [
-        { "id": "t1330", "text": "13時30分" },
-        { "id": "t1400", "text": "14時00分" },
-        { "id": "t1430", "text": "14時30分" },
-        { "id": "t1530", "text": "15時30分" }
+        {
+          "id": "t1330",
+          "text": "13時30分"
+        },
+        {
+          "id": "t1400",
+          "text": "14時00分"
+        },
+        {
+          "id": "t1430",
+          "text": "14時30分"
+        },
+        {
+          "id": "t1530",
+          "text": "15時30分"
+        }
       ],
-      "answer": ["t1330"],
+      "answer": [
+        "t1330"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "\"closes 60 minutes before departure\" は出発の60分前に締め切るという意味。",
@@ -155,7 +233,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -165,13 +245,32 @@
       "category": "kokunai.geo",
       "prompt": "海に面していない県をすべて選べ。",
       "choices": [
-        { "id": "tochigi", "text": "栃木県" },
-        { "id": "shizuoka", "text": "静岡県" },
-        { "id": "nara", "text": "奈良県" },
-        { "id": "nagano", "text": "長野県" },
-        { "id": "mie", "text": "三重県" }
+        {
+          "id": "tochigi",
+          "text": "栃木県"
+        },
+        {
+          "id": "shizuoka",
+          "text": "静岡県"
+        },
+        {
+          "id": "nara",
+          "text": "奈良県"
+        },
+        {
+          "id": "nagano",
+          "text": "長野県"
+        },
+        {
+          "id": "mie",
+          "text": "三重県"
+        }
       ],
-      "answer": ["tochigi", "nara", "nagano"],
+      "answer": [
+        "tochigi",
+        "nara",
+        "nagano"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "海に面していない県は、栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県。",
@@ -186,7 +285,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -196,13 +297,32 @@
       "category": "kaigai.geo",
       "prompt": "その国の首都である都市をすべて選べ。",
       "choices": [
-        { "id": "canberra", "text": "キャンベラ" },
-        { "id": "sydney", "text": "シドニー" },
-        { "id": "ottawa", "text": "オタワ" },
-        { "id": "toronto", "text": "トロント" },
-        { "id": "wellington", "text": "ウェリントン" }
+        {
+          "id": "canberra",
+          "text": "キャンベラ"
+        },
+        {
+          "id": "sydney",
+          "text": "シドニー"
+        },
+        {
+          "id": "ottawa",
+          "text": "オタワ"
+        },
+        {
+          "id": "toronto",
+          "text": "トロント"
+        },
+        {
+          "id": "wellington",
+          "text": "ウェリントン"
+        }
       ],
-      "answer": ["canberra", "ottawa", "wellington"],
+      "answer": [
+        "canberra",
+        "ottawa",
+        "wellington"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "最大の都市と首都は別のことがある。オーストラリアはキャンベラ、カナダはオタワ、ニュージーランドはウェリントン。",
@@ -217,7 +337,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -227,12 +349,27 @@
       "category": "kaigai.practice",
       "prompt": "空港の3レターコードと空港名の組合せとして正しいものをすべて選べ。",
       "choices": [
-        { "id": "nrt", "text": "NRT ― 成田国際空港" },
-        { "id": "cts", "text": "CTS ― 福岡空港" },
-        { "id": "kix", "text": "KIX ― 関西国際空港" },
-        { "id": "oka", "text": "OKA ― 大分空港" }
+        {
+          "id": "nrt",
+          "text": "NRT ― 成田国際空港"
+        },
+        {
+          "id": "cts",
+          "text": "CTS ― 福岡空港"
+        },
+        {
+          "id": "kix",
+          "text": "KIX ― 関西国際空港"
+        },
+        {
+          "id": "oka",
+          "text": "OKA ― 大分空港"
+        }
       ],
-      "answer": ["nrt", "kix"],
+      "answer": [
+        "nrt",
+        "kix"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "CTS は新千歳、FUK は福岡、OKA は那覇、OIT は大分。",
@@ -246,7 +383,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -256,12 +395,27 @@
       "category": "kaigai.english",
       "prompt": "次のホテルの案内文の内容と一致するものをすべて選べ。\n\n\"Breakfast is served in the lobby restaurant from 6:30 to 10:00. Late check-out until 14:00 is available on request for an additional fee. Free Wi-Fi is provided in all guest rooms.\"",
       "choices": [
-        { "id": "bf-lobby", "text": "朝食はロビーのレストランで提供される。" },
-        { "id": "late-free", "text": "14時までのレイトチェックアウトは無料で利用できる。" },
-        { "id": "wifi-rooms", "text": "全客室で無料の Wi-Fi が使える。" },
-        { "id": "bf-11", "text": "朝食は11時まで提供される。" }
+        {
+          "id": "bf-lobby",
+          "text": "朝食はロビーのレストランで提供される。"
+        },
+        {
+          "id": "late-free",
+          "text": "14時までのレイトチェックアウトは無料で利用できる。"
+        },
+        {
+          "id": "wifi-rooms",
+          "text": "全客室で無料の Wi-Fi が使える。"
+        },
+        {
+          "id": "bf-11",
+          "text": "朝食は11時まで提供される。"
+        }
       ],
-      "answer": ["bf-lobby", "wifi-rooms"],
+      "answer": [
+        "bf-lobby",
+        "wifi-rooms"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "\"for an additional fee\" は追加料金がかかるという意味。",
@@ -275,7 +429,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": true
     },
@@ -285,18 +441,44 @@
       "category": "kokunai.geo",
       "prompt": "温泉地と所在する都道府県の組合せのうち、正しいものだけをすべて挙げているものはどれか。",
       "statements": [
-        { "id": "a", "text": "草津温泉 ― 群馬県" },
-        { "id": "b", "text": "別府温泉 ― 大分県" },
-        { "id": "c", "text": "道後温泉 ― 高知県" },
-        { "id": "d", "text": "下呂温泉 ― 岐阜県" }
+        {
+          "id": "a",
+          "text": "草津温泉 ― 群馬県"
+        },
+        {
+          "id": "b",
+          "text": "別府温泉 ― 大分県"
+        },
+        {
+          "id": "c",
+          "text": "道後温泉 ― 高知県"
+        },
+        {
+          "id": "d",
+          "text": "下呂温泉 ― 岐阜県"
+        }
       ],
       "choices": [
-        { "id": "ab", "text": "a, b" },
-        { "id": "abd", "text": "a, b, d" },
-        { "id": "bc", "text": "b, c" },
-        { "id": "cd", "text": "c, d" }
+        {
+          "id": "ab",
+          "text": "a, b"
+        },
+        {
+          "id": "abd",
+          "text": "a, b, d"
+        },
+        {
+          "id": "bc",
+          "text": "b, c"
+        },
+        {
+          "id": "cd",
+          "text": "c, d"
+        }
       ],
-      "answer": ["abd"],
+      "answer": [
+        "abd"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "道後温泉は愛媛県松山市。四国の温泉は県を取り違えやすい。",
@@ -310,7 +492,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": false
     },
@@ -320,18 +504,44 @@
       "category": "kaigai.geo",
       "prompt": "世界遺産と所在する国の組合せのうち、正しいものの組合せはどれか。",
       "statements": [
-        { "id": "a", "text": "マチュ・ピチュ ― ペルー" },
-        { "id": "b", "text": "ペトラ ― エジプト" },
-        { "id": "c", "text": "アルハンブラ宮殿 ― スペイン" },
-        { "id": "d", "text": "タージ・マハル ― パキスタン" }
+        {
+          "id": "a",
+          "text": "マチュ・ピチュ ― ペルー"
+        },
+        {
+          "id": "b",
+          "text": "ペトラ ― エジプト"
+        },
+        {
+          "id": "c",
+          "text": "アルハンブラ宮殿 ― スペイン"
+        },
+        {
+          "id": "d",
+          "text": "タージ・マハル ― パキスタン"
+        }
       ],
       "choices": [
-        { "id": "ab", "text": "a, b" },
-        { "id": "ac", "text": "a, c" },
-        { "id": "bd", "text": "b, d" },
-        { "id": "cd", "text": "c, d" }
+        {
+          "id": "ab",
+          "text": "a, b"
+        },
+        {
+          "id": "ac",
+          "text": "a, c"
+        },
+        {
+          "id": "bd",
+          "text": "b, d"
+        },
+        {
+          "id": "cd",
+          "text": "c, d"
+        }
       ],
-      "answer": ["ac"],
+      "answer": [
+        "ac"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ペトラはヨルダン、タージ・マハルはインドのアーグラ。",
@@ -345,7 +555,9 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": false
     },
@@ -367,15 +579,32 @@
           "id": "c",
           "text": "旅行業者は、営業所ごとに1人以上の旅行業務取扱管理者を選任しなければならない。"
         },
-        { "id": "d", "text": "第1種旅行業の登録は、観光庁長官が行う。" }
+        {
+          "id": "d",
+          "text": "第1種旅行業の登録は、観光庁長官が行う。"
+        }
       ],
       "choices": [
-        { "id": "abc", "text": "a, b, c" },
-        { "id": "acd", "text": "a, c, d" },
-        { "id": "bcd", "text": "b, c, d" },
-        { "id": "abd", "text": "a, b, d" }
+        {
+          "id": "abc",
+          "text": "a, b, c"
+        },
+        {
+          "id": "acd",
+          "text": "a, c, d"
+        },
+        {
+          "id": "bcd",
+          "text": "b, c, d"
+        },
+        {
+          "id": "abd",
+          "text": "a, b, d"
+        }
       ],
-      "answer": ["acd"],
+      "answer": [
+        "acd"
+      ],
       "points": 4,
       "explanation": {
         "keyPoint": "国内旅行業務取扱管理者は、国内旅行のみを扱う営業所に限って選任できる。",
@@ -389,9 +618,1028 @@
         "status": "draft"
       },
       "pool": "practice",
-      "source": { "kind": "original" },
+      "source": {
+        "kind": "original"
+      },
       "status": "active",
       "shuffleable": false
+    }
+  ],
+  "readings": [
+    {
+      "word": "に関する",
+      "kana": "にかんする",
+      "draft": true
+    },
+    {
+      "word": "一つ",
+      "kana": "ひとつ",
+      "draft": true
+    },
+    {
+      "word": "一致",
+      "kana": "いっち",
+      "draft": true
+    },
+    {
+      "word": "一般的",
+      "kana": "いっぱんてき",
+      "draft": true
+    },
+    {
+      "word": "三重県",
+      "kana": "みえけん",
+      "draft": true
+    },
+    {
+      "word": "下呂",
+      "kana": "げろ",
+      "draft": true
+    },
+    {
+      "word": "世界",
+      "kana": "せかい",
+      "draft": true
+    },
+    {
+      "word": "両方",
+      "kana": "りょうほう",
+      "draft": true
+    },
+    {
+      "word": "主たる",
+      "kana": "しゅたる",
+      "draft": true
+    },
+    {
+      "word": "代表的",
+      "kana": "だいひょうてき",
+      "draft": true
+    },
+    {
+      "word": "以上",
+      "kana": "いじょう",
+      "draft": true
+    },
+    {
+      "word": "伊勢湾",
+      "kana": "いせわん",
+      "draft": true
+    },
+    {
+      "word": "使う",
+      "kana": "つかう",
+      "draft": true
+    },
+    {
+      "word": "使える",
+      "kana": "つかえる",
+      "draft": true
+    },
+    {
+      "word": "全客室",
+      "kana": "ぜんきゃくしつ",
+      "draft": true
+    },
+    {
+      "word": "兼六園",
+      "kana": "けんろくえん",
+      "draft": true
+    },
+    {
+      "word": "内容",
+      "kana": "ないよう",
+      "draft": true
+    },
+    {
+      "word": "内陸",
+      "kana": "ないりく",
+      "draft": true
+    },
+    {
+      "word": "冬季",
+      "kana": "とうき",
+      "draft": true
+    },
+    {
+      "word": "出典",
+      "kana": "しゅってん",
+      "draft": true
+    },
+    {
+      "word": "出発",
+      "kana": "しゅっぱつ",
+      "draft": true
+    },
+    {
+      "word": "分前",
+      "kana": "ふんまえ",
+      "draft": true
+    },
+    {
+      "word": "分後",
+      "kana": "ふんご",
+      "draft": true
+    },
+    {
+      "word": "別",
+      "kana": "べつ",
+      "draft": true
+    },
+    {
+      "word": "別府",
+      "kana": "べっぷ",
+      "draft": true
+    },
+    {
+      "word": "利用",
+      "kana": "りよう",
+      "draft": true
+    },
+    {
+      "word": "到着",
+      "kana": "とうちゃく",
+      "draft": true
+    },
+    {
+      "word": "到着地",
+      "kana": "とうちゃくち",
+      "draft": true
+    },
+    {
+      "word": "到着時",
+      "kana": "とうちゃくじ",
+      "draft": true
+    },
+    {
+      "word": "前",
+      "kana": "まえ",
+      "draft": true
+    },
+    {
+      "word": "北西部",
+      "kana": "ほくせいぶ",
+      "draft": true
+    },
+    {
+      "word": "半島",
+      "kana": "はんとう",
+      "draft": true
+    },
+    {
+      "word": "取り違え",
+      "kana": "とりちがえ",
+      "draft": true
+    },
+    {
+      "word": "取扱",
+      "kana": "とりあつかい",
+      "draft": true
+    },
+    {
+      "word": "同じ",
+      "kana": "おなじ",
+      "draft": true
+    },
+    {
+      "word": "名園",
+      "kana": "めいえん",
+      "draft": true
+    },
+    {
+      "word": "名所",
+      "kana": "めいしょ",
+      "draft": true
+    },
+    {
+      "word": "含ま",
+      "kana": "ふくま",
+      "draft": true
+    },
+    {
+      "word": "営業所",
+      "kana": "えいぎょうしょ",
+      "draft": true
+    },
+    {
+      "word": "営業所ごと",
+      "kana": "えいぎょうしょごと",
+      "draft": true
+    },
+    {
+      "word": "四国",
+      "kana": "しこく",
+      "draft": true
+    },
+    {
+      "word": "国",
+      "kana": "くに",
+      "draft": true
+    },
+    {
+      "word": "国内",
+      "kana": "こくない",
+      "draft": true
+    },
+    {
+      "word": "国際",
+      "kana": "こくさい",
+      "draft": true
+    },
+    {
+      "word": "地理",
+      "kana": "ちり",
+      "draft": true
+    },
+    {
+      "word": "埼玉",
+      "kana": "さいたま",
+      "draft": true
+    },
+    {
+      "word": "場合",
+      "kana": "ばあい",
+      "draft": true
+    },
+    {
+      "word": "夏時間",
+      "kana": "なつじかん",
+      "draft": true
+    },
+    {
+      "word": "大分",
+      "kana": "おおいた",
+      "draft": true
+    },
+    {
+      "word": "大分県",
+      "kana": "おおいたけん",
+      "draft": true
+    },
+    {
+      "word": "大名",
+      "kana": "だいみょう",
+      "draft": true
+    },
+    {
+      "word": "太平洋",
+      "kana": "たいへいよう",
+      "draft": true
+    },
+    {
+      "word": "失効",
+      "kana": "しっこう",
+      "draft": true
+    },
+    {
+      "word": "奈良",
+      "kana": "なら",
+      "draft": true
+    },
+    {
+      "word": "奈良県",
+      "kana": "ならけん",
+      "draft": true
+    },
+    {
+      "word": "定め",
+      "kana": "さだめ",
+      "draft": true
+    },
+    {
+      "word": "宮殿",
+      "kana": "きゅうでん",
+      "draft": true
+    },
+    {
+      "word": "小石川",
+      "kana": "こいしかわ",
+      "draft": true
+    },
+    {
+      "word": "山中",
+      "kana": "さんちゅう",
+      "draft": true
+    },
+    {
+      "word": "山梨",
+      "kana": "やまなし",
+      "draft": true
+    },
+    {
+      "word": "岐阜",
+      "kana": "ぎふ",
+      "draft": true
+    },
+    {
+      "word": "岐阜県",
+      "kana": "ぎふけん",
+      "draft": true
+    },
+    {
+      "word": "岡山",
+      "kana": "おかやま",
+      "draft": true
+    },
+    {
+      "word": "岡山市",
+      "kana": "おかやまし",
+      "draft": true
+    },
+    {
+      "word": "岡山県",
+      "kana": "おかやまけん",
+      "draft": true
+    },
+    {
+      "word": "差",
+      "kana": "さ",
+      "draft": true
+    },
+    {
+      "word": "庭園",
+      "kana": "ていえん",
+      "draft": true
+    },
+    {
+      "word": "建造",
+      "kana": "けんぞう",
+      "draft": true
+    },
+    {
+      "word": "引い",
+      "kana": "ひい",
+      "draft": true
+    },
+    {
+      "word": "引く",
+      "kana": "ひく",
+      "draft": true
+    },
+    {
+      "word": "後楽園",
+      "kana": "こうらくえん",
+      "draft": true
+    },
+    {
+      "word": "必要",
+      "kana": "ひつよう",
+      "draft": true
+    },
+    {
+      "word": "意味",
+      "kana": "いみ",
+      "draft": true
+    },
+    {
+      "word": "愛媛県",
+      "kana": "えひめけん",
+      "draft": true
+    },
+    {
+      "word": "成田",
+      "kana": "なりた",
+      "draft": true
+    },
+    {
+      "word": "戻す",
+      "kana": "もどす",
+      "draft": true
+    },
+    {
+      "word": "所在",
+      "kana": "しょざい",
+      "draft": true
+    },
+    {
+      "word": "所在地",
+      "kana": "しょざいち",
+      "draft": true
+    },
+    {
+      "word": "扱う",
+      "kana": "あつかう",
+      "draft": true
+    },
+    {
+      "word": "扱える",
+      "kana": "あつかえる",
+      "draft": true
+    },
+    {
+      "word": "持つ",
+      "kana": "もつ",
+      "draft": true
+    },
+    {
+      "word": "挙げ",
+      "kana": "あげ",
+      "draft": true
+    },
+    {
+      "word": "提供",
+      "kana": "ていきょう",
+      "draft": true
+    },
+    {
+      "word": "搭乗",
+      "kana": "とうじょう",
+      "draft": true
+    },
+    {
+      "word": "数え",
+      "kana": "かぞえ",
+      "draft": true
+    },
+    {
+      "word": "文",
+      "kana": "ぶん",
+      "draft": true
+    },
+    {
+      "word": "料金",
+      "kana": "りょうきん",
+      "draft": true
+    },
+    {
+      "word": "新千歳",
+      "kana": "しんせんさい",
+      "draft": true
+    },
+    {
+      "word": "新千歳空港",
+      "kana": "しんちとせくうこう",
+      "draft": true
+    },
+    {
+      "word": "旅行",
+      "kana": "りょこう",
+      "draft": true
+    },
+    {
+      "word": "旅行業",
+      "kana": "りょこうぎょう",
+      "draft": true
+    },
+    {
+      "word": "日",
+      "kana": "ひ",
+      "draft": true
+    },
+    {
+      "word": "日本",
+      "kana": "にっぽん",
+      "draft": true
+    },
+    {
+      "word": "時刻",
+      "kana": "じこく",
+      "draft": true
+    },
+    {
+      "word": "時差",
+      "kana": "じさ",
+      "draft": true
+    },
+    {
+      "word": "時差表",
+      "kana": "じさひょう",
+      "draft": true
+    },
+    {
+      "word": "時間",
+      "kana": "じかん",
+      "draft": true
+    },
+    {
+      "word": "更新",
+      "kana": "こうしん",
+      "draft": true
+    },
+    {
+      "word": "書い",
+      "kana": "かい",
+      "draft": true
+    },
+    {
+      "word": "最大",
+      "kana": "さいだい",
+      "draft": true
+    },
+    {
+      "word": "月",
+      "kana": "つき",
+      "draft": true
+    },
+    {
+      "word": "有効",
+      "kana": "ゆうこう",
+      "draft": true
+    },
+    {
+      "word": "有名",
+      "kana": "ゆうめい",
+      "draft": true
+    },
+    {
+      "word": "有料",
+      "kana": "ゆうりょう",
+      "draft": true
+    },
+    {
+      "word": "朝食",
+      "kana": "ちょうしょく",
+      "draft": true
+    },
+    {
+      "word": "期間",
+      "kana": "きかん",
+      "draft": true
+    },
+    {
+      "word": "未確認",
+      "kana": "みかくにん",
+      "draft": true
+    },
+    {
+      "word": "本文",
+      "kana": "ほんぶん",
+      "draft": true
+    },
+    {
+      "word": "条文",
+      "kana": "じょうぶん",
+      "draft": true
+    },
+    {
+      "word": "東京",
+      "kana": "とうきょう",
+      "draft": true
+    },
+    {
+      "word": "松山市",
+      "kana": "まつやまし",
+      "draft": true
+    },
+    {
+      "word": "栃木",
+      "kana": "とちぎ",
+      "draft": true
+    },
+    {
+      "word": "栃木県",
+      "kana": "とちぎけん",
+      "draft": true
+    },
+    {
+      "word": "栗林公園",
+      "kana": "りつりんこうえん",
+      "draft": true
+    },
+    {
+      "word": "案内",
+      "kana": "あんない",
+      "draft": true
+    },
+    {
+      "word": "梅",
+      "kana": "うめ",
+      "draft": true
+    },
+    {
+      "word": "業務",
+      "kana": "ぎょうむ",
+      "draft": true
+    },
+    {
+      "word": "業法",
+      "kana": "ぎょうほう",
+      "draft": true
+    },
+    {
+      "word": "業者",
+      "kana": "ぎょうしゃ",
+      "draft": true
+    },
+    {
+      "word": "楽園",
+      "kana": "らくえん",
+      "draft": true
+    },
+    {
+      "word": "標準時",
+      "kana": "ひょうじゅんじ",
+      "draft": true
+    },
+    {
+      "word": "次",
+      "kana": "つぎ",
+      "draft": true
+    },
+    {
+      "word": "正しい",
+      "kana": "ただしい",
+      "draft": true
+    },
+    {
+      "word": "水戸",
+      "kana": "みと",
+      "draft": true
+    },
+    {
+      "word": "水戸市",
+      "kana": "みとし",
+      "draft": true
+    },
+    {
+      "word": "沖縄",
+      "kana": "おきなわ",
+      "draft": true
+    },
+    {
+      "word": "海",
+      "kana": "うみ",
+      "draft": true
+    },
+    {
+      "word": "海外",
+      "kana": "かいがい",
+      "draft": true
+    },
+    {
+      "word": "温泉",
+      "kana": "おんせん",
+      "draft": true
+    },
+    {
+      "word": "温泉地",
+      "kana": "おんせんち",
+      "draft": true
+    },
+    {
+      "word": "滋賀",
+      "kana": "しが",
+      "draft": true
+    },
+    {
+      "word": "無料",
+      "kana": "むりょう",
+      "draft": true
+    },
+    {
+      "word": "熊野灘",
+      "kana": "くまのなだ",
+      "draft": true
+    },
+    {
+      "word": "物群",
+      "kana": "ぶつぐん",
+      "draft": true
+    },
+    {
+      "word": "現地",
+      "kana": "げんち",
+      "draft": true
+    },
+    {
+      "word": "町",
+      "kana": "まち",
+      "draft": true
+    },
+    {
+      "word": "番号",
+      "kana": "ばんごう",
+      "draft": true
+    },
+    {
+      "word": "登録",
+      "kana": "とうろく",
+      "draft": true
+    },
+    {
+      "word": "直し",
+      "kana": "なおし",
+      "draft": true
+    },
+    {
+      "word": "直す",
+      "kana": "なおす",
+      "draft": true
+    },
+    {
+      "word": "県",
+      "kana": "けん",
+      "draft": true
+    },
+    {
+      "word": "知事",
+      "kana": "ちじ",
+      "draft": true
+    },
+    {
+      "word": "石川県",
+      "kana": "いしかわけん",
+      "draft": true
+    },
+    {
+      "word": "福岡",
+      "kana": "ふくおか",
+      "draft": true
+    },
+    {
+      "word": "福岡空港",
+      "kana": "ふくおかくうこう",
+      "draft": true
+    },
+    {
+      "word": "空港",
+      "kana": "くうこう",
+      "draft": true
+    },
+    {
+      "word": "空港名",
+      "kana": "くうこうめい",
+      "draft": true
+    },
+    {
+      "word": "管理者",
+      "kana": "かんりしゃ",
+      "draft": true
+    },
+    {
+      "word": "紀伊",
+      "kana": "きい",
+      "draft": true
+    },
+    {
+      "word": "組合せ",
+      "kana": "くみあわせ",
+      "draft": true
+    },
+    {
+      "word": "総合",
+      "kana": "そうごう",
+      "draft": true
+    },
+    {
+      "word": "締め切る",
+      "kana": "しめきる",
+      "draft": true
+    },
+    {
+      "word": "締切",
+      "kana": "しめきり",
+      "draft": true
+    },
+    {
+      "word": "群馬",
+      "kana": "ぐんま",
+      "draft": true
+    },
+    {
+      "word": "群馬県",
+      "kana": "ぐんまけん",
+      "draft": true
+    },
+    {
+      "word": "義務",
+      "kana": "ぎむ",
+      "draft": true
+    },
+    {
+      "word": "者",
+      "kana": "もの",
+      "draft": true
+    },
+    {
+      "word": "聖域",
+      "kana": "せいいき",
+      "draft": true
+    },
+    {
+      "word": "茨城県",
+      "kana": "いばらきけん",
+      "draft": true
+    },
+    {
+      "word": "草津",
+      "kana": "くさつ",
+      "draft": true
+    },
+    {
+      "word": "行う",
+      "kana": "おこなう",
+      "draft": true
+    },
+    {
+      "word": "行政庁",
+      "kana": "ぎょうせいちょう",
+      "draft": true
+    },
+    {
+      "word": "観光",
+      "kana": "かんこう",
+      "draft": true
+    },
+    {
+      "word": "観光庁",
+      "kana": "かんこうちょう",
+      "draft": true
+    },
+    {
+      "word": "計算",
+      "kana": "けいさん",
+      "draft": true
+    },
+    {
+      "word": "記述",
+      "kana": "きじゅつ",
+      "draft": true
+    },
+    {
+      "word": "誤り",
+      "kana": "あやまり",
+      "draft": true
+    },
+    {
+      "word": "読み",
+      "kana": "よみ",
+      "draft": true
+    },
+    {
+      "word": "資料",
+      "kana": "しりょう",
+      "draft": true
+    },
+    {
+      "word": "資格",
+      "kana": "しかく",
+      "draft": true
+    },
+    {
+      "word": "起算",
+      "kana": "きさん",
+      "draft": true
+    },
+    {
+      "word": "足し",
+      "kana": "たし",
+      "draft": true
+    },
+    {
+      "word": "足す",
+      "kana": "たす",
+      "draft": true
+    },
+    {
+      "word": "近く",
+      "kana": "ちかく",
+      "draft": true
+    },
+    {
+      "word": "近郊",
+      "kana": "きんこう",
+      "draft": true
+    },
+    {
+      "word": "追加",
+      "kana": "ついか",
+      "draft": true
+    },
+    {
+      "word": "進ん",
+      "kana": "すすん",
+      "draft": true
+    },
+    {
+      "word": "道後",
+      "kana": "どうご",
+      "draft": true
+    },
+    {
+      "word": "遠州灘",
+      "kana": "えんしゅうなだ",
+      "draft": true
+    },
+    {
+      "word": "選べ",
+      "kana": "えらべ",
+      "draft": true
+    },
+    {
+      "word": "選任",
+      "kana": "せんにん",
+      "draft": true
+    },
+    {
+      "word": "遺産",
+      "kana": "いさん",
+      "draft": true
+    },
+    {
+      "word": "遺跡",
+      "kana": "いせき",
+      "draft": true
+    },
+    {
+      "word": "那覇",
+      "kana": "なは",
+      "draft": true
+    },
+    {
+      "word": "那覇空港",
+      "kana": "なはくうこう",
+      "draft": true
+    },
+    {
+      "word": "都市",
+      "kana": "とし",
+      "draft": true
+    },
+    {
+      "word": "都道府県",
+      "kana": "とどうふけん",
+      "draft": true
+    },
+    {
+      "word": "金沢",
+      "kana": "かなざわ",
+      "draft": true
+    },
+    {
+      "word": "金沢市",
+      "kana": "かなざわし",
+      "draft": true
+    },
+    {
+      "word": "長官",
+      "kana": "ちょうかん",
+      "draft": true
+    },
+    {
+      "word": "長野",
+      "kana": "ながの",
+      "draft": true
+    },
+    {
+      "word": "長野県",
+      "kana": "ながのけん",
+      "draft": true
+    },
+    {
+      "word": "関西国際空港",
+      "kana": "かんさいこくさいくうこう",
+      "draft": true
+    },
+    {
+      "word": "限っ",
+      "kana": "かぎっ",
+      "draft": true
+    },
+    {
+      "word": "限ら",
+      "kana": "かぎら",
+      "draft": true
+    },
+    {
+      "word": "静岡県",
+      "kana": "しずおかけん",
+      "draft": true
+    },
+    {
+      "word": "面し",
+      "kana": "めんし",
+      "draft": true
+    },
+    {
+      "word": "飛行",
+      "kana": "ひこう",
+      "draft": true
+    },
+    {
+      "word": "首都",
+      "kana": "しゅと",
+      "draft": true
+    },
+    {
+      "word": "香川県",
+      "kana": "かがわけん",
+      "draft": true
+    },
+    {
+      "word": "駿河湾",
+      "kana": "するがわん",
+      "draft": true
+    },
+    {
+      "word": "高松市",
+      "kana": "たかまつし",
+      "draft": true
+    },
+    {
+      "word": "高知県",
+      "kana": "こうちけん",
+      "draft": true
     }
   ]
 }

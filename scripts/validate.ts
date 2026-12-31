@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseQuestionBank } from '../src/content/load';
+import { withReadings } from './readings';
 import type { Question, QuestionBank } from '../src/content/schema';
 
 /** 現在も正しいと確認するまで needs_review にするグループ（PLAN.md §6）。 */
@@ -124,7 +125,10 @@ function main(): void {
       for (const e of errors) console.error(`  ${e}`);
       continue;
     }
-    writeFileSync(join(outDir, f), JSON.stringify(bank, null, 2) + '\n');
+    writeFileSync(
+      join(outDir, f),
+      JSON.stringify(withReadings(bank, join(root, 'content/private/readings.json')), null, 2) + '\n',
+    );
     const count = (k: string) => bank.questions.filter((q) => q.status === k).length;
     console.log(
       `OK ${f}: ${bank.questions.length} 問（active ${count('active')}, needs_review ${count('needs_review')}, void ${count('void')}、本人の照合待ち ${unchecked}）`,

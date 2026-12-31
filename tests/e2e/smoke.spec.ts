@@ -64,7 +64,7 @@ test('2タップ以内に1問目が出て、間違えた問題は最後に再出
   await expect(sheet.getByText('不正解')).toBeVisible();
   await expect(sheet.getByText('あなたの答えが誤りである理由')).toBeVisible();
   await expect(sheet.getByText('正解の根拠')).toBeVisible();
-  await expect(sheet.getByText('未確認')).toBeVisible();
+  await expect(sheet.locator('.badge', { hasText: '未確認' })).toBeVisible();
   await noHorizontalScroll(page);
   await goNext(page);
 
@@ -79,6 +79,33 @@ test('2タップ以内に1問目が出て、間違えた問題は最後に再出
   await goNext(page);
   await expect(page.getByRole('heading', { name: 'レッスン完了' })).toBeVisible();
   await expect(page.getByText('間違い 1 回')).toBeVisible();
+});
+
+test('漢字の語を長押しすると読みが出て、選択肢は選ばれない', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /続ける/ }).click();
+  const word = page.locator('.choice .yomi').first();
+  const kana = await word.getAttribute('data-kana');
+  const box = (await word.boundingBox())!;
+  const at = { pointerType: 'touch', isPrimary: true, clientX: box.x + 2, clientY: box.y + 2 };
+  await word.dispatchEvent('pointerdown', at);
+  await page.waitForTimeout(600);
+  await word.dispatchEvent('pointerup', at);
+  await word.dispatchEvent('click');
+  const tip = page.getByRole('tooltip');
+  await expect(tip).toContainText(kana!);
+  await expect(tip).toContainText('未確認');
+  await expect(page.locator('.choice[aria-checked="true"]')).toHaveCount(0);
+  const t = (await tip.boundingBox())!;
+  expect(t.x).toBeGreaterThanOrEqual(0);
+  expect(t.x + t.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await noHorizontalScroll(page);
+  // 短いタップは今までどおり選択肢を選び、吹き出しを閉じる
+  await word.dispatchEvent('pointerdown', at);
+  await word.dispatchEvent('pointerup', at);
+  await word.dispatchEvent('click');
+  await expect(tip).toHaveCount(0);
+  await expect(page.locator('.choice[aria-checked="true"]')).toHaveCount(1);
 });
 
 test('途中で閉じても続きから再開でき、履歴が残る', async ({ page }) => {
@@ -195,5 +222,6 @@ test('Phase 2 の端末データ（DB version 1）を開いても履歴が残る
         };
       }),
   );
-  expect(kept).toEqual({ version: 20, ids: ['old-1'] });
+  // Dexie の最新 version 3 は IndexedDB の version 30
+  expect(kept).toEqual({ version: 30, ids: ['old-1'] });
 });

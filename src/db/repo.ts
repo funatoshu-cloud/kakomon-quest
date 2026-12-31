@@ -18,9 +18,10 @@ export interface ImportResult {
 export async function importBank(bank: QuestionBank, d: AppDB = db): Promise<ImportResult> {
   const ids = bank.questions.map((q) => q.id);
   const existing = new Set((await d.questions.bulkGet(ids)).filter(Boolean).map((q) => (q as Question).id));
-  await d.transaction('rw', d.questions, d.contexts, async () => {
+  await d.transaction('rw', d.questions, d.contexts, d.readings, async () => {
     await d.questions.bulkPut(bank.questions);
     await d.contexts.bulkPut(bank.contexts);
+    await d.readings.bulkPut(bank.readings);
   });
   return {
     ok: true,

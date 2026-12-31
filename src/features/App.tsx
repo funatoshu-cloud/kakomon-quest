@@ -8,6 +8,7 @@ import type { LessonPlan } from '../domain/lesson';
 import type { LessonSession } from '../domain/session';
 import { replay } from '../domain/srs';
 import { bootstrap, loadLibrary, type Library, type LessonSize } from './data';
+import { FuriganaProvider } from './Furigana';
 import { Home } from './home/Home';
 import { beginLesson } from './lesson/start';
 import { LessonScreen } from './lesson/LessonScreen';
@@ -59,13 +60,15 @@ export function App() {
       );
     case 'lesson':
       return (
-        <LessonScreen
-          key={screen.session.id}
-          initial={screen.session}
-          lib={lib}
-          onExit={() => setScreen({ name: 'home' })}
-          onFinish={(s) => setScreen({ name: 'done', session: s })}
-        />
+        <FuriganaProvider dict={lib.dict}>
+          <LessonScreen
+            key={screen.session.id}
+            initial={screen.session}
+            lib={lib}
+            onExit={() => setScreen({ name: 'home' })}
+            onFinish={(s) => setScreen({ name: 'done', session: s })}
+          />
+        </FuriganaProvider>
       );
     case 'done':
       return (

@@ -492,5 +492,842 @@
       "status": "active",
       "shuffleable": true
     }
+  ],
+  "readings": [
+    {
+      "word": "一覧",
+      "kana": "いちらん",
+      "draft": true
+    },
+    {
+      "word": "三重県",
+      "kana": "みえけん",
+      "draft": true
+    },
+    {
+      "word": "三陸",
+      "kana": "さんりく",
+      "draft": true
+    },
+    {
+      "word": "上信越",
+      "kana": "じょうしんえつ",
+      "draft": true
+    },
+    {
+      "word": "世界",
+      "kana": "せかい",
+      "draft": true
+    },
+    {
+      "word": "仏",
+      "kana": "ふつ",
+      "draft": true
+    },
+    {
+      "word": "仏教",
+      "kana": "ぶっきょう",
+      "draft": true
+    },
+    {
+      "word": "伊勢",
+      "kana": "いせ",
+      "draft": true
+    },
+    {
+      "word": "伊勢志摩",
+      "kana": "いせしま",
+      "draft": true
+    },
+    {
+      "word": "伊勢志摩国立公園",
+      "kana": "いせしまこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "佐賀県",
+      "kana": "さがけん",
+      "draft": true
+    },
+    {
+      "word": "作品",
+      "kana": "さくひん",
+      "draft": true
+    },
+    {
+      "word": "八幡平",
+      "kana": "やわただいら",
+      "draft": true
+    },
+    {
+      "word": "公園",
+      "kana": "こうえん",
+      "draft": true
+    },
+    {
+      "word": "兵庫県",
+      "kana": "ひょうごけん",
+      "draft": true
+    },
+    {
+      "word": "北",
+      "kana": "きた",
+      "draft": true
+    },
+    {
+      "word": "北海道",
+      "kana": "ほっかいどう",
+      "draft": true
+    },
+    {
+      "word": "北部",
+      "kana": "ほくぶ",
+      "draft": true
+    },
+    {
+      "word": "十和田",
+      "kana": "とわだ",
+      "draft": true
+    },
+    {
+      "word": "原爆",
+      "kana": "げんばく",
+      "draft": true
+    },
+    {
+      "word": "厳島",
+      "kana": "いつくしま",
+      "draft": true
+    },
+    {
+      "word": "厳島神社",
+      "kana": "いつくしまじんじゃ",
+      "draft": true
+    },
+    {
+      "word": "参詣道",
+      "kana": "さんけいどう",
+      "draft": true
+    },
+    {
+      "word": "及び",
+      "kana": "および",
+      "draft": true
+    },
+    {
+      "word": "古都",
+      "kana": "こと",
+      "draft": true
+    },
+    {
+      "word": "吉野",
+      "kana": "よしの",
+      "draft": true
+    },
+    {
+      "word": "吉野熊野",
+      "kana": "よしのくまの",
+      "draft": true
+    },
+    {
+      "word": "吉野熊野国立公園",
+      "kana": "よしのくまのこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "同じ",
+      "kana": "おなじ",
+      "draft": true
+    },
+    {
+      "word": "和歌山県",
+      "kana": "わかやまけん",
+      "draft": true
+    },
+    {
+      "word": "国",
+      "kana": "くに",
+      "draft": true
+    },
+    {
+      "word": "国土",
+      "kana": "こくど",
+      "draft": true
+    },
+    {
+      "word": "国立",
+      "kana": "こくりつ",
+      "draft": true
+    },
+    {
+      "word": "地域",
+      "kana": "ちいき",
+      "draft": true
+    },
+    {
+      "word": "地方",
+      "kana": "ちほう",
+      "draft": true
+    },
+    {
+      "word": "埼玉県",
+      "kana": "さいたまけん",
+      "draft": true
+    },
+    {
+      "word": "多摩",
+      "kana": "たま",
+      "draft": true
+    },
+    {
+      "word": "大分県",
+      "kana": "おおいたけん",
+      "draft": true
+    },
+    {
+      "word": "大山",
+      "kana": "おおやま",
+      "draft": true
+    },
+    {
+      "word": "大山隠岐",
+      "kana": "だいせんおき",
+      "draft": true
+    },
+    {
+      "word": "大山隠岐国立公園",
+      "kana": "だいせんおきこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "大島",
+      "kana": "おおしま",
+      "draft": true
+    },
+    {
+      "word": "天草",
+      "kana": "あまくさ",
+      "draft": true
+    },
+    {
+      "word": "奄美",
+      "kana": "あまみ",
+      "draft": true
+    },
+    {
+      "word": "奄美群島",
+      "kana": "あまみぐんとう",
+      "draft": true
+    },
+    {
+      "word": "奄美群島国立公園",
+      "kana": "あまみぐんとうこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "奈良",
+      "kana": "なら",
+      "draft": true
+    },
+    {
+      "word": "奈良県",
+      "kana": "ならけん",
+      "draft": true
+    },
+    {
+      "word": "妙高",
+      "kana": "みょうだか",
+      "draft": true
+    },
+    {
+      "word": "妙高戸隠連山",
+      "kana": "みょうこうとがくしれんざん",
+      "draft": true
+    },
+    {
+      "word": "妙高戸隠連山国立公園",
+      "kana": "みょうこうとがくしれんざんこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "姫路城",
+      "kana": "ひめじじょう",
+      "draft": true
+    },
+    {
+      "word": "宗像",
+      "kana": "むなかた",
+      "draft": true
+    },
+    {
+      "word": "宮城県",
+      "kana": "みやぎけん",
+      "draft": true
+    },
+    {
+      "word": "宮崎県",
+      "kana": "みやざきけん",
+      "draft": true
+    },
+    {
+      "word": "宿る",
+      "kana": "やどる",
+      "draft": true
+    },
+    {
+      "word": "富岡",
+      "kana": "とみおか",
+      "draft": true
+    },
+    {
+      "word": "小笠原",
+      "kana": "おがさわら",
+      "draft": true
+    },
+    {
+      "word": "小笠原諸島",
+      "kana": "おがさわらしょとう",
+      "draft": true
+    },
+    {
+      "word": "尾瀬",
+      "kana": "おぜ",
+      "draft": true
+    },
+    {
+      "word": "尾瀬国立公園",
+      "kana": "おぜこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "屋久島",
+      "kana": "やくしま",
+      "draft": true
+    },
+    {
+      "word": "山口県",
+      "kana": "やまぐちけん",
+      "draft": true
+    },
+    {
+      "word": "山地",
+      "kana": "さんち",
+      "draft": true
+    },
+    {
+      "word": "山形県",
+      "kana": "やまがたけん",
+      "draft": true
+    },
+    {
+      "word": "山陰",
+      "kana": "さんいん",
+      "draft": true
+    },
+    {
+      "word": "山陰海岸",
+      "kana": "さんいんかいがん",
+      "draft": true
+    },
+    {
+      "word": "山陰海岸国立公園",
+      "kana": "さんいんかいがんこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "岩手県",
+      "kana": "いわてけん",
+      "draft": true
+    },
+    {
+      "word": "島",
+      "kana": "しま",
+      "draft": true
+    },
+    {
+      "word": "島根県",
+      "kana": "しまねけん",
+      "draft": true
+    },
+    {
+      "word": "平泉",
+      "kana": "ひらいずみ",
+      "draft": true
+    },
+    {
+      "word": "広島県",
+      "kana": "ひろしまけん",
+      "draft": true
+    },
+    {
+      "word": "庭園",
+      "kana": "ていえん",
+      "draft": true
+    },
+    {
+      "word": "建築",
+      "kana": "けんちく",
+      "draft": true
+    },
+    {
+      "word": "建造物",
+      "kana": "けんぞうぶつ",
+      "draft": true
+    },
+    {
+      "word": "復興",
+      "kana": "ふっこう",
+      "draft": true
+    },
+    {
+      "word": "徳之島",
+      "kana": "とくのしま",
+      "draft": true
+    },
+    {
+      "word": "志摩",
+      "kana": "しま",
+      "draft": true
+    },
+    {
+      "word": "愛知県",
+      "kana": "あいちけん",
+      "draft": true
+    },
+    {
+      "word": "慶良間",
+      "kana": "けいよかん",
+      "draft": true
+    },
+    {
+      "word": "慶良間諸島",
+      "kana": "けらましょとう",
+      "draft": true
+    },
+    {
+      "word": "慶良間諸島国立公園",
+      "kana": "けらましょとうこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "戸隠",
+      "kana": "とがくし",
+      "draft": true
+    },
+    {
+      "word": "指定",
+      "kana": "してい",
+      "draft": true
+    },
+    {
+      "word": "文化",
+      "kana": "ぶんか",
+      "draft": true
+    },
+    {
+      "word": "文化庁",
+      "kana": "ぶんかちょう",
+      "draft": true
+    },
+    {
+      "word": "文化的",
+      "kana": "ぶんかてき",
+      "draft": true
+    },
+    {
+      "word": "文化財",
+      "kana": "ぶんかざい",
+      "draft": true
+    },
+    {
+      "word": "日光",
+      "kana": "にっこう",
+      "draft": true
+    },
+    {
+      "word": "日本",
+      "kana": "にっぽん",
+      "draft": true
+    },
+    {
+      "word": "日本初",
+      "kana": "にっぽんはつ",
+      "draft": true
+    },
+    {
+      "word": "明治",
+      "kana": "めいじ",
+      "draft": true
+    },
+    {
+      "word": "景観",
+      "kana": "けいかん",
+      "draft": true
+    },
+    {
+      "word": "東京都",
+      "kana": "とうきょうと",
+      "draft": true
+    },
+    {
+      "word": "東北",
+      "kana": "とうほく",
+      "draft": true
+    },
+    {
+      "word": "栃木県",
+      "kana": "とちぎけん",
+      "draft": true
+    },
+    {
+      "word": "次",
+      "kana": "つぎ",
+      "draft": true
+    },
+    {
+      "word": "沖ノ島",
+      "kana": "おきのしま",
+      "draft": true
+    },
+    {
+      "word": "沖縄島",
+      "kana": "おきなわとう",
+      "draft": true
+    },
+    {
+      "word": "沖縄県",
+      "kana": "おきなわけん",
+      "draft": true
+    },
+    {
+      "word": "沿岸",
+      "kana": "えんがん",
+      "draft": true
+    },
+    {
+      "word": "法隆寺",
+      "kana": "ほうりゅうじ",
+      "draft": true
+    },
+    {
+      "word": "浄土",
+      "kana": "じょうど",
+      "draft": true
+    },
+    {
+      "word": "海岸",
+      "kana": "かいがん",
+      "draft": true
+    },
+    {
+      "word": "潜伏",
+      "kana": "せんぷく",
+      "draft": true
+    },
+    {
+      "word": "瀬戸内海",
+      "kana": "せとないかい",
+      "draft": true
+    },
+    {
+      "word": "熊本県",
+      "kana": "くまもとけん",
+      "draft": true
+    },
+    {
+      "word": "熊野",
+      "kana": "くまの",
+      "draft": true
+    },
+    {
+      "word": "環境省",
+      "kana": "かんきょうしょう",
+      "draft": true
+    },
+    {
+      "word": "産業",
+      "kana": "さんぎょう",
+      "draft": true
+    },
+    {
+      "word": "甲斐",
+      "kana": "かい",
+      "draft": true
+    },
+    {
+      "word": "白神",
+      "kana": "しらかみ",
+      "draft": true
+    },
+    {
+      "word": "白神山地",
+      "kana": "しらかみさんち",
+      "draft": true
+    },
+    {
+      "word": "県",
+      "kana": "けん",
+      "draft": true
+    },
+    {
+      "word": "知床",
+      "kana": "しれとこ",
+      "draft": true
+    },
+    {
+      "word": "石垣",
+      "kana": "いしがき",
+      "draft": true
+    },
+    {
+      "word": "石見",
+      "kana": "いわみ",
+      "draft": true
+    },
+    {
+      "word": "社寺",
+      "kana": "しゃじ",
+      "draft": true
+    },
+    {
+      "word": "神",
+      "kana": "かみ",
+      "draft": true
+    },
+    {
+      "word": "神社",
+      "kana": "じんじゃ",
+      "draft": true
+    },
+    {
+      "word": "福岡県",
+      "kana": "ふくおかけん",
+      "draft": true
+    },
+    {
+      "word": "秋田県",
+      "kana": "あきたけん",
+      "draft": true
+    },
+    {
+      "word": "秩父",
+      "kana": "ちちぶ",
+      "draft": true
+    },
+    {
+      "word": "秩父多摩甲斐",
+      "kana": "ちちぶたまかい",
+      "draft": true
+    },
+    {
+      "word": "秩父多摩甲斐国立公園",
+      "kana": "ちちぶたまかいこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "紀伊",
+      "kana": "きい",
+      "draft": true
+    },
+    {
+      "word": "組合せ",
+      "kana": "くみあわせ",
+      "draft": true
+    },
+    {
+      "word": "絹",
+      "kana": "きぬ",
+      "draft": true
+    },
+    {
+      "word": "縄文",
+      "kana": "じょうもん",
+      "draft": true
+    },
+    {
+      "word": "群島",
+      "kana": "ぐんとう",
+      "draft": true
+    },
+    {
+      "word": "群馬県",
+      "kana": "ぐんまけん",
+      "draft": true
+    },
+    {
+      "word": "考古学的",
+      "kana": "こうこがくてき",
+      "draft": true
+    },
+    {
+      "word": "自然",
+      "kana": "しぜん",
+      "draft": true
+    },
+    {
+      "word": "表す",
+      "kana": "あらわす",
+      "draft": true
+    },
+    {
+      "word": "製糸場",
+      "kana": "せいしじょう",
+      "draft": true
+    },
+    {
+      "word": "西海",
+      "kana": "さいかい",
+      "draft": true
+    },
+    {
+      "word": "西海国立公園",
+      "kana": "さいかいこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "西表",
+      "kana": "いりおもて",
+      "draft": true
+    },
+    {
+      "word": "西表島",
+      "kana": "いりおもてじま",
+      "draft": true
+    },
+    {
+      "word": "西表石垣",
+      "kana": "いりおもていしがき",
+      "draft": true
+    },
+    {
+      "word": "西表石垣国立公園",
+      "kana": "いりおもていしがきこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "記載",
+      "kana": "きさい",
+      "draft": true
+    },
+    {
+      "word": "該当",
+      "kana": "がいとう",
+      "draft": true
+    },
+    {
+      "word": "誤り",
+      "kana": "あやまり",
+      "draft": true
+    },
+    {
+      "word": "諸島",
+      "kana": "しょとう",
+      "draft": true
+    },
+    {
+      "word": "資産",
+      "kana": "しさん",
+      "draft": true
+    },
+    {
+      "word": "連山",
+      "kana": "れんざん",
+      "draft": true
+    },
+    {
+      "word": "遺産",
+      "kana": "いさん",
+      "draft": true
+    },
+    {
+      "word": "遺産群",
+      "kana": "いさんぐん",
+      "draft": true
+    },
+    {
+      "word": "遺跡",
+      "kana": "いせき",
+      "draft": true
+    },
+    {
+      "word": "遺跡群",
+      "kana": "いせきぐん",
+      "draft": true
+    },
+    {
+      "word": "都道府県",
+      "kana": "とどうふけん",
+      "draft": true
+    },
+    {
+      "word": "銀山",
+      "kana": "ぎんざん",
+      "draft": true
+    },
+    {
+      "word": "長崎",
+      "kana": "ながさき",
+      "draft": true
+    },
+    {
+      "word": "長崎県",
+      "kana": "ながさきけん",
+      "draft": true
+    },
+    {
+      "word": "長野県",
+      "kana": "ながのけん",
+      "draft": true
+    },
+    {
+      "word": "関連",
+      "kana": "かんれん",
+      "draft": true
+    },
+    {
+      "word": "阿蘇",
+      "kana": "あそ",
+      "draft": true
+    },
+    {
+      "word": "隠岐",
+      "kana": "おき",
+      "draft": true
+    },
+    {
+      "word": "雲仙",
+      "kana": "うんぜん",
+      "draft": true
+    },
+    {
+      "word": "霊場",
+      "kana": "れいじょう",
+      "draft": true
+    },
+    {
+      "word": "青森県",
+      "kana": "あおもりけん",
+      "draft": true
+    },
+    {
+      "word": "革命",
+      "kana": "かくめい",
+      "draft": true
+    },
+    {
+      "word": "高原",
+      "kana": "こうげん",
+      "draft": true
+    },
+    {
+      "word": "鳥取県",
+      "kana": "とっとりけん",
+      "draft": true
+    },
+    {
+      "word": "鹿児島県",
+      "kana": "かごしまけん",
+      "draft": true
+    }
   ]
 }

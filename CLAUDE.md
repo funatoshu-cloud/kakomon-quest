@@ -31,6 +31,10 @@
   - 問題を作る: `npx tsx scripts/original/questions.ts`
   - 照合用ページ: `npx tsx scripts/review.ts content/original/<name>.json`
 - 生成問題の ID は `gen.<生成器ID>.v<版>.<種>`。DB の questions には保存しない。
+- 読み仮名（PLAN §6-9）: 長押しで吹き出しに出す。読みはビルド時に付け、問題集の `readings` に入れる。台帳は `content/original/readings.json`（コミット）、`content/sample/readings.json`（コミット）、`content/private/readings.json`。辞書の読みは推測なので、本人が確認するまで未確認と表示する。読みの誤りは本人の指示で `from: 'manual'` に直す。照合用ページの例文にボス用の問題を使わない。報告では過去問の語を出さず件数だけを出す。
+  - 地名の読み: `npx tsx scripts/original/fetch-kana.ts`（Wikidata P1814）
+  - 台帳を作り直して問題集に入れる: `npx tsx scripts/readings.ts <台帳> <問題集>...`
+  - 照合用ページ: `npx tsx scripts/readings-review.ts <台帳> <問題集>...`
 
 ## 過去問データの作り方（Phase 1 で確立）
 

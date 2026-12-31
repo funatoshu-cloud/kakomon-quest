@@ -90,7 +90,10 @@ export function checkPrivate(opts: CheckOptions): CheckResult {
   }
 
   // 2. サンプルは自作だけ
-  for (const file of walk(opts.sampleDir).filter((f) => f.endsWith('.json'))) {
+  // readings.json は読みの台帳（問題集ではない）
+  for (const file of walk(opts.sampleDir).filter(
+    (f) => f.endsWith('.json') && !f.endsWith('/readings.json'),
+  )) {
     const rel = toPosix(relative(opts.root, file));
     let data: unknown;
     try {

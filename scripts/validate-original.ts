@@ -17,7 +17,7 @@ export function checkOriginal(dir: string): { errors: string[]; summary: string[
   const summary: string[] = [];
   const ids = new Set<string>();
   for (const f of readdirSync(dir)
-    .filter((n) => n.endsWith('.json') && n !== 'checked.json')
+    .filter((n) => n.endsWith('.json') && n !== 'checked.json' && n !== 'readings.json')
     .sort()) {
     const parsed = parseQuestionBank(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.ok) {

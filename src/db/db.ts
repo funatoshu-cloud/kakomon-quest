@@ -4,7 +4,7 @@
  * - 問題の再読み込みでは questions / contexts だけを上書きし、履歴は消さない
  */
 import Dexie, { type EntityTable } from 'dexie';
-import type { Attempt, Question, QuestionContext } from '../content/schema';
+import type { Attempt, Question, QuestionContext, Reading } from '../content/schema';
 import type { LessonSession } from '../domain/session';
 
 export interface Report {
@@ -30,6 +30,7 @@ export class AppDB extends Dexie {
   sessions!: EntityTable<StoredSession, 'id'>;
   reports!: EntityTable<Report, 'id'>;
   meta!: EntityTable<Meta, 'key'>;
+  readings!: EntityTable<Reading, 'word'>;
 
   constructor(name = 'kakomon-quest') {
     super(name);
@@ -47,6 +48,8 @@ export class AppDB extends Dexie {
       questions: 'id, category, pool, status, reviewKey',
       attempts: 'id, questionId, answeredAt, battleId, reviewKey',
     });
+    // 読み仮名（§6-9）。追加だけなので移行処理はいらない
+    this.version(3).stores({ readings: 'word' });
   }
 }
 
