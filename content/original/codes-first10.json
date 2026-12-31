@@ -497,87 +497,87 @@
     {
       "word": "会社",
       "kana": "かいしゃ",
-      "draft": true
+      "draft": false
     },
     {
       "word": "例",
       "kana": "れい",
-      "draft": true
+      "draft": false
     },
     {
       "word": "同じ",
       "kana": "おなじ",
-      "draft": true
+      "draft": false
     },
     {
       "word": "国",
       "kana": "くに",
-      "draft": true
+      "draft": false
     },
     {
       "word": "国際",
       "kana": "こくさい",
-      "draft": true
+      "draft": false
     },
     {
       "word": "属する",
       "kana": "ぞくする",
-      "draft": true
+      "draft": false
     },
     {
       "word": "日本",
       "kana": "にっぽん",
-      "draft": true
+      "draft": false
     },
     {
       "word": "日本語名",
       "kana": "にほんごめい",
-      "draft": true
+      "draft": false
     },
     {
       "word": "空港",
       "kana": "くうこう",
-      "draft": true
+      "draft": false
     },
     {
       "word": "組合せ",
       "kana": "くみあわせ",
-      "draft": true
+      "draft": false
     },
     {
       "word": "航空",
       "kana": "こうくう",
-      "draft": true
+      "draft": false
     },
     {
       "word": "該当",
       "kana": "がいとう",
-      "draft": true
+      "draft": false
     },
     {
       "word": "誤り",
       "kana": "あやまり",
-      "draft": true
+      "draft": false
     },
     {
       "word": "連邦",
       "kana": "れんぽう",
-      "draft": true
+      "draft": false
     },
     {
       "word": "都市",
       "kana": "とし",
-      "draft": true
+      "draft": false
     },
     {
       "word": "非加盟",
       "kana": "ひかめい",
-      "draft": true
+      "draft": false
     },
     {
       "word": "首長国",
       "kana": "しゅちょうこく",
-      "draft": true
+      "draft": false
     }
   ]
 }
