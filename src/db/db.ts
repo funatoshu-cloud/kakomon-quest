@@ -5,6 +5,8 @@
  */
 import Dexie, { type EntityTable } from 'dexie';
 import type { Attempt, Question, QuestionContext, Reading } from '../content/schema';
+import type { BattleDraft, BattleRecord } from '../domain/battle';
+import type { LessonLogEntry } from '../domain/progress';
 import type { LessonSession } from '../domain/session';
 
 export interface Report {
@@ -31,6 +33,9 @@ export class AppDB extends Dexie {
   reports!: EntityTable<Report, 'id'>;
   meta!: EntityTable<Meta, 'key'>;
   readings!: EntityTable<Reading, 'word'>;
+  battles!: EntityTable<BattleRecord, 'id'>;
+  battleDrafts!: EntityTable<BattleDraft, 'battleId'>;
+  lessonLog!: EntityTable<LessonLogEntry, 'id'>;
 
   constructor(name = 'kakomon-quest') {
     super(name);
@@ -50,6 +55,12 @@ export class AppDB extends Dexie {
     });
     // 読み仮名（§6-9）。追加だけなので移行処理はいらない
     this.version(3).stores({ readings: 'word' });
+    // ボス戦とレッスンの記録（Phase 3, §3-1）。追加だけなので移行処理はいらない
+    this.version(4).stores({
+      battles: 'id, targetId, finishedAt',
+      battleDrafts: 'battleId',
+      lessonLog: 'id, finishedAt',
+    });
   }
 }
 

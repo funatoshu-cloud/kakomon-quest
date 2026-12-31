@@ -1,7 +1,11 @@
-import { CATEGORY_LABELS } from '../../config/areas';
+import { useEffect, useRef } from 'react';
+import { AREAS, CATEGORY_LABELS, type CategoryId } from '../../config/areas';
 import { EXAM_DAY } from '../../config/exam';
+import type { BattleRecord } from '../../domain/battle';
 import { daysBetween, type DayKey } from '../../domain/day';
-import { groupLesson, progressByGroup, recommend, reviewLesson, type LessonPlan } from '../../domain/lesson';
+import { progressByGroup, recommend, reviewLesson, type LessonPlan } from '../../domain/lesson';
+import { currentCircle, nextBoss, type MapGroup } from '../../domain/map';
+import type { Streak } from '../../domain/progress';
 import type { LessonSession } from '../../domain/session';
 import type { ReviewState } from '../../domain/srs';
 import type { Library, LessonSize } from '../data';
@@ -9,52 +13,95 @@ import type { Library, LessonSize } from '../data';
 interface Props {
   lib: Library;
   states: Map<string, ReviewState>;
+  map: MapGroup[];
   today: DayKey;
-  todayCount: number;
   size: LessonSize;
+  streak: Streak;
+  lessonsToday: number;
+  goal: number;
   resumable?: LessonSession;
+  openBattle?: BattleRecord;
   onResume: () => void;
+  onResumeBattle: () => void;
   onStart: (plan: LessonPlan) => void;
+  onBoss: (groupId: CategoryId) => void;
   onSettings: () => void;
 }
+
+const crownText = (n: number) => (n > 0 ? '♛'.repeat(n) : '');
 
 export function Home({
   lib,
   states,
+  map,
   today,
-  todayCount,
   size,
+  streak,
+  lessonsToday,
+  goal,
   resumable,
+  openBattle,
   onResume,
+  onResumeBattle,
   onStart,
+  onBoss,
   onSettings,
 }: Props) {
   const plan = recommend(lib.lessonPool, states, today, size);
-  const groups = progressByGroup(lib.lessonPool, states, today).filter((g) => g.total > 0);
   const review = reviewLesson(lib.lessonPool, states, today, size);
-  const dueTotal = groups.reduce((s, g) => s + g.due, 0);
+  const dueTotal = progressByGroup(lib.lessonPool, states, today).reduce((s, g) => s + g.due, 0);
   const daysLeft = daysBetween(today, EXAM_DAY);
+  const cur = currentCircle(map);
+  const boss = nextBoss(map);
+  const busy = !!resumable || !!openBattle;
+  const here = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    here.current?.scrollIntoView({ block: 'center' });
+  }, []);
 
   return (
     <main className="app home">
       <header className="home-head">
         <div>
           <h1>過去問クエスト</h1>
-          <p className="meta">
-            試験まで {daysLeft} 日 ・ 今日 {todayCount} 問
-          </p>
+          <p className="meta">試験まで {daysLeft} 日</p>
         </div>
         <button type="button" className="btn ghost" onClick={onSettings}>
           設定
         </button>
       </header>
 
+      <ul className="stats" aria-label="今日の記録">
+        <li>
+          <b>{streak.current}</b> 日連続
+          <small>最長 {streak.best} 日</small>
+        </li>
+        <li className={lessonsToday >= goal ? 'met' : ''}>
+          <b>
+            {lessonsToday}/{goal}
+          </b>{' '}
+          レッスン
+          <small>{lessonsToday >= goal ? '今日の目標達成' : '今日の目標'}</small>
+        </li>
+        {boss && (
+          <li>
+            <b>{boss.boss.unlocked ? '挑戦可' : `あと ${boss.boss.toUnlock} 問`}</b>
+            <small>中ボス {CATEGORY_LABELS[boss.groupId]}</small>
+          </li>
+        )}
+      </ul>
+
       {!lib.hasPast && (
         <p className="notice">自作のサンプル問題で動いています。過去問は「設定」から読み込みます。</p>
       )}
 
       <div className="continue">
-        {resumable ? (
+        {openBattle ? (
+          <button type="button" className="btn primary big" onClick={onResumeBattle}>
+            中ボス戦の続き
+            <small>{CATEGORY_LABELS[openBattle.targetId as CategoryId] ?? openBattle.targetId}</small>
+          </button>
+        ) : resumable ? (
           <button type="button" className="btn primary big" onClick={onResume}>
             続きから（{resumable.done.length}/{resumable.questionIds.length}）
           </button>
@@ -72,36 +119,73 @@ export function Home({
         )}
       </div>
 
-      {dueTotal > 0 && !resumable && (
+      {dueTotal > 0 && !busy && (
         <button type="button" className="btn review" onClick={() => onStart(review)}>
           復習レッスン（期限 {dueTotal} 問）
         </button>
       )}
 
-      <ol className="path" aria-label="グループ">
-        {groups.map((g) => {
-          const mastered = lib.lessonPool.filter(
-            (q) => q.category === g.groupId && (states.get(q.reviewKey)?.box ?? 0) >= 3,
-          ).length;
-          const crowns = g.total ? Math.floor((3 * mastered) / g.total) : 0;
+      <nav aria-label="地図">
+        {AREAS.map((area) => {
+          const groups = map.filter(
+            (g) => g.areaId === area.id && (g.circles.length > 0 || g.boss.questionCount > 0),
+          );
+          if (groups.length === 0) return null;
           return (
-            <li key={g.groupId}>
-              <button
-                type="button"
-                className="node"
-                disabled={!!resumable}
-                onClick={() => onStart(groupLesson(g.groupId, lib.lessonPool, states, today, size))}
-              >
-                <span className="node-title">{CATEGORY_LABELS[g.groupId]}</span>
-                <span className="node-meta">
-                  {g.answered}/{g.total} 問{g.due > 0 && ` ・ 復習 ${g.due}`}
-                  <span aria-label={`王冠 ${crowns}`}> {'♛'.repeat(crowns)}</span>
-                </span>
-              </button>
-            </li>
+            <section key={area.id} className="area">
+              <h2>{area.name}</h2>
+              {groups.map((g) => (
+                <div key={g.groupId} className="stage">
+                  <h3>{CATEGORY_LABELS[g.groupId]}</h3>
+                  <ol className="road">
+                    {g.circles.map((c) => {
+                      const isHere = cur?.groupId === g.groupId && cur.index === c.index;
+                      return (
+                        <li key={c.index} ref={isHere ? here : undefined} className={isHere ? 'here' : ''}>
+                          <button
+                            type="button"
+                            className={`dot crowns-${c.crowns}`}
+                            disabled={busy}
+                            aria-label={`${CATEGORY_LABELS[g.groupId]} レッスン ${c.index + 1}、王冠 ${c.crowns}${isHere ? '、今のレッスン' : ''}`}
+                            onClick={() =>
+                              onStart({ kind: 'group', groupId: g.groupId, questionIds: c.questionIds })
+                            }
+                          >
+                            {c.index + 1}
+                          </button>
+                          <span className="crowns" aria-hidden="true">
+                            {crownText(c.crowns)}
+                          </span>
+                        </li>
+                      );
+                    })}
+                    <li className="boss-slot">
+                      <button
+                        type="button"
+                        className={`dot boss ${g.boss.status.kind}`}
+                        disabled={busy || g.boss.questionCount === 0}
+                        onClick={() => onBoss(g.groupId)}
+                      >
+                        <span className="boss-title">中ボス</span>
+                        <small>{bossLabel(g)}</small>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              ))}
+            </section>
           );
         })}
-      </ol>
+      </nav>
     </main>
   );
+}
+
+function bossLabel(g: MapGroup): string {
+  const s = g.boss.status;
+  if (g.boss.questionCount === 0) return '準備中';
+  if (s.kind === 'won') return '撃破';
+  if (s.kind === 'lost')
+    return s.canRematch ? '再戦できる' : s.training.length ? `修行 ${s.training.length}` : '明日再戦';
+  return g.boss.unlocked ? '挑戦できる' : `あと ${g.boss.toUnlock} 問`;
 }

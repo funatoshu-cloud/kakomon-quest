@@ -68,6 +68,12 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
       finished ? null : s,
       undefined,
       recQ ? metaOf(recQ, record?.selected) : undefined,
+      {
+        id: s.id,
+        finishedAt: new Date().toISOString(),
+        kind: s.kind,
+        ...(s.groupId ? { groupId: s.groupId } : {}),
+      },
     );
     if (finished) {
       onFinish(s);

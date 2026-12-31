@@ -118,7 +118,6 @@ test('途中で閉じても続きから再開でき、履歴が残る', async ({
   expect(second.id).not.toBe(first.id);
 
   await page.reload();
-  await expect(page.getByText('今日 1 問')).toBeVisible();
   await page.getByRole('button', { name: /続きから（1\/3）/ }).click();
   expect((await currentQuestion(page)).id).toBe(second.id);
 });
@@ -155,7 +154,7 @@ test('オフラインでも3問解ける', async ({ page, context }) => {
 test('問題の読み込み: 正しいファイルは上書き、壊れたファイルは拒否', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: '設定' }).click();
-  const input = page.locator('input[type=file]');
+  const input = page.locator('input[type=file]').first();
   await input.setInputFiles('content/sample/questions.json');
   await expect(page.getByText('読み込みました（新規 0 問、更新 12 問）')).toBeVisible();
   await input.setInputFiles({
@@ -207,7 +206,9 @@ test('Phase 2 の端末データ（DB version 1）を開いても履歴が残る
     });
   });
   await page.reload();
-  await expect(page.getByText('今日 1 問')).toBeVisible();
+  await page.getByRole('button', { name: '設定' }).click();
+  await page.getByRole('button', { name: '確認する' }).click();
+  await expect(page.getByRole('status')).toContainText('回答 1 件');
   const kept = await page.evaluate(
     () =>
       new Promise<{ version: number; ids: string[] }>((resolve) => {
@@ -222,6 +223,141 @@ test('Phase 2 の端末データ（DB version 1）を開いても履歴が残る
         };
       }),
   );
-  // Dexie の最新 version 3 は IndexedDB の version 30
-  expect(kept).toEqual({ version: 30, ids: ['old-1'] });
+  // Dexie の最新 version 4 は IndexedDB の version 40
+  expect(kept).toEqual({ version: 40, ids: ['old-1'] });
+});
+
+// ---- 中ボス（Phase 3）: 勝ち、負け、中断、時間切れ ----
+
+/** サンプルの国内地理3問を写して、中ボスの問題集を作る（2点×3、勝利は5点 = 全問正解） */
+const bossQuestions = sample.questions
+  .filter((q) => q.category === 'kokunai.geo')
+  .map((q, i) => ({ ...q, id: `sample-boss-kokunai-geo-00${i + 1}`, pool: 'midBoss' }));
+const bossBank = Buffer.from(JSON.stringify({ version: 1, contexts: [], questions: bossQuestions }));
+const bossByPrompt = new Map(bossQuestions.map((q) => [q.prompt, q]));
+
+async function loadBoss(page: Page) {
+  await page.goto('/');
+  await page.getByRole('button', { name: '設定' }).click();
+  await page
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({ name: 'boss.json', mimeType: 'application/json', buffer: bossBank });
+  await expect(page.getByText('読み込みました（新規 3 問')).toBeVisible();
+  await page.getByRole('button', { name: '戻る' }).click();
+}
+
+const bossNode = (page: Page) =>
+  page.locator('.stage', { has: page.getByRole('heading', { name: '国内地理' }) }).locator('.dot.boss');
+
+async function startBoss(page: Page) {
+  await bossNode(page).click();
+  await expect(page.getByRole('heading', { name: '中ボス: 国内地理' })).toBeVisible();
+  await expect(page.getByText('3 問 ・ 15 分 ・ 6 点中 5 点で勝利')).toBeVisible();
+  // 練習の8割に届いていないので飛び級（確認を出す）
+  await page.getByRole('button', { name: '飛び級で挑戦する' }).click();
+  await expect(page.getByText('練習が終わっていなくても挑戦します')).toBeVisible();
+  await page.getByRole('button', { name: '飛び級で挑戦する' }).click();
+  await expect(page.getByRole('timer')).toBeVisible();
+}
+
+/** 今の問題を選ぶ（正誤は出ない） */
+async function pickBoss(page: Page, correct: boolean) {
+  const prompt = (await page.locator('h1.prompt').textContent()) ?? '';
+  const q = bossByPrompt.get(prompt)!;
+  const ids = correct ? q.answer : [q.choices.find((c) => !q.answer.includes(c.id))!.id];
+  for (const id of ids) {
+    await page
+      .getByRole(q.format === 'multi' ? 'checkbox' : 'radio', {
+        name: q.choices.find((c) => c.id === id)!.text,
+      })
+      .first()
+      .click();
+  }
+  await expect(page.getByText(/○ 正解|× 誤り/)).toHaveCount(0);
+}
+
+async function submitBoss(page: Page, expectUnanswered?: number) {
+  await page.getByRole('button', { name: '一覧' }).click();
+  const list = page.getByRole('dialog', { name: '問題一覧' });
+  await list.getByRole('button', { name: '提出する' }).click();
+  if (expectUnanswered)
+    await expect(list.getByRole('alert')).toContainText(`未回答が ${expectUnanswered} 問`);
+  await list.getByRole('button', { name: '提出する' }).click();
+}
+
+test('中ボス: 勝つと撃破になり、問題が通常戦に加わる', async ({ page }) => {
+  await loadBoss(page);
+  await startBoss(page);
+  await noHorizontalScroll(page);
+  for (let i = 0; i < 3; i++) {
+    await pickBoss(page, true);
+    if (i < 2) await page.getByRole('button', { name: '次へ' }).click();
+  }
+  await submitBoss(page);
+  await expect(page.getByRole('heading', { name: '中ボス 国内地理: 撃破' })).toBeVisible();
+  await expect(page.getByText('初見')).toBeVisible();
+  await expect(page.locator('.score')).toContainText('6 / 6 点');
+  await noHorizontalScroll(page);
+  await page.getByRole('button', { name: 'ホームへ' }).click();
+  await expect(bossNode(page)).toContainText('撃破');
+  await expect(page.getByText('1/2')).toBeVisible(); // ボス戦も1レッスンと数える
+});
+
+test('中ボス: 負けると修行リストができ、修行を終えても当日は再戦できない', async ({ page }) => {
+  await loadBoss(page);
+  await startBoss(page);
+  await pickBoss(page, true);
+  await page.getByRole('button', { name: '次へ' }).click();
+  await pickBoss(page, false);
+  await submitBoss(page, 1);
+  await expect(page.getByRole('heading', { name: '中ボス 国内地理: 敗北' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '間違えた問題（2）' })).toBeVisible();
+  await expect(page.getByText('未回答')).toBeVisible();
+  await page.getByRole('button', { name: '中ボスへ' }).click();
+  await page.getByRole('button', { name: '修行する（2 問）' }).click();
+  for (let i = 0; i < 2; i++) {
+    const prompt = (await page.locator('h1.prompt').textContent()) ?? '';
+    const q = bossByPrompt.get(prompt)!;
+    for (const id of q.answer) {
+      await page
+        .getByRole(q.format === 'multi' ? 'checkbox' : 'radio', {
+          name: q.choices.find((c) => c.id === id)!.text,
+        })
+        .first()
+        .click();
+    }
+    await page.getByRole('button', { name: '回答する' }).click();
+    await goNext(page);
+  }
+  await page.getByRole('button', { name: '中ボスへ' }).click();
+  await expect(page.getByText('翌日（午前4時以降）から再戦できます')).toBeVisible();
+  await expect(page.getByRole('button', { name: '再戦する' })).toHaveCount(0);
+});
+
+test('中ボス: 中断して再読み込みしても選択が残り、中断中も時間が進む', async ({ page }) => {
+  await page.clock.install();
+  await loadBoss(page);
+  await startBoss(page);
+  await pickBoss(page, true);
+  await page.getByRole('button', { name: '中断' }).click();
+  await page.clock.fastForward('05:00');
+  await page.reload();
+  await page.getByRole('button', { name: /中ボス戦の続き/ }).click();
+  await expect(page.locator('.choice[aria-checked="true"]')).toHaveCount(1);
+  const t = (await page.getByRole('timer').textContent()) ?? '';
+  expect(t).toMatch(/^(9|10):\d\d$/);
+});
+
+test('中ボス: 時間切れでは、そこまでの答えで自動的に提出する', async ({ page }) => {
+  await page.clock.install();
+  await loadBoss(page);
+  await startBoss(page);
+  for (let i = 0; i < 3; i++) {
+    await pickBoss(page, true);
+    if (i < 2) await page.getByRole('button', { name: '次へ' }).click();
+  }
+  await page.clock.fastForward('16:00');
+  await expect(page.getByRole('heading', { name: '中ボス 国内地理: 撃破' })).toBeVisible();
+  await expect(page.getByText('初見 ・ 時間切れ')).toBeVisible();
 });

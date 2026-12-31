@@ -235,6 +235,8 @@ export const battleSchema = z.object({
   ),
   won: z.boolean().optional(),
   isRematch: z.boolean(),
+  /** 期限を過ぎて自動で提出した（Phase 3 で追加） */
+  timedOut: z.boolean().optional(),
 });
 
 export type Format = z.infer<typeof formatSchema>;

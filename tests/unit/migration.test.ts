@@ -46,7 +46,7 @@ describe('旧形式の Attempt', () => {
   });
 });
 
-describe('IndexedDB version 1 → 最新（3）', () => {
+describe('IndexedDB version 1 → 最新（4）', () => {
   it('記録の件数と中身が変わらず、復習状態も同じ', async () => {
     const name = 'migrate-v1';
     const v1 = new Dexie(name);
@@ -66,7 +66,8 @@ describe('IndexedDB version 1 → 最新（3）', () => {
     const v2 = new AppDB(name);
     dbs.push(v2);
     await v2.open();
-    expect(v2.verno).toBe(3);
+    expect(v2.verno).toBe(4);
+    expect(await v2.battles.count()).toBe(0);
     expect(await v2.readings.count()).toBe(0);
     const after = await v2.attempts.orderBy('id').toArray();
     const sortById = (xs: Attempt[]) => [...xs].sort((a, b) => a.id.localeCompare(b.id));

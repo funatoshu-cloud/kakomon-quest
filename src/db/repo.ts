@@ -6,6 +6,8 @@ import type { LessonQuestion } from '../domain/lesson';
 import type { LessonSession, Pending } from '../domain/session';
 import { questionReviewKey, reviewKeyOf } from '../domain/reviewKey';
 import { replay, type ReviewState } from '../domain/srs';
+import type { BattleDraft, BattleRecord, BattleScore } from '../domain/battle';
+import type { LessonLogEntry } from '../domain/progress';
 import { db, type AppDB } from './db';
 
 export interface ImportResult {
@@ -41,10 +43,17 @@ export const isSample = (q: Pick<Question, 'id'>) => q.id.startsWith('sample-');
 
 /**
  * 通常戦に出せる問題。ボス用・未確認・void は出さない。
+ * 撃破した中ボスの問題は通常戦に加える（beaten は撃破したグループ）。
  * 過去問や自作問題（サンプル以外）を読み込んだら、同梱のサンプルは出さない。
  */
-export function practicePool(questions: readonly Question[]): Question[] {
-  const ready = questions.filter((q) => q.status === 'active' && q.pool === 'practice');
+export function practicePool(
+  questions: readonly Question[],
+  beaten: ReadonlySet<string> = new Set(),
+): Question[] {
+  const ready = questions.filter(
+    (q) =>
+      q.status === 'active' && (q.pool === 'practice' || (q.pool === 'midBoss' && beaten.has(q.category))),
+  );
   const hasReal = ready.some((q) => !isSample(q));
   return ready.filter((q) => !hasReal || !isSample(q));
 }
@@ -119,17 +128,78 @@ export async function clearSession(d: AppDB = db): Promise<void> {
   await d.sessions.delete('current');
 }
 
-/** 「次へ」: 回答の記録と、進行の保存を一度に行う（途中で終了しても食い違わない）。 */
+/**
+ * 「次へ」: 回答の記録と、進行の保存を一度に行う（途中で終了しても食い違わない）。
+ * レッスンが終わったら（session が null）、finished をレッスンの記録に追記する。
+ */
 export async function commitStep(
   record: Pending | undefined,
   session: LessonSession | null,
   d: AppDB = db,
   meta?: AttemptMeta,
+  finished?: LessonLogEntry,
 ) {
-  await d.transaction('rw', d.attempts, d.sessions, async () => {
+  await d.transaction('rw', d.attempts, d.sessions, d.lessonLog, async () => {
     if (record) await recordAttempt(record, d, undefined, meta);
     if (session) await saveSession(session, d);
-    else await clearSession(d);
+    else {
+      await clearSession(d);
+      if (finished) await d.lessonLog.add(finished);
+    }
+  });
+}
+
+// ---- ボス戦（§3-1） ----
+
+export async function saveBattleStart(b: BattleRecord, draft: BattleDraft, d: AppDB = db): Promise<void> {
+  await d.transaction('rw', d.battles, d.battleDrafts, async () => {
+    if (await d.battles.filter((x) => !x.finishedAt).count()) throw new Error('未終了の戦いがある');
+    await d.battles.add(b);
+    await d.battleDrafts.put(draft);
+  });
+}
+
+export async function saveDraft(draft: BattleDraft, d: AppDB = db): Promise<void> {
+  await d.battleDrafts.put(draft);
+}
+
+/**
+ * 提出: 全問の Attempt（battleId 付き）、終了した戦い、レッスンの記録を一度に保存し、下書きを消す。
+ * 同じ戦いを二度提出しない。
+ */
+export async function saveBattleFinish(
+  battle: BattleRecord,
+  score: BattleScore,
+  finishedAt: Date,
+  metaById: ReadonlyMap<string, AttemptMeta>,
+  d: AppDB = db,
+): Promise<void> {
+  await d.transaction('rw', [d.attempts, d.battles, d.battleDrafts, d.lessonLog], async () => {
+    const cur = await d.battles.get(battle.id);
+    if (!cur || cur.finishedAt) throw new Error('終了済みか、ない戦い');
+    for (const r of score.results) {
+      await recordAttempt(
+        {
+          questionId: r.questionId,
+          selected: r.selected,
+          correct: r.correct,
+          confident: true,
+          elapsedMs: 0,
+          answeredAt: finishedAt.toISOString(),
+        },
+        d,
+        battle.id,
+        metaById.get(r.questionId),
+      );
+    }
+    await d.battles.put(battle);
+    await d.battleDrafts.delete(battle.id);
+    await d.lessonLog.add({
+      id: `battle:${battle.id}`,
+      finishedAt: finishedAt.toISOString(),
+      kind: 'battle',
+      groupId: battle.targetId,
+    });
   });
 }
 

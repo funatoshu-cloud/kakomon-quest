@@ -26,15 +26,25 @@ export interface Library {
   hasPast: boolean;
   /** 読み仮名（§6-9） */
   dict: Dictionary;
+  /** グループごとの中ボスの問題（active と void） */
+  midBoss: Map<string, string[]>;
+  voidIds: Set<string>;
 }
 
 export async function loadLibrary(): Promise<Library> {
-  const [all, contexts, readings] = await Promise.all([
+  const [all, contexts, readings, battles] = await Promise.all([
     db.questions.toArray(),
     db.contexts.toArray(),
     db.readings.toArray(),
+    db.battles.toArray(),
   ]);
-  const pool = practicePool(all);
+  const beaten = new Set(battles.filter((b) => b.kind === 'midBoss' && b.won).map((b) => b.targetId));
+  const pool = practicePool(all, beaten);
+  const midBoss = new Map<string, string[]>();
+  for (const q of all) {
+    if (q.pool !== 'midBoss' || (q.status !== 'active' && q.status !== 'void')) continue;
+    midBoss.set(q.category, [...(midBoss.get(q.category) ?? []), q.id]);
+  }
   return {
     pool,
     lessonPool: toLessonQuestions(pool),
@@ -42,6 +52,8 @@ export async function loadLibrary(): Promise<Library> {
     contexts: new Map(contexts.map((c) => [c.id, c])),
     hasPast: pool.some((q) => !q.id.startsWith('sample-')),
     dict: makeDictionary(readings),
+    midBoss,
+    voidIds: new Set(all.filter((q) => q.status === 'void').map((q) => q.id)),
   };
 }
 
