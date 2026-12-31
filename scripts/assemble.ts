@@ -61,6 +61,8 @@ interface Expl {
       perOption: Record<string, string>;
       reference: string;
       steps?: string[];
+      /** 問題ごとの pool（ファイルの pool より優先。中ボスの10問を超えた分を通常戦に回すときなど） */
+      pool?: 'practice' | 'midBoss' | 'areaBoss' | 'finalBoss';
     }
   >;
 }
@@ -103,7 +105,7 @@ function main(): void {
         reference: e.reference,
         status: 'draft' as const,
       },
-      pool: ex.pool ?? ('practice' as const),
+      pool: e.pool ?? ex.pool ?? ('practice' as const),
       source: {
         kind: 'past' as const,
         exam: raw.exam,
