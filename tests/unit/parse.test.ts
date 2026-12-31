@@ -75,6 +75,29 @@ c. C
 d. D
 `;
 
+const paper3 = `=== page 1 ===
+第1問 架空の約款に関する問 1.〜問 2.について、その内容が正しいものには a.
+を、誤っているものには b. を選び、解答用紙にマークしなさい。 （配点 2点×2）
+問1. 架空の記述その一である。
+問2. 架空の記述その二である。
+第 問 以下の問 3.の設問について、該当するものを選択肢から一つ選び、解答用紙にマークしなさい。（配点 5点×1）
+問3. 架空の設問はどれか。
+a. 甲 b. 乙 c. 丙 d. 丁
+`;
+
+describe('parseQuestions（正誤形式、番号の抜けた大問）', () => {
+  it('正誤形式は a. 正しい / b. 誤り の選択肢を作り、「第 問」は前の大問の次にする', () => {
+    const qs = parseQuestions(paper3);
+    expect(
+      qs.map((q) => [q.no, q.section, q.format, q.points, q.choices.map((c) => c.text).join('/')]),
+    ).toEqual([
+      [1, 1, 'single', 2, '正しい/誤り'],
+      [2, 1, 'single', 2, '正しい/誤り'],
+      [3, 2, 'single', 5, '甲/乙/丙/丁'],
+    ]);
+  });
+});
+
 describe('parseQuestions（国内・海外の形）', () => {
   it('指示文の形を読み分け、1行に並ぶ選択肢を分ける', () => {
     const qs = parseQuestions(paper2);

@@ -48,7 +48,8 @@ const retrievedAt = statSync(join(root, 'content/private/pdf', pdfName)).mtime.t
 const out = questions.map((q) => {
   const answer = answers.get(q.no);
   const ids = q.choices.map((c) => c.id).join('');
-  if (ids !== 'abcd') problems.push(`問${q.no}: 選択肢が a〜d でない（${ids}）`);
+  const trueFalse = ids === 'ab' && q.choices.map((c) => c.text).join() === '正しい,誤り';
+  if (ids !== 'abcd' && !trueFalse) problems.push(`問${q.no}: 選択肢が a〜d でない（${ids}）`);
   if (!answer || answer.length === 0) problems.push(`問${q.no}: 正解表に正解がない`);
   else if (q.format === 'single' && answer.length !== 1)
     problems.push(`問${q.no}: 一つ選ぶ設問なのに正解が ${answer.length} 件`);

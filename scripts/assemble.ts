@@ -18,7 +18,8 @@ const NEGATIVE = /^(誤り|定められていない|該当しない|登録は不
 const ASKS_NEGATIVE = /(誤っているもの|該当しないもの|定められていないもの|誤りであるもの)/;
 
 export function impliedAnswer(prompt: string, perOption: Record<string, string>): string[] | null {
-  const negative = ASKS_NEGATIVE.test(prompt);
+  // 「誤っているものだけをすべて選んでいるもの」は、正しい組合せの選択肢を選ぶ問題（選択肢の理由は「該当する。」で書く）
+  const negative = ASKS_NEGATIVE.test(prompt) && !/だけをすべて選んでいるもの/.test(prompt);
   const picked: string[] = [];
   for (const [id, text] of Object.entries(perOption)) {
     const t = text.trim();
