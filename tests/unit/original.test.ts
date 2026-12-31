@@ -45,7 +45,7 @@ describe('checkOriginal（content/original の検査）', () => {
   it('コミットしている問題は検査に通る', () => {
     const { errors, summary } = checkOriginal(join(__dirname, '../../content/original'));
     expect(errors).toEqual([]);
-    expect(summary).toHaveLength(2);
+    expect(summary).toHaveLength(3);
   });
   it('ID の形式、確認日のない active、存在しない確認済み ID を拒否する', () => {
     const dir = mkdtempSync(join(tmpdir(), 'orig-'));

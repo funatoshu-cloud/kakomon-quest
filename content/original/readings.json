@@ -1,6 +1,10 @@
 {
   "version": 1,
   "words": {
+    "パナマ市": {
+      "kana": "ぱなまし",
+      "from": "dict"
+    },
     "一覧": {
       "kana": "いちらん",
       "from": "dict",
@@ -25,6 +29,30 @@
       "kana": "せかい",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "中部": {
+      "kana": "ちゅうぶ",
+      "from": "dict"
+    },
+    "主": {
+      "kana": "おも",
+      "from": "dict"
+    },
+    "五箇山": {
+      "kana": "ごかさん",
+      "from": "dict"
+    },
+    "京都": {
+      "kana": "きょうと",
+      "from": "dict"
+    },
+    "京都市": {
+      "kana": "きょうとし",
+      "from": "dict"
+    },
+    "京都府": {
+      "kana": "きょうとふ",
+      "from": "wikidata"
     },
     "仏": {
       "kana": "ふつ",
@@ -51,10 +79,18 @@
       "from": "wikidata",
       "checkedAt": "2026-12-31"
     },
+    "伊豆": {
+      "kana": "いず",
+      "from": "dict"
+    },
     "会社": {
       "kana": "かいしゃ",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "佐渡島": {
+      "kana": "さどとう",
+      "from": "dict"
     },
     "佐賀県": {
       "kana": "さがけん",
@@ -89,6 +125,18 @@
       "from": "wikidata",
       "checkedAt": "2026-12-31"
     },
+    "利尻": {
+      "kana": "りしり",
+      "from": "dict"
+    },
+    "利尻礼文サロベツ": {
+      "kana": "りしりれぶんさろべつ",
+      "from": "wikidata"
+    },
+    "利尻礼文サロベツ国立公園": {
+      "kana": "りしりれぶんさろべつこくりつこうえん",
+      "from": "wikidata"
+    },
     "北": {
       "kana": "きた",
       "from": "dict",
@@ -108,6 +156,22 @@
       "kana": "とわだ",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "南": {
+      "kana": "みなみ",
+      "from": "dict"
+    },
+    "南アフリカ": {
+      "kana": "みなみあふりか",
+      "from": "dict"
+    },
+    "南アルプス": {
+      "kana": "みなみあるぷす",
+      "from": "wikidata"
+    },
+    "南アルプス国立公園": {
+      "kana": "みなみあるぷすこくりつこうえん",
+      "from": "wikidata"
     },
     "原爆": {
       "kana": "げんばく",
@@ -134,10 +198,26 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "古代": {
+      "kana": "こだい",
+      "from": "dict"
+    },
+    "古墳群": {
+      "kana": "こふんぐん",
+      "from": "dict"
+    },
+    "古市": {
+      "kana": "ふるいち",
+      "from": "dict"
+    },
     "古都": {
       "kana": "こと",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "合掌造り": {
+      "kana": "がっしょうづくり",
+      "from": "dict"
     },
     "吉野": {
       "kana": "よしの",
@@ -169,6 +249,10 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "国名": {
+      "kana": "こくめい",
+      "from": "dict"
+    },
     "国土": {
       "kana": "こくど",
       "from": "dict",
@@ -199,6 +283,10 @@
       "from": "wikidata",
       "checkedAt": "2026-12-31"
     },
+    "墳墓群": {
+      "kana": "ふんぼぐん",
+      "from": "dict"
+    },
     "多摩": {
       "kana": "たま",
       "from": "dict",
@@ -228,6 +316,25 @@
       "kana": "おおしま",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "大津市": {
+      "kana": "おおつし",
+      "from": "dict"
+    },
+    "大阪府": {
+      "kana": "おおさかふ",
+      "from": "wikidata"
+    },
+    "大雪山": {
+      "kana": "だいせつざん",
+      "from": "wikidata",
+      "alt": [
+        "たいせつざん"
+      ]
+    },
+    "大雪山国立公園": {
+      "kana": "だいせつざんこくりつこうえん",
+      "from": "wikidata"
     },
     "天草": {
       "kana": "あまくさ",
@@ -282,6 +389,10 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "宇治市": {
+      "kana": "うじし",
+      "from": "dict"
+    },
     "宗像": {
       "kana": "むなかた",
       "from": "dict",
@@ -297,10 +408,22 @@
       "from": "wikidata",
       "checkedAt": "2026-12-31"
     },
+    "宮都": {
+      "kana": "みやと",
+      "from": "dict"
+    },
     "宿る": {
       "kana": "やどる",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "富士": {
+      "kana": "ふじ",
+      "from": "dict"
+    },
+    "富山県": {
+      "kana": "とやまけん",
+      "from": "wikidata"
     },
     "富岡": {
       "kana": "とみおか",
@@ -311,6 +434,10 @@
       "kana": "おがさわら",
       "from": "wikidata",
       "checkedAt": "2026-12-31"
+    },
+    "小笠原国立公園": {
+      "kana": "おがさわらこくりつこうえん",
+      "from": "wikidata"
     },
     "小笠原諸島": {
       "kana": "おがさわらしょとう",
@@ -332,6 +459,10 @@
       "from": "wikidata",
       "checkedAt": "2026-12-31"
     },
+    "屋久島国立公園": {
+      "kana": "やくしまこくりつこうえん",
+      "from": "wikidata"
+    },
     "属する": {
       "kana": "ぞくする",
       "from": "dict",
@@ -347,10 +478,22 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "山岳": {
+      "kana": "さんがく",
+      "from": "dict"
+    },
     "山形県": {
       "kana": "やまがたけん",
       "from": "wikidata",
       "checkedAt": "2026-12-31"
+    },
+    "山梨県": {
+      "kana": "やまなしけん",
+      "from": "wikidata"
+    },
+    "山脈": {
+      "kana": "さんみゃく",
+      "from": "dict"
     },
     "山陰": {
       "kana": "さんいん",
@@ -366,6 +509,10 @@
       "kana": "さんいんかいがんこくりつこうえん",
       "from": "wikidata",
       "checkedAt": "2026-12-31"
+    },
+    "岐阜県": {
+      "kana": "ぎふけん",
+      "from": "wikidata"
     },
     "岩手県": {
       "kana": "いわてけん",
@@ -452,6 +599,18 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "摩周": {
+      "kana": "ましゅう",
+      "from": "dict"
+    },
+    "支笏洞爺": {
+      "kana": "しこつとうや",
+      "from": "wikidata"
+    },
+    "支笏洞爺国立公園": {
+      "kana": "しこつとうやこくりつこうえん",
+      "from": "wikidata"
+    },
     "文化": {
       "kana": "ぶんか",
       "from": "dict",
@@ -471,6 +630,10 @@
       "kana": "ぶんかざい",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "新潟県": {
+      "kana": "にいがたけん",
+      "from": "wikidata"
     },
     "日光": {
       "kana": "にっこう",
@@ -492,6 +655,18 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "日高": {
+      "kana": "ひだか",
+      "from": "dict"
+    },
+    "日高山脈襟裳十勝": {
+      "kana": "ひだかさんみゃくえりもとかち",
+      "from": "wikidata"
+    },
+    "日高山脈襟裳十勝国立公園": {
+      "kana": "ひだかさんみゃくえりもとかちこくりつこうえん",
+      "from": "wikidata"
+    },
     "明治": {
       "kana": "めいじ",
       "from": "dict",
@@ -501,6 +676,10 @@
       "kana": "けいかん",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "朝日": {
+      "kana": "あさひ",
+      "from": "dict"
     },
     "東京都": {
       "kana": "とうきょうと",
@@ -547,6 +726,10 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "洞爺": {
+      "kana": "とうや",
+      "from": "dict"
+    },
     "浄土": {
       "kana": "じょうど",
       "from": "dict",
@@ -556,6 +739,10 @@
       "kana": "かいがん",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "湿原": {
+      "kana": "しつげん",
+      "from": "dict"
     },
     "潜伏": {
       "kana": "せんぷく",
@@ -577,6 +764,14 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "王国": {
+      "kana": "おうこく",
+      "from": "dict"
+    },
+    "琉球": {
+      "kana": "りゅうきゅう",
+      "from": "dict"
+    },
     "環境省": {
       "kana": "かんきょうしょう",
       "from": "dict",
@@ -592,6 +787,18 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "白山": {
+      "kana": "はくさん",
+      "from": "wikidata"
+    },
+    "白山国立公園": {
+      "kana": "はくさんこくりつこうえん",
+      "from": "wikidata"
+    },
+    "白川郷": {
+      "kana": "しらかわごう",
+      "from": "dict"
+    },
     "白神": {
       "kana": "しらかみ",
       "from": "dict",
@@ -601,6 +808,10 @@
       "kana": "しらかみさんち",
       "from": "wikidata",
       "checkedAt": "2026-12-31"
+    },
+    "百舌鳥": {
+      "kana": "もず",
+      "from": "dict"
     },
     "県": {
       "kana": "けん",
@@ -617,10 +828,26 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "石川県": {
+      "kana": "いしかわけん",
+      "from": "wikidata"
+    },
+    "石炭": {
+      "kana": "せきたん",
+      "from": "dict"
+    },
     "石見": {
       "kana": "いわみ",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "磐梯": {
+      "kana": "ばんだい",
+      "from": "dict"
+    },
+    "礼文": {
+      "kana": "れぶん",
+      "from": "dict"
     },
     "社寺": {
       "kana": "しゃじ",
@@ -632,15 +859,27 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "神奈川県": {
+      "kana": "かながわけん",
+      "from": "wikidata"
+    },
     "神社": {
       "kana": "じんじゃ",
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "福井県": {
+      "kana": "ふくいけん",
+      "from": "wikidata"
+    },
     "福岡県": {
       "kana": "ふくおかけん",
       "from": "wikidata",
       "checkedAt": "2026-12-31"
+    },
+    "福島県": {
+      "kana": "ふくしまけん",
+      "from": "wikidata"
     },
     "秋田県": {
       "kana": "あきたけん",
@@ -666,6 +905,10 @@
       "kana": "くうこう",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "箱根": {
+      "kana": "はこね",
+      "from": "dict"
     },
     "紀伊": {
       "kana": "きい",
@@ -712,6 +955,14 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "茨城県": {
+      "kana": "いばらきけん",
+      "from": "dict"
+    },
+    "藤原": {
+      "kana": "ふじわら",
+      "from": "dict"
+    },
     "表す": {
       "kana": "あらわす",
       "from": "dict",
@@ -721,6 +972,18 @@
       "kana": "せいしじょう",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "製鉄": {
+      "kana": "せいてつ",
+      "from": "dict"
+    },
+    "製鋼": {
+      "kana": "せいこう",
+      "from": "dict"
+    },
+    "襟裳十勝": {
+      "kana": "えりもじゅうしょう",
+      "from": "dict"
     },
     "西海": {
       "kana": "さいかい",
@@ -775,10 +1038,26 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "貢献": {
+      "kana": "こうけん",
+      "from": "dict"
+    },
     "資産": {
       "kana": "しさん",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "近代": {
+      "kana": "きんだい",
+      "from": "dict"
+    },
+    "通称": {
+      "kana": "つうしょう",
+      "from": "dict"
+    },
+    "造船": {
+      "kana": "ぞうせん",
+      "from": "dict"
     },
     "連山": {
       "kana": "れんざん",
@@ -789,6 +1068,10 @@
       "kana": "れんぽう",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "運動": {
+      "kana": "うんどう",
+      "from": "dict"
     },
     "遺産": {
       "kana": "いさん",
@@ -820,10 +1103,22 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "金山": {
+      "kana": "かなやま",
+      "from": "dict"
+    },
+    "釧路": {
+      "kana": "くしろ",
+      "from": "dict"
+    },
     "銀山": {
       "kana": "ぎんざん",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "錦江湾": {
+      "kana": "きんこうわん",
+      "from": "dict"
     },
     "長崎": {
       "kana": "ながさき",
@@ -845,6 +1140,10 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "阿寒": {
+      "kana": "あかん",
+      "from": "dict"
+    },
     "阿蘇": {
       "kana": "あそ",
       "from": "dict",
@@ -854,6 +1153,10 @@
       "kana": "おき",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "集落": {
+      "kana": "しゅうらく",
+      "from": "dict"
     },
     "雲仙": {
       "kana": "うんぜん",
@@ -865,10 +1168,26 @@
       "from": "dict",
       "checkedAt": "2026-12-31"
     },
+    "霧島": {
+      "kana": "きりしま",
+      "from": "dict"
+    },
+    "霧島錦江湾": {
+      "kana": "きりしまきんこうわん",
+      "from": "wikidata"
+    },
+    "霧島錦江湾国立公園": {
+      "kana": "きりしまきんこうわんこくりつこうえん",
+      "from": "wikidata"
+    },
     "青森県": {
       "kana": "あおもりけん",
       "from": "wikidata",
       "checkedAt": "2026-12-31"
+    },
+    "静岡県": {
+      "kana": "しずおかけん",
+      "from": "wikidata"
     },
     "非加盟": {
       "kana": "ひかめい",
@@ -879,6 +1198,14 @@
       "kana": "かくめい",
       "from": "dict",
       "checkedAt": "2026-12-31"
+    },
+    "顕著": {
+      "kana": "けんちょ",
+      "from": "dict"
+    },
+    "飛鳥": {
+      "kana": "あすか",
+      "from": "dict"
     },
     "首長国": {
       "kana": "しゅちょうこく",

@@ -87,6 +87,16 @@ describe('lintSource（出典の検査）', () => {
     expect(lintSource(own({}, 'needs_review')).errors).toEqual([]);
   });
 
+  it('ボス用で生成器が作った自作問題は、確認日がなくても出題できる（自動検査だけ）', () => {
+    const src = { url: 'https://example.com/', retrievedAt: '2027-01-01', method: 'generator' as const };
+    const boss: Question = { ...own(src), pool: 'areaBoss', bossTarget: 'geo' };
+    expect(lintSource(boss).errors).toEqual([]);
+    expect(lintSource(own(src)).errors).toEqual(['出題する自作問題は source.checkedAt が必須']);
+    expect(lintSource({ ...boss, source: { ...boss.source, method: 'manual' } }).errors).toEqual([
+      '出題する自作問題は source.checkedAt が必須',
+    ]);
+  });
+
   it('原文から作った問題は、引用が条項の本文にそのまま含まれること', () => {
     const ok = { url: 'https://example.com/', retrievedAt: '2027-01-01', checkedAt: '2027-01-02' };
     const cite = (quote: string, clauseId = 'test-law-1-1') =>

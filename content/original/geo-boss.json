@@ -1,0 +1,2278 @@
+{
+  "version": 1,
+  "contexts": [],
+  "questions": [
+    {
+      "id": "geo-boss-whs-20-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "栃木県"
+        },
+        {
+          "id": "b",
+          "text": "東京都"
+        },
+        {
+          "id": "c",
+          "text": "神奈川県"
+        },
+        {
+          "id": "d",
+          "text": "茨城県"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」は東京都（2016年、文化遺産）。",
+        "perOption": {
+          "a": "誤り。「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」は東京都にある。栃木県の世界遺産は「日光の社寺」。",
+          "b": "該当する。「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」は東京都にあり、2016年に世界文化遺産に記載された。",
+          "c": "誤り。「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」は東京都にある。神奈川県に世界遺産はない。",
+          "d": "誤り。「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」は東京都にある。茨城県に世界遺産はない。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-whs-27-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「飛鳥・藤原の宮都」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "三重県"
+        },
+        {
+          "id": "b",
+          "text": "京都府"
+        },
+        {
+          "id": "c",
+          "text": "兵庫県"
+        },
+        {
+          "id": "d",
+          "text": "奈良県"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「飛鳥・藤原の宮都」は奈良県（2026年、文化遺産）。",
+        "perOption": {
+          "a": "誤り。「飛鳥・藤原の宮都」は奈良県にある。三重県の世界遺産は「紀伊山地の霊場と参詣道」。",
+          "b": "誤り。「飛鳥・藤原の宮都」は奈良県にある。京都府の世界遺産は「古都京都の文化財（京都市、宇治市、大津市）」。",
+          "c": "誤り。「飛鳥・藤原の宮都」は奈良県にある。兵庫県の世界遺産は「姫路城」。",
+          "d": "該当する。「飛鳥・藤原の宮都」は奈良県にあり、2026年に世界文化遺産に記載された。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-whs-23-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「百舌鳥・古市古墳群‐古代日本の墳墓群‐」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大阪府"
+        },
+        {
+          "id": "b",
+          "text": "三重県"
+        },
+        {
+          "id": "c",
+          "text": "京都府"
+        },
+        {
+          "id": "d",
+          "text": "奈良県"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「百舌鳥・古市古墳群‐古代日本の墳墓群‐」は大阪府（2019年、文化遺産）。",
+        "perOption": {
+          "a": "該当する。「百舌鳥・古市古墳群‐古代日本の墳墓群‐」は大阪府にあり、2019年に世界文化遺産に記載された。",
+          "b": "誤り。「百舌鳥・古市古墳群‐古代日本の墳墓群‐」は大阪府にある。三重県の世界遺産は「紀伊山地の霊場と参詣道」。",
+          "c": "誤り。「百舌鳥・古市古墳群‐古代日本の墳墓群‐」は大阪府にある。京都府の世界遺産は「古都京都の文化財（京都市、宇治市、大津市）」。",
+          "d": "誤り。「百舌鳥・古市古墳群‐古代日本の墳墓群‐」は大阪府にある。奈良県の世界遺産は「法隆寺地域の仏教建造物」、「古都奈良の文化財」など。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-whs-26-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「佐渡島の金山」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "富山県"
+        },
+        {
+          "id": "b",
+          "text": "新潟県"
+        },
+        {
+          "id": "c",
+          "text": "福井県"
+        },
+        {
+          "id": "d",
+          "text": "愛知県"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「佐渡島の金山」は新潟県（2024年、文化遺産）。",
+        "perOption": {
+          "a": "誤り。「佐渡島の金山」は新潟県にある。富山県の世界遺産は「白川郷・五箇山の合掌造り集落」。",
+          "b": "該当する。「佐渡島の金山」は新潟県にあり、2024年に世界文化遺産に記載された。",
+          "c": "誤り。「佐渡島の金山」は新潟県にある。福井県に世界遺産はない。",
+          "d": "誤り。「佐渡島の金山」は新潟県にある。愛知県に世界遺産はない。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-whs-11-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "世界遺産「琉球王国のグスク及び関連遺産群」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "熊本県"
+        },
+        {
+          "id": "b",
+          "text": "大分県"
+        },
+        {
+          "id": "c",
+          "text": "長崎県"
+        },
+        {
+          "id": "d",
+          "text": "沖縄県"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「琉球王国のグスク及び関連遺産群」は沖縄県（2000年、文化遺産）。",
+        "perOption": {
+          "a": "誤り。「琉球王国のグスク及び関連遺産群」は沖縄県にある。熊本県の世界遺産は「明治日本の産業革命遺産 製鉄・製鋼、造船、石炭産業」、「長崎と天草地方の潜伏キリシタン関連遺産」。",
+          "b": "誤り。「琉球王国のグスク及び関連遺産群」は沖縄県にある。大分県に世界遺産はない。",
+          "c": "誤り。「琉球王国のグスク及び関連遺産群」は沖縄県にある。長崎県の世界遺産は「明治日本の産業革命遺産 製鉄・製鋼、造船、石炭産業」、「長崎と天草地方の潜伏キリシタン関連遺産」。",
+          "d": "該当する。「琉球王国のグスク及び関連遺産群」は沖縄県にあり、2000年に世界文化遺産に記載された。"
+        },
+        "reference": "文化庁「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-1-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "利尻礼文サロベツ国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "岩手県"
+        },
+        {
+          "id": "b",
+          "text": "北海道"
+        },
+        {
+          "id": "c",
+          "text": "山形県"
+        },
+        {
+          "id": "d",
+          "text": "宮城県"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "利尻礼文サロベツ国立公園は北海道。",
+        "perOption": {
+          "a": "誤り。利尻礼文サロベツ国立公園は北海道にある。岩手県の国立公園は十和田八幡平国立公園、三陸復興国立公園。",
+          "b": "該当する。利尻礼文サロベツ国立公園は北海道にある（1974年指定）。",
+          "c": "誤り。利尻礼文サロベツ国立公園は北海道にある。山形県の国立公園は磐梯朝日国立公園。",
+          "d": "誤り。利尻礼文サロベツ国立公園は北海道にある。宮城県の国立公園は三陸復興国立公園。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-5-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "大雪山国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "北海道"
+        },
+        {
+          "id": "b",
+          "text": "岩手県"
+        },
+        {
+          "id": "c",
+          "text": "宮城県"
+        },
+        {
+          "id": "d",
+          "text": "福島県"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "大雪山国立公園は北海道。",
+        "perOption": {
+          "a": "該当する。大雪山国立公園は北海道にある（1934年指定）。",
+          "b": "誤り。大雪山国立公園は北海道にある。岩手県の国立公園は十和田八幡平国立公園、三陸復興国立公園。",
+          "c": "誤り。大雪山国立公園は北海道にある。宮城県の国立公園は三陸復興国立公園。",
+          "d": "誤り。大雪山国立公園は北海道にある。福島県の国立公園は磐梯朝日国立公園、日光国立公園など。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-31-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "屋久島国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "熊本県"
+        },
+        {
+          "id": "b",
+          "text": "宮崎県"
+        },
+        {
+          "id": "c",
+          "text": "長崎県"
+        },
+        {
+          "id": "d",
+          "text": "鹿児島県"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "屋久島国立公園は鹿児島県。",
+        "perOption": {
+          "a": "誤り。屋久島国立公園は鹿児島県にある。熊本県の国立公園は雲仙天草国立公園、阿蘇くじゅう国立公園。",
+          "b": "誤り。屋久島国立公園は鹿児島県にある。宮崎県の国立公園は霧島錦江湾国立公園。",
+          "c": "誤り。屋久島国立公園は鹿児島県にある。長崎県の国立公園は西海国立公園、雲仙天草国立公園。",
+          "d": "該当する。屋久島国立公園は鹿児島県にある（2012年指定）。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-4-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "釧路湿原国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "北海道"
+        },
+        {
+          "id": "b",
+          "text": "青森県"
+        },
+        {
+          "id": "c",
+          "text": "秋田県"
+        },
+        {
+          "id": "d",
+          "text": "福島県"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "釧路湿原国立公園は北海道。",
+        "perOption": {
+          "a": "該当する。釧路湿原国立公園は北海道にある（1987年指定）。",
+          "b": "誤り。釧路湿原国立公園は北海道にある。青森県の国立公園は十和田八幡平国立公園、三陸復興国立公園。",
+          "c": "誤り。釧路湿原国立公園は北海道にある。秋田県の国立公園は十和田八幡平国立公園。",
+          "d": "誤り。釧路湿原国立公園は北海道にある。福島県の国立公園は磐梯朝日国立公園、日光国立公園など。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-2-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "知床国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "山形県"
+        },
+        {
+          "id": "b",
+          "text": "北海道"
+        },
+        {
+          "id": "c",
+          "text": "宮城県"
+        },
+        {
+          "id": "d",
+          "text": "岩手県"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "知床国立公園は北海道。",
+        "perOption": {
+          "a": "誤り。知床国立公園は北海道にある。山形県の国立公園は磐梯朝日国立公園。",
+          "b": "該当する。知床国立公園は北海道にある（1964年指定）。",
+          "c": "誤り。知床国立公園は北海道にある。宮城県の国立公園は三陸復興国立公園。",
+          "d": "誤り。知床国立公園は北海道にある。岩手県の国立公園は十和田八幡平国立公園、三陸復興国立公園。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-7-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "支笏洞爺国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "北海道"
+        },
+        {
+          "id": "b",
+          "text": "福島県"
+        },
+        {
+          "id": "c",
+          "text": "秋田県"
+        },
+        {
+          "id": "d",
+          "text": "山形県"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "支笏洞爺国立公園は北海道。",
+        "perOption": {
+          "a": "該当する。支笏洞爺国立公園は北海道にある（1949年指定）。",
+          "b": "誤り。支笏洞爺国立公園は北海道にある。福島県の国立公園は磐梯朝日国立公園、日光国立公園など。",
+          "c": "誤り。支笏洞爺国立公園は北海道にある。秋田県の国立公園は十和田八幡平国立公園。",
+          "d": "誤り。支笏洞爺国立公園は北海道にある。山形県の国立公園は磐梯朝日国立公園。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-6-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "日高山脈襟裳十勝国立公園がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "北海道"
+        },
+        {
+          "id": "b",
+          "text": "山形県"
+        },
+        {
+          "id": "c",
+          "text": "福島県"
+        },
+        {
+          "id": "d",
+          "text": "秋田県"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "日高山脈襟裳十勝国立公園は北海道。",
+        "perOption": {
+          "a": "該当する。日高山脈襟裳十勝国立公園は北海道にある（2024年指定）。",
+          "b": "誤り。日高山脈襟裳十勝国立公園は北海道にある。山形県の国立公園は磐梯朝日国立公園。",
+          "c": "誤り。日高山脈襟裳十勝国立公園は北海道にある。福島県の国立公園は磐梯朝日国立公園、日光国立公園など。",
+          "d": "誤り。日高山脈襟裳十勝国立公園は北海道にある。秋田県の国立公園は十和田八幡平国立公園。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-16-in-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "東京都にある国立公園はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "日光国立公園"
+        },
+        {
+          "id": "b",
+          "text": "上信越高原国立公園"
+        },
+        {
+          "id": "c",
+          "text": "小笠原国立公園"
+        },
+        {
+          "id": "d",
+          "text": "尾瀬国立公園"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "東京都には小笠原国立公園、富士箱根伊豆国立公園がある。",
+        "perOption": {
+          "a": "誤り。日光国立公園は福島県・栃木県・群馬県にまたがる（1934年指定）。",
+          "b": "誤り。上信越高原国立公園は群馬県・新潟県・長野県にまたがる（1949年指定）。",
+          "c": "該当する。小笠原国立公園は東京都にある（1972年指定）。",
+          "d": "誤り。尾瀬国立公園は福島県・栃木県・群馬県・新潟県にまたがる（2007年指定）。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-18-in-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "長野県にある国立公園はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "磐梯朝日国立公園"
+        },
+        {
+          "id": "b",
+          "text": "中部山岳国立公園"
+        },
+        {
+          "id": "c",
+          "text": "白山国立公園"
+        },
+        {
+          "id": "d",
+          "text": "尾瀬国立公園"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "長野県には中部山岳国立公園、南アルプス国立公園がある。",
+        "perOption": {
+          "a": "誤り。磐梯朝日国立公園は山形県・福島県・新潟県にまたがる（1950年指定）。",
+          "b": "該当する。中部山岳国立公園は新潟県・富山県・長野県・岐阜県にまたがる（1934年指定）。",
+          "c": "誤り。白山国立公園は富山県・石川県・福井県・岐阜県にまたがる（1962年指定）。",
+          "d": "誤り。尾瀬国立公園は福島県・栃木県・群馬県・新潟県にまたがる（2007年指定）。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-17-in-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "神奈川県にある国立公園はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "秩父多摩甲斐国立公園"
+        },
+        {
+          "id": "b",
+          "text": "小笠原国立公園"
+        },
+        {
+          "id": "c",
+          "text": "日光国立公園"
+        },
+        {
+          "id": "d",
+          "text": "富士箱根伊豆国立公園"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "神奈川県には富士箱根伊豆国立公園がある。",
+        "perOption": {
+          "a": "誤り。秩父多摩甲斐国立公園は埼玉県・東京都・山梨県・長野県にまたがる（1950年指定）。",
+          "b": "誤り。小笠原国立公園は東京都にある（1972年指定）。",
+          "c": "誤り。日光国立公園は福島県・栃木県・群馬県にまたがる（1934年指定）。",
+          "d": "該当する。富士箱根伊豆国立公園は東京都・神奈川県・山梨県・静岡県にまたがる（1936年指定）。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-np-3-in-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "北海道にある国立公園はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "日光国立公園"
+        },
+        {
+          "id": "b",
+          "text": "磐梯朝日国立公園"
+        },
+        {
+          "id": "c",
+          "text": "三陸復興国立公園"
+        },
+        {
+          "id": "d",
+          "text": "阿寒摩周国立公園"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "北海道には阿寒摩周国立公園がある。",
+        "perOption": {
+          "a": "誤り。日光国立公園は福島県・栃木県・群馬県にまたがる（1934年指定）。",
+          "b": "誤り。磐梯朝日国立公園は山形県・福島県・新潟県にまたがる（1950年指定）。",
+          "c": "誤り。三陸復興国立公園は青森県・岩手県・宮城県にまたがる（1955年指定）。",
+          "d": "該当する。阿寒摩周国立公園は北海道にある（1934年指定）。"
+        },
+        "reference": "環境省「日本の国立公園一覧」（https://www.env.go.jp/park/parks/index.html）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.env.go.jp/park/parks/index.html",
+        "method": "generator",
+        "retrievedAt": "2026-12-31"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-dmm-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ダンマームがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "オマーン"
+        },
+        {
+          "id": "b",
+          "text": "カタール"
+        },
+        {
+          "id": "c",
+          "text": "サウジアラビア"
+        },
+        {
+          "id": "d",
+          "text": "バーレーン"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ダンマームはサウジアラビア。",
+        "perOption": {
+          "a": "誤り。ダンマームはサウジアラビアにある。オマーンの主な都市はマスカット。",
+          "b": "誤り。ダンマームはサウジアラビアにある。カタールの主な都市はドーハ。",
+          "c": "該当する。ダンマームはサウジアラビアの都市。",
+          "d": "誤り。ダンマームはサウジアラビアにある。バーレーンの主な都市はバーレーン。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-jkt-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ジャカルタがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "オーストラリア"
+        },
+        {
+          "id": "b",
+          "text": "インドネシア"
+        },
+        {
+          "id": "c",
+          "text": "ニュージーランド"
+        },
+        {
+          "id": "d",
+          "text": "カンボジア"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ジャカルタはインドネシア。",
+        "perOption": {
+          "a": "誤り。ジャカルタはインドネシアにある。オーストラリアの主な都市はダーウィン、メルボルン。",
+          "b": "該当する。ジャカルタはインドネシアの都市。",
+          "c": "誤り。ジャカルタはインドネシアにある。ニュージーランドの主な都市はオークランド。",
+          "d": "誤り。ジャカルタはインドネシアにある。カンボジアの主な都市はプノンペン。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-drw-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ダーウィンがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "スリランカ"
+        },
+        {
+          "id": "b",
+          "text": "カンボジア"
+        },
+        {
+          "id": "c",
+          "text": "オーストラリア"
+        },
+        {
+          "id": "d",
+          "text": "インドネシア"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ダーウィンはオーストラリア。",
+        "perOption": {
+          "a": "誤り。ダーウィンはオーストラリアにある。スリランカの主な都市はコロンボ。",
+          "b": "誤り。ダーウィンはオーストラリアにある。カンボジアの主な都市はプノンペン。",
+          "c": "該当する。ダーウィンはオーストラリアの都市。",
+          "d": "誤り。ダーウィンはオーストラリアにある。インドネシアの主な都市はデンパサール、ジャカルタ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-rix-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "リーガがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ルーマニア"
+        },
+        {
+          "id": "b",
+          "text": "ラトビア"
+        },
+        {
+          "id": "c",
+          "text": "トルコ"
+        },
+        {
+          "id": "d",
+          "text": "ノルウェー"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "リーガはラトビア。",
+        "perOption": {
+          "a": "誤り。リーガはラトビアにある。ルーマニアの主な都市はブカレスト。",
+          "b": "該当する。リーガはラトビアの都市。",
+          "c": "誤り。リーガはラトビアにある。トルコの主な都市はアンタルヤ、イスタンブール。",
+          "d": "誤り。リーガはラトビアにある。ノルウェーの主な都市はオスロ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-bue-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ブエノスアイレスがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "アルゼンチン"
+        },
+        {
+          "id": "b",
+          "text": "ペルー"
+        },
+        {
+          "id": "c",
+          "text": "チリ"
+        },
+        {
+          "id": "d",
+          "text": "コロンビア"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ブエノスアイレスはアルゼンチン。",
+        "perOption": {
+          "a": "該当する。ブエノスアイレスはアルゼンチンの都市。",
+          "b": "誤り。ブエノスアイレスはアルゼンチンにある。ペルーの主な都市はリマ。",
+          "c": "誤り。ブエノスアイレスはアルゼンチンにある。チリの主な都市はサンティアゴ。",
+          "d": "誤り。ブエノスアイレスはアルゼンチンにある。コロンビアの主な都市はボゴタ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-mil-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ミラノがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "イタリア"
+        },
+        {
+          "id": "b",
+          "text": "ドイツ"
+        },
+        {
+          "id": "c",
+          "text": "ベルギー"
+        },
+        {
+          "id": "d",
+          "text": "フランス"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ミラノはイタリア。",
+        "perOption": {
+          "a": "該当する。ミラノはイタリアの都市。",
+          "b": "誤り。ミラノはイタリアにある。ドイツの主な都市はベルリン、デュッセルドルフ。",
+          "c": "誤り。ミラノはイタリアにある。ベルギーの主な都市はブリュッセル。",
+          "d": "誤り。ミラノはイタリアにある。フランスの主な都市はリヨン、マルセイユ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-sto-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ストックホルムがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ラトビア"
+        },
+        {
+          "id": "b",
+          "text": "セルビア"
+        },
+        {
+          "id": "c",
+          "text": "スウェーデン"
+        },
+        {
+          "id": "d",
+          "text": "フィンランド"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ストックホルムはスウェーデン。",
+        "perOption": {
+          "a": "誤り。ストックホルムはスウェーデンにある。ラトビアの主な都市はリーガ。",
+          "b": "誤り。ストックホルムはスウェーデンにある。セルビアの主な都市はベオグラード。",
+          "c": "該当する。ストックホルムはスウェーデンの都市。",
+          "d": "誤り。ストックホルムはスウェーデンにある。フィンランドの主な都市はヘルシンキ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-dus-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "デュッセルドルフがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "スイス"
+        },
+        {
+          "id": "b",
+          "text": "ドイツ"
+        },
+        {
+          "id": "c",
+          "text": "ポルトガル"
+        },
+        {
+          "id": "d",
+          "text": "アイルランド"
+        }
+      ],
+      "answer": ["b"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "デュッセルドルフはドイツ。",
+        "perOption": {
+          "a": "誤り。デュッセルドルフはドイツにある。スイスの主な都市はジュネーヴ、チューリヒ。",
+          "b": "該当する。デュッセルドルフはドイツの都市。",
+          "c": "誤り。デュッセルドルフはドイツにある。ポルトガルの主な都市はファロ、リスボン。",
+          "d": "誤り。デュッセルドルフはドイツにある。アイルランドの主な都市はダブリン。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-cun-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "カンクンがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "パナマ"
+        },
+        {
+          "id": "b",
+          "text": "ジャマイカ"
+        },
+        {
+          "id": "c",
+          "text": "アメリカ"
+        },
+        {
+          "id": "d",
+          "text": "メキシコ"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "カンクンはメキシコ。",
+        "perOption": {
+          "a": "誤り。カンクンはメキシコにある。パナマの主な都市はパナマ市。",
+          "b": "誤り。カンクンはメキシコにある。ジャマイカの主な都市はモンテゴ・ベイ。",
+          "c": "誤り。カンクンはメキシコにある。アメリカの主な都市はアトランタ、ボストン。",
+          "d": "該当する。カンクンはメキシコの都市。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-nyc-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "ニューヨークがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "グアテマラ"
+        },
+        {
+          "id": "b",
+          "text": "コスタリカ"
+        },
+        {
+          "id": "c",
+          "text": "アメリカ"
+        },
+        {
+          "id": "d",
+          "text": "ジャマイカ"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ニューヨークはアメリカ。",
+        "perOption": {
+          "a": "誤り。ニューヨークはアメリカにある。グアテマラの主な都市はグアテマラシティ。",
+          "b": "誤り。ニューヨークはアメリカにある。コスタリカの主な都市はサンホセ。",
+          "c": "該当する。ニューヨークはアメリカの都市。",
+          "d": "誤り。ニューヨークはアメリカにある。ジャマイカの主な都市はモンテゴ・ベイ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-alg-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "アルジェがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "エジプト"
+        },
+        {
+          "id": "b",
+          "text": "ケニア"
+        },
+        {
+          "id": "c",
+          "text": "アルジェリア"
+        },
+        {
+          "id": "d",
+          "text": "南アフリカ"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "アルジェはアルジェリア。",
+        "perOption": {
+          "a": "誤り。アルジェはアルジェリアにある。エジプトの主な都市はカイロ、ルクソール。",
+          "b": "誤り。アルジェはアルジェリアにある。ケニアの主な都市はナイロビ。",
+          "c": "該当する。アルジェはアルジェリアの都市。",
+          "d": "誤り。アルジェはアルジェリアにある。南アフリカの主な都市はヨハネスブルグ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-cai-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "カイロがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "エジプト"
+        },
+        {
+          "id": "b",
+          "text": "モロッコ"
+        },
+        {
+          "id": "c",
+          "text": "エチオピア"
+        },
+        {
+          "id": "d",
+          "text": "アルジェリア"
+        }
+      ],
+      "answer": ["a"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "カイロはエジプト。",
+        "perOption": {
+          "a": "該当する。カイロはエジプトの都市。",
+          "b": "誤り。カイロはエジプトにある。モロッコの主な都市はカサブランカ。",
+          "c": "誤り。カイロはエジプトにある。エチオピアの主な都市はアディスアベバ。",
+          "d": "誤り。カイロはエジプトにある。アルジェリアの主な都市はアルジェ。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-amm-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "アンマンがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "サウジアラビア"
+        },
+        {
+          "id": "b",
+          "text": "アラブ首長国連邦"
+        },
+        {
+          "id": "c",
+          "text": "ヨルダン"
+        },
+        {
+          "id": "d",
+          "text": "バーレーン"
+        }
+      ],
+      "answer": ["c"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "アンマンはヨルダン。",
+        "perOption": {
+          "a": "誤り。アンマンはヨルダンにある。サウジアラビアの主な都市はダンマーム、ジッダ。",
+          "b": "誤り。アンマンはヨルダンにある。アラブ首長国連邦の主な都市はアブダビ、ドバイ。",
+          "c": "該当する。アンマンはヨルダンの都市。",
+          "d": "誤り。アンマンはヨルダンにある。バーレーンの主な都市はバーレーン。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    },
+    {
+      "id": "geo-boss-city-sao-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "サンパウロがある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "コロンビア"
+        },
+        {
+          "id": "b",
+          "text": "アルゼンチン"
+        },
+        {
+          "id": "c",
+          "text": "チリ"
+        },
+        {
+          "id": "d",
+          "text": "ブラジル"
+        }
+      ],
+      "answer": ["d"],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "サンパウロはブラジル。",
+        "perOption": {
+          "a": "誤り。サンパウロはブラジルにある。コロンビアの主な都市はボゴタ。",
+          "b": "誤り。サンパウロはブラジルにある。アルゼンチンの主な都市はブエノスアイレス。",
+          "c": "誤り。サンパウロはブラジルにある。チリの主な都市はサンティアゴ。",
+          "d": "該当する。サンパウロはブラジルの都市。"
+        },
+        "reference": "OpenTravelData（optd_por_public.csv、optd_airline_por.csv）（https://github.com/opentraveldata/opentraveldata）、Wikidata（日本語名）（https://www.wikidata.org/）、国名の通称（undefined）",
+        "status": "draft"
+      },
+      "pool": "areaBoss",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/",
+        "method": "generator",
+        "retrievedAt": "2026-12-30"
+      },
+      "status": "active",
+      "shuffleable": true,
+      "bossTarget": "geo"
+    }
+  ],
+  "readings": [
+    {
+      "word": "パナマ市",
+      "kana": "ぱなまし",
+      "draft": true
+    },
+    {
+      "word": "一覧",
+      "kana": "いちらん",
+      "draft": false
+    },
+    {
+      "word": "三重県",
+      "kana": "みえけん",
+      "draft": false
+    },
+    {
+      "word": "三陸",
+      "kana": "さんりく",
+      "draft": false
+    },
+    {
+      "word": "上信越",
+      "kana": "じょうしんえつ",
+      "draft": false
+    },
+    {
+      "word": "世界",
+      "kana": "せかい",
+      "draft": false
+    },
+    {
+      "word": "中部",
+      "kana": "ちゅうぶ",
+      "draft": true
+    },
+    {
+      "word": "主",
+      "kana": "おも",
+      "draft": true
+    },
+    {
+      "word": "五箇山",
+      "kana": "ごかさん",
+      "draft": true
+    },
+    {
+      "word": "京都",
+      "kana": "きょうと",
+      "draft": true
+    },
+    {
+      "word": "京都市",
+      "kana": "きょうとし",
+      "draft": true
+    },
+    {
+      "word": "京都府",
+      "kana": "きょうとふ",
+      "draft": true
+    },
+    {
+      "word": "仏",
+      "kana": "ふつ",
+      "draft": false
+    },
+    {
+      "word": "仏教",
+      "kana": "ぶっきょう",
+      "draft": false
+    },
+    {
+      "word": "伊豆",
+      "kana": "いず",
+      "draft": true
+    },
+    {
+      "word": "佐渡島",
+      "kana": "さどとう",
+      "draft": true
+    },
+    {
+      "word": "作品",
+      "kana": "さくひん",
+      "draft": false
+    },
+    {
+      "word": "八幡平",
+      "kana": "はちまんたい",
+      "draft": false
+    },
+    {
+      "word": "公園",
+      "kana": "こうえん",
+      "draft": false
+    },
+    {
+      "word": "兵庫県",
+      "kana": "ひょうごけん",
+      "draft": false
+    },
+    {
+      "word": "利尻",
+      "kana": "りしり",
+      "draft": true
+    },
+    {
+      "word": "利尻礼文サロベツ",
+      "kana": "りしりれぶんさろべつ",
+      "draft": true
+    },
+    {
+      "word": "利尻礼文サロベツ国立公園",
+      "kana": "りしりれぶんさろべつこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "北",
+      "kana": "きた",
+      "draft": false
+    },
+    {
+      "word": "北海道",
+      "kana": "ほっかいどう",
+      "draft": false
+    },
+    {
+      "word": "十和田",
+      "kana": "とわだ",
+      "draft": false
+    },
+    {
+      "word": "南",
+      "kana": "みなみ",
+      "draft": true
+    },
+    {
+      "word": "南アフリカ",
+      "kana": "みなみあふりか",
+      "draft": true
+    },
+    {
+      "word": "南アルプス",
+      "kana": "みなみあるぷす",
+      "draft": true
+    },
+    {
+      "word": "南アルプス国立公園",
+      "kana": "みなみあるぷすこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "参詣道",
+      "kana": "さんけいどう",
+      "draft": false
+    },
+    {
+      "word": "及び",
+      "kana": "および",
+      "draft": false
+    },
+    {
+      "word": "古代",
+      "kana": "こだい",
+      "draft": true
+    },
+    {
+      "word": "古墳群",
+      "kana": "こふんぐん",
+      "draft": true
+    },
+    {
+      "word": "古市",
+      "kana": "ふるいち",
+      "draft": true
+    },
+    {
+      "word": "古都",
+      "kana": "こと",
+      "draft": false
+    },
+    {
+      "word": "合掌造り",
+      "kana": "がっしょうづくり",
+      "draft": true
+    },
+    {
+      "word": "国",
+      "kana": "くに",
+      "draft": false
+    },
+    {
+      "word": "国名",
+      "kana": "こくめい",
+      "draft": true
+    },
+    {
+      "word": "国立",
+      "kana": "こくりつ",
+      "draft": false
+    },
+    {
+      "word": "地域",
+      "kana": "ちいき",
+      "draft": false
+    },
+    {
+      "word": "地方",
+      "kana": "ちほう",
+      "draft": false
+    },
+    {
+      "word": "埼玉県",
+      "kana": "さいたまけん",
+      "draft": false
+    },
+    {
+      "word": "墳墓群",
+      "kana": "ふんぼぐん",
+      "draft": true
+    },
+    {
+      "word": "多摩",
+      "kana": "たま",
+      "draft": false
+    },
+    {
+      "word": "大分県",
+      "kana": "おおいたけん",
+      "draft": false
+    },
+    {
+      "word": "大津市",
+      "kana": "おおつし",
+      "draft": true
+    },
+    {
+      "word": "大阪府",
+      "kana": "おおさかふ",
+      "draft": true
+    },
+    {
+      "word": "大雪山",
+      "kana": "だいせつざん",
+      "draft": true
+    },
+    {
+      "word": "大雪山国立公園",
+      "kana": "だいせつざんこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "天草",
+      "kana": "あまくさ",
+      "draft": false
+    },
+    {
+      "word": "奈良",
+      "kana": "なら",
+      "draft": false
+    },
+    {
+      "word": "奈良県",
+      "kana": "ならけん",
+      "draft": false
+    },
+    {
+      "word": "姫路城",
+      "kana": "ひめじじょう",
+      "draft": false
+    },
+    {
+      "word": "宇治市",
+      "kana": "うじし",
+      "draft": true
+    },
+    {
+      "word": "宮城県",
+      "kana": "みやぎけん",
+      "draft": false
+    },
+    {
+      "word": "宮崎県",
+      "kana": "みやざきけん",
+      "draft": false
+    },
+    {
+      "word": "宮都",
+      "kana": "みやと",
+      "draft": true
+    },
+    {
+      "word": "富士",
+      "kana": "ふじ",
+      "draft": true
+    },
+    {
+      "word": "富山県",
+      "kana": "とやまけん",
+      "draft": true
+    },
+    {
+      "word": "小笠原",
+      "kana": "おがさわら",
+      "draft": false
+    },
+    {
+      "word": "小笠原国立公園",
+      "kana": "おがさわらこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "尾瀬",
+      "kana": "おぜ",
+      "draft": false
+    },
+    {
+      "word": "尾瀬国立公園",
+      "kana": "おぜこくりつこうえん",
+      "draft": false
+    },
+    {
+      "word": "屋久島",
+      "kana": "やくしま",
+      "draft": false
+    },
+    {
+      "word": "屋久島国立公園",
+      "kana": "やくしまこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "山地",
+      "kana": "さんち",
+      "draft": false
+    },
+    {
+      "word": "山岳",
+      "kana": "さんがく",
+      "draft": true
+    },
+    {
+      "word": "山形県",
+      "kana": "やまがたけん",
+      "draft": false
+    },
+    {
+      "word": "山梨県",
+      "kana": "やまなしけん",
+      "draft": true
+    },
+    {
+      "word": "山脈",
+      "kana": "さんみゃく",
+      "draft": true
+    },
+    {
+      "word": "岐阜県",
+      "kana": "ぎふけん",
+      "draft": true
+    },
+    {
+      "word": "岩手県",
+      "kana": "いわてけん",
+      "draft": false
+    },
+    {
+      "word": "島",
+      "kana": "しま",
+      "draft": false
+    },
+    {
+      "word": "建築",
+      "kana": "けんちく",
+      "draft": false
+    },
+    {
+      "word": "建造物",
+      "kana": "けんぞうぶつ",
+      "draft": false
+    },
+    {
+      "word": "復興",
+      "kana": "ふっこう",
+      "draft": false
+    },
+    {
+      "word": "愛知県",
+      "kana": "あいちけん",
+      "draft": false
+    },
+    {
+      "word": "指定",
+      "kana": "してい",
+      "draft": false
+    },
+    {
+      "word": "摩周",
+      "kana": "ましゅう",
+      "draft": true
+    },
+    {
+      "word": "支笏洞爺",
+      "kana": "しこつとうや",
+      "draft": true
+    },
+    {
+      "word": "支笏洞爺国立公園",
+      "kana": "しこつとうやこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "文化",
+      "kana": "ぶんか",
+      "draft": false
+    },
+    {
+      "word": "文化庁",
+      "kana": "ぶんかちょう",
+      "draft": false
+    },
+    {
+      "word": "文化財",
+      "kana": "ぶんかざい",
+      "draft": false
+    },
+    {
+      "word": "新潟県",
+      "kana": "にいがたけん",
+      "draft": true
+    },
+    {
+      "word": "日光",
+      "kana": "にっこう",
+      "draft": false
+    },
+    {
+      "word": "日本",
+      "kana": "にっぽん",
+      "draft": false
+    },
+    {
+      "word": "日本語名",
+      "kana": "にほんごめい",
+      "draft": false
+    },
+    {
+      "word": "日高",
+      "kana": "ひだか",
+      "draft": true
+    },
+    {
+      "word": "日高山脈襟裳十勝",
+      "kana": "ひだかさんみゃくえりもとかち",
+      "draft": true
+    },
+    {
+      "word": "日高山脈襟裳十勝国立公園",
+      "kana": "ひだかさんみゃくえりもとかちこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "明治",
+      "kana": "めいじ",
+      "draft": false
+    },
+    {
+      "word": "朝日",
+      "kana": "あさひ",
+      "draft": true
+    },
+    {
+      "word": "東京都",
+      "kana": "とうきょうと",
+      "draft": false
+    },
+    {
+      "word": "栃木県",
+      "kana": "とちぎけん",
+      "draft": false
+    },
+    {
+      "word": "沖縄県",
+      "kana": "おきなわけん",
+      "draft": false
+    },
+    {
+      "word": "法隆寺",
+      "kana": "ほうりゅうじ",
+      "draft": false
+    },
+    {
+      "word": "洞爺",
+      "kana": "とうや",
+      "draft": true
+    },
+    {
+      "word": "湿原",
+      "kana": "しつげん",
+      "draft": true
+    },
+    {
+      "word": "潜伏",
+      "kana": "せんぷく",
+      "draft": false
+    },
+    {
+      "word": "熊本県",
+      "kana": "くまもとけん",
+      "draft": false
+    },
+    {
+      "word": "王国",
+      "kana": "おうこく",
+      "draft": true
+    },
+    {
+      "word": "琉球",
+      "kana": "りゅうきゅう",
+      "draft": true
+    },
+    {
+      "word": "環境省",
+      "kana": "かんきょうしょう",
+      "draft": false
+    },
+    {
+      "word": "産業",
+      "kana": "さんぎょう",
+      "draft": false
+    },
+    {
+      "word": "甲斐",
+      "kana": "かい",
+      "draft": false
+    },
+    {
+      "word": "白山",
+      "kana": "はくさん",
+      "draft": true
+    },
+    {
+      "word": "白山国立公園",
+      "kana": "はくさんこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "白川郷",
+      "kana": "しらかわごう",
+      "draft": true
+    },
+    {
+      "word": "百舌鳥",
+      "kana": "もず",
+      "draft": true
+    },
+    {
+      "word": "県",
+      "kana": "けん",
+      "draft": false
+    },
+    {
+      "word": "知床",
+      "kana": "しれとこ",
+      "draft": false
+    },
+    {
+      "word": "石川県",
+      "kana": "いしかわけん",
+      "draft": true
+    },
+    {
+      "word": "石炭",
+      "kana": "せきたん",
+      "draft": true
+    },
+    {
+      "word": "磐梯",
+      "kana": "ばんだい",
+      "draft": true
+    },
+    {
+      "word": "礼文",
+      "kana": "れぶん",
+      "draft": true
+    },
+    {
+      "word": "社寺",
+      "kana": "しゃじ",
+      "draft": false
+    },
+    {
+      "word": "神",
+      "kana": "かみ",
+      "draft": false
+    },
+    {
+      "word": "神奈川県",
+      "kana": "かながわけん",
+      "draft": true
+    },
+    {
+      "word": "福井県",
+      "kana": "ふくいけん",
+      "draft": true
+    },
+    {
+      "word": "福島県",
+      "kana": "ふくしまけん",
+      "draft": true
+    },
+    {
+      "word": "秋田県",
+      "kana": "あきたけん",
+      "draft": false
+    },
+    {
+      "word": "秩父",
+      "kana": "ちちぶ",
+      "draft": false
+    },
+    {
+      "word": "秩父多摩甲斐",
+      "kana": "ちちぶたまかい",
+      "draft": false
+    },
+    {
+      "word": "秩父多摩甲斐国立公園",
+      "kana": "ちちぶたまかいこくりつこうえん",
+      "draft": false
+    },
+    {
+      "word": "箱根",
+      "kana": "はこね",
+      "draft": true
+    },
+    {
+      "word": "紀伊",
+      "kana": "きい",
+      "draft": false
+    },
+    {
+      "word": "群馬県",
+      "kana": "ぐんまけん",
+      "draft": false
+    },
+    {
+      "word": "茨城県",
+      "kana": "いばらきけん",
+      "draft": true
+    },
+    {
+      "word": "藤原",
+      "kana": "ふじわら",
+      "draft": true
+    },
+    {
+      "word": "製鉄",
+      "kana": "せいてつ",
+      "draft": true
+    },
+    {
+      "word": "製鋼",
+      "kana": "せいこう",
+      "draft": true
+    },
+    {
+      "word": "襟裳十勝",
+      "kana": "えりもじゅうしょう",
+      "draft": true
+    },
+    {
+      "word": "西海",
+      "kana": "さいかい",
+      "draft": false
+    },
+    {
+      "word": "西海国立公園",
+      "kana": "さいかいこくりつこうえん",
+      "draft": false
+    },
+    {
+      "word": "記載",
+      "kana": "きさい",
+      "draft": false
+    },
+    {
+      "word": "該当",
+      "kana": "がいとう",
+      "draft": false
+    },
+    {
+      "word": "誤り",
+      "kana": "あやまり",
+      "draft": false
+    },
+    {
+      "word": "貢献",
+      "kana": "こうけん",
+      "draft": true
+    },
+    {
+      "word": "近代",
+      "kana": "きんだい",
+      "draft": true
+    },
+    {
+      "word": "通称",
+      "kana": "つうしょう",
+      "draft": true
+    },
+    {
+      "word": "造船",
+      "kana": "ぞうせん",
+      "draft": true
+    },
+    {
+      "word": "連邦",
+      "kana": "れんぽう",
+      "draft": false
+    },
+    {
+      "word": "運動",
+      "kana": "うんどう",
+      "draft": true
+    },
+    {
+      "word": "遺産",
+      "kana": "いさん",
+      "draft": false
+    },
+    {
+      "word": "遺産群",
+      "kana": "いさんぐん",
+      "draft": false
+    },
+    {
+      "word": "都市",
+      "kana": "とし",
+      "draft": false
+    },
+    {
+      "word": "都道府県",
+      "kana": "とどうふけん",
+      "draft": false
+    },
+    {
+      "word": "金山",
+      "kana": "かなやま",
+      "draft": true
+    },
+    {
+      "word": "釧路",
+      "kana": "くしろ",
+      "draft": true
+    },
+    {
+      "word": "錦江湾",
+      "kana": "きんこうわん",
+      "draft": true
+    },
+    {
+      "word": "長崎",
+      "kana": "ながさき",
+      "draft": false
+    },
+    {
+      "word": "長崎県",
+      "kana": "ながさきけん",
+      "draft": false
+    },
+    {
+      "word": "長野県",
+      "kana": "ながのけん",
+      "draft": false
+    },
+    {
+      "word": "関連",
+      "kana": "かんれん",
+      "draft": false
+    },
+    {
+      "word": "阿寒",
+      "kana": "あかん",
+      "draft": true
+    },
+    {
+      "word": "阿蘇",
+      "kana": "あそ",
+      "draft": false
+    },
+    {
+      "word": "集落",
+      "kana": "しゅうらく",
+      "draft": true
+    },
+    {
+      "word": "雲仙",
+      "kana": "うんぜん",
+      "draft": false
+    },
+    {
+      "word": "霊場",
+      "kana": "れいじょう",
+      "draft": false
+    },
+    {
+      "word": "霧島",
+      "kana": "きりしま",
+      "draft": true
+    },
+    {
+      "word": "霧島錦江湾",
+      "kana": "きりしまきんこうわん",
+      "draft": true
+    },
+    {
+      "word": "霧島錦江湾国立公園",
+      "kana": "きりしまきんこうわんこくりつこうえん",
+      "draft": true
+    },
+    {
+      "word": "青森県",
+      "kana": "あおもりけん",
+      "draft": false
+    },
+    {
+      "word": "静岡県",
+      "kana": "しずおかけん",
+      "draft": true
+    },
+    {
+      "word": "革命",
+      "kana": "かくめい",
+      "draft": false
+    },
+    {
+      "word": "顕著",
+      "kana": "けんちょ",
+      "draft": true
+    },
+    {
+      "word": "飛鳥",
+      "kana": "あすか",
+      "draft": true
+    },
+    {
+      "word": "首長国",
+      "kana": "しゅちょうこく",
+      "draft": false
+    },
+    {
+      "word": "高原",
+      "kana": "こうげん",
+      "draft": false
+    },
+    {
+      "word": "鹿児島県",
+      "kana": "かごしまけん",
+      "draft": false
+    }
+  ]
+}

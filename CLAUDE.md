@@ -29,6 +29,7 @@
   - 照合表を作る: `npx tsx scripts/original/tables.ts`（入力は `content/private/public/raw/`）
   - 主要都市の表を作る: `npx tsx scripts/original/past-codes.ts` → `npx tsx scripts/original/fetch-wikidata.ts` → `npx tsx scripts/original/cities.ts`（コード問題はこの表の都市と空港だけを使う）
   - 問題を作る: `npx tsx scripts/original/questions.ts`
+  - 地理総合の大ボス（30問）: `npx tsx scripts/original/boss-geo.ts`。ボス用で生成器が作った問題は、確認日なしで active にする（自動検査だけ。`tests/unit/boss-geo.test.ts` が正解を照合表から計算し直す）
   - 照合用ページ: `npx tsx scripts/review.ts content/original/<name>.json`
 - 生成問題の ID は `gen.<生成器ID>.v<版>.<種>`。DB の questions には保存しない。
 - 読み仮名（PLAN §6-9）: 長押しで吹き出しに出す。読みはビルド時に付け、問題集の `readings` に入れる。台帳は `content/original/readings.json`（コミット）、`content/sample/readings.json`（コミット）、`content/private/readings.json`。辞書の読みは推測なので、本人が確認するまで未確認と表示する。読みの誤りは本人の指示で `from: 'manual'` に直す。照合用ページの例文にボス用の問題を使わない。報告では過去問の語を出さず件数だけを出す。

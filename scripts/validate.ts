@@ -55,6 +55,7 @@ export type LawIndex = ReadonlyMap<string, string>;
  * 出典の検査（PLAN.md §6-1、§6-3）。
  * - 過去問: 取得日が必須。確認日がない問題は notes に数える（本人の照合待ち）
  * - 過去問以外の active: 出典 URL、取得日、確認日が必須
+ *   （ボス用で生成器が作った問題は本人が戦う前に見ないので、確認日は不要。検査は自動だけ。PLAN §15 決定13）
  * - 原文から作った問題: 引用が必須で、条項の本文にそのまま含まれること
  */
 export function lintSource(q: Question, law: LawIndex = new Map()): { errors: string[]; unchecked: boolean } {
@@ -63,7 +64,10 @@ export function lintSource(q: Question, law: LawIndex = new Map()): { errors: st
   if (s.kind === 'past') {
     if (!s.retrievedAt) errors.push('過去問は source.retrievedAt（取得日）が必須');
   } else if (q.status === 'active') {
-    for (const key of ['url', 'retrievedAt', 'checkedAt'] as const) {
+    const autoChecked = q.pool !== 'practice' && s.method === 'generator';
+    for (const key of autoChecked
+      ? (['url', 'retrievedAt'] as const)
+      : (['url', 'retrievedAt', 'checkedAt'] as const)) {
       if (!s[key]) errors.push(`出題する自作問題は source.${key} が必須`);
     }
   }
