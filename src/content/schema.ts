@@ -8,7 +8,7 @@
  * - status: 'void' は「全員正解」の設問。通常戦に出さず、ボス戦では回答に関係なく配点を加点する。
  */
 import { z } from 'zod';
-import { CATEGORY_IDS } from '../config/areas';
+import { AREA_IDS, CATEGORY_IDS } from '../config/areas';
 
 const idSchema = z
   .string()
@@ -91,6 +91,8 @@ export const questionSchema = z
     shuffleable: z.boolean(),
     /** 復習の単位。省略時は q:<id>（src/domain/reviewKey.ts） */
     reviewKey: z.string().min(1).optional(),
+    /** 大ボス（pool: areaBoss）のエリア。カテゴリだけでは決まらない（国内実務の大ボスにも地理がある） */
+    bossTarget: z.enum(AREA_IDS).optional(),
   })
   .superRefine((q, ctx) => {
     const choiceIds = q.choices.map((c) => c.id);
@@ -117,6 +119,14 @@ export const questionSchema = z
       }
     } else if (q.answer.length !== 1) {
       ctx.addIssue({ code: 'custom', path: ['answer'], message: `${q.format} の正解はちょうど1件` });
+    }
+
+    if ((q.pool === 'areaBoss') !== !!q.bossTarget) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['bossTarget'],
+        message: 'bossTarget は pool: areaBoss のときだけ、必ず付ける',
+      });
     }
 
     if (q.format === 'combination') {

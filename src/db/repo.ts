@@ -49,10 +49,15 @@ export const isSample = (q: Pick<Question, 'id'>) => q.id.startsWith('sample-');
 export function practicePool(
   questions: readonly Question[],
   beaten: ReadonlySet<string> = new Set(),
+  beatenAreas: ReadonlySet<string> = new Set(),
 ): Question[] {
+  // 撃破したボスの問題は通常戦に加える（§4「使い終わったボスの問題」）
   const ready = questions.filter(
     (q) =>
-      q.status === 'active' && (q.pool === 'practice' || (q.pool === 'midBoss' && beaten.has(q.category))),
+      q.status === 'active' &&
+      (q.pool === 'practice' ||
+        (q.pool === 'midBoss' && beaten.has(q.category)) ||
+        (q.pool === 'areaBoss' && !!q.bossTarget && beatenAreas.has(q.bossTarget))),
   );
   const hasReal = ready.some((q) => !isSample(q));
   return ready.filter((q) => !hasReal || !isSample(q));

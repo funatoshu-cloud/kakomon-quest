@@ -3,7 +3,7 @@
  * 戦闘中は正誤を出さない。選択はその都度下書きに保存する。期限が来たら自動で提出する。
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CATEGORY_LABELS, type CategoryId } from '../../config/areas';
+import { bossName } from '../../domain/rewards';
 import { saveBattleFinish, saveDraft, metaOf, type AttemptMeta } from '../../db/repo';
 import {
   finishBattle,
@@ -50,9 +50,7 @@ export function BattleScreen({ battle, initialDraft, lib, onPause, onFinished }:
     submitting.current = true;
     const qs: BattleQuestion[] = battle.questionIds.flatMap((id) => {
       const q = lib.byId.get(id);
-      return q
-        ? [{ id, answer: q.answer, points: q.points, status: q.status, subject: battle.targetId }]
-        : [];
+      return q ? [{ id, answer: q.answer, points: q.points, status: q.status, subject: q.category }] : [];
     });
     const r = finishBattle(battle, draftRef.current, qs, new Date());
     const meta = new Map<string, AttemptMeta>();
@@ -120,8 +118,8 @@ export function BattleScreen({ battle, initialDraft, lib, onPause, onFinished }:
         </button>
       </header>
       <p className="meta">
-        中ボス {CATEGORY_LABELS[battle.targetId as CategoryId]} ・ 問 {draft.index + 1}/{total} ・ {q.points}{' '}
-        点{q.format === 'multi' ? ' ・ すべて選ぶ' : ' ・ 一つ選ぶ'}
+        {bossName(battle.kind, battle.targetId)} ・ 問 {draft.index + 1}/{total} ・ {q.points} 点
+        {q.format === 'multi' ? ' ・ すべて選ぶ' : ' ・ 一つ選ぶ'}
       </p>
       <h1 className="prompt">
         <Yomi text={q.prompt} />

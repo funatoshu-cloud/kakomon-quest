@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { AREAS, CATEGORY_LABELS, type CategoryId } from '../../config/areas';
+import { AREAS, CATEGORY_LABELS } from '../../config/areas';
 import { EXAM_DAY } from '../../config/exam';
+import { areaTargetId, type AreaBoss } from '../../domain/areaBoss';
 import type { BattleRecord } from '../../domain/battle';
 import { daysBetween, type DayKey } from '../../domain/day';
 import { progressByGroup, recommend, reviewLesson, type LessonPlan } from '../../domain/lesson';
 import { currentCircle, nextBoss, type MapGroup } from '../../domain/map';
-import type { Streak } from '../../domain/progress';
+import type { BossStatus, Streak } from '../../domain/progress';
+import { bossName, type Xp } from '../../domain/rewards';
 import type { LessonSession } from '../../domain/session';
 import type { ReviewState } from '../../domain/srs';
 import type { Library, LessonSize } from '../data';
@@ -14,6 +16,8 @@ interface Props {
   lib: Library;
   states: Map<string, ReviewState>;
   map: MapGroup[];
+  areaBosses: AreaBoss[];
+  xp: Xp;
   today: DayKey;
   size: LessonSize;
   streak: Streak;
@@ -24,8 +28,9 @@ interface Props {
   onResume: () => void;
   onResumeBattle: () => void;
   onStart: (plan: LessonPlan) => void;
-  onBoss: (groupId: CategoryId) => void;
+  onBoss: (targetId: string) => void;
   onSettings: () => void;
+  onRecords: () => void;
 }
 
 const crownText = (n: number) => (n > 0 ? '♛'.repeat(n) : '');
@@ -34,6 +39,8 @@ export function Home({
   lib,
   states,
   map,
+  areaBosses,
+  xp,
   today,
   size,
   streak,
@@ -46,6 +53,7 @@ export function Home({
   onStart,
   onBoss,
   onSettings,
+  onRecords,
 }: Props) {
   const plan = recommend(lib.lessonPool, states, today, size);
   const review = reviewLesson(lib.lessonPool, states, today, size);
@@ -66,12 +74,21 @@ export function Home({
           <h1>過去問クエスト</h1>
           <p className="meta">試験まで {daysLeft} 日</p>
         </div>
-        <button type="button" className="btn ghost" onClick={onSettings}>
-          設定
-        </button>
+        <div className="head-actions">
+          <button type="button" className="btn ghost" onClick={onRecords}>
+            記録
+          </button>
+          <button type="button" className="btn ghost" onClick={onSettings}>
+            設定
+          </button>
+        </div>
       </header>
 
       <ul className="stats" aria-label="今日の記録">
+        <li>
+          <b>Lv {xp.level}</b>
+          <small>今日 +{xp.today} XP</small>
+        </li>
         <li>
           <b>{streak.current}</b> 日連続
           <small>最長 {streak.best} 日</small>
@@ -98,8 +115,8 @@ export function Home({
       <div className="continue">
         {openBattle ? (
           <button type="button" className="btn primary big" onClick={onResumeBattle}>
-            中ボス戦の続き
-            <small>{CATEGORY_LABELS[openBattle.targetId as CategoryId] ?? openBattle.targetId}</small>
+            {openBattle.kind === 'areaBoss' ? '大ボス' : '中ボス'}戦の続き
+            <small>{bossName(openBattle.kind, openBattle.targetId)}</small>
           </button>
         ) : resumable ? (
           <button type="button" className="btn primary big" onClick={onResume}>
@@ -130,7 +147,8 @@ export function Home({
           const groups = map.filter(
             (g) => g.areaId === area.id && (g.circles.length > 0 || g.boss.questionCount > 0),
           );
-          if (groups.length === 0) return null;
+          const ab = areaBosses.find((b) => b.areaId === area.id);
+          if (groups.length === 0 && !ab?.questionIds.length) return null;
           return (
             <section key={area.id} className="area">
               <h2>{area.name}</h2>
@@ -173,6 +191,20 @@ export function Home({
                   </ol>
                 </div>
               ))}
+              {ab && (
+                <div className="area-boss">
+                  <button
+                    type="button"
+                    className={`dot boss big-boss ${ab.status.kind}`}
+                    disabled={busy || ab.questionIds.length === 0}
+                    onClick={() => onBoss(areaTargetId(ab.areaId))}
+                  >
+                    <span className="boss-title">大ボス</span>
+                    <span>{ab.name}</span>
+                    <small>{areaBossLabel(ab)}</small>
+                  </button>
+                </div>
+              )}
             </section>
           );
         })}
@@ -181,11 +213,19 @@ export function Home({
   );
 }
 
-function bossLabel(g: MapGroup): string {
-  const s = g.boss.status;
-  if (g.boss.questionCount === 0) return '準備中';
+function statusLabel(s: BossStatus): string | null {
   if (s.kind === 'won') return '撃破';
   if (s.kind === 'lost')
     return s.canRematch ? '再戦できる' : s.training.length ? `修行 ${s.training.length}` : '明日再戦';
-  return g.boss.unlocked ? '挑戦できる' : `あと ${g.boss.toUnlock} 問`;
+  return null;
+}
+
+function bossLabel(g: MapGroup): string {
+  if (g.boss.questionCount === 0) return '準備中';
+  return statusLabel(g.boss.status) ?? (g.boss.unlocked ? '挑戦できる' : `あと ${g.boss.toUnlock} 問`);
+}
+
+function areaBossLabel(b: AreaBoss): string {
+  if (b.questionIds.length === 0) return '準備中';
+  return statusLabel(b.status) ?? (b.unlocked ? '挑戦できる' : `中ボス あと ${b.midBossesLeft} 体`);
 }

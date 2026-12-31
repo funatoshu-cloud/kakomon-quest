@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { CATEGORY_LABELS, type CategoryId } from '../../config/areas';
-import { hpOf, MID_BOSS_MINUTES, type BattleRecord } from '../../domain/battle';
+import { hpOf, type BattleRecord } from '../../domain/battle';
 import type { LessonPlan } from '../../domain/lesson';
-import type { MapGroup } from '../../domain/map';
 import type { Library } from '../data';
+import type { BossView } from './views';
 
 interface Props {
-  group: MapGroup;
+  view: BossView;
   lib: Library;
   battles: BattleRecord[];
   onBack: () => void;
@@ -23,34 +22,36 @@ const when = (iso: string) =>
     minute: '2-digit',
   });
 
-/** 中ボスの入口: 説明、挑戦・飛び級・再戦、修行リスト、これまでの戦い。 */
-export function BossIntro({ group, lib, battles, onBack, onFight, onTrain, onResult }: Props) {
+/** ボスの入口: 説明、挑戦・飛び級・再戦、修行リスト、これまでの戦い。 */
+export function BossIntro({ view, lib, battles, onBack, onFight, onTrain, onResult }: Props) {
   const [skipAsk, setSkipAsk] = useState(false);
-  const label = CATEGORY_LABELS[group.groupId as CategoryId];
-  const ids = lib.midBoss.get(group.groupId) ?? [];
+  const ids = view.questionIds;
   const max = ids.reduce((s, id) => s + (lib.byId.get(id)?.points ?? 0), 0);
-  const s = group.boss.status;
+  const s = view.status;
   const history = battles
-    .filter((b) => b.targetId === group.groupId && b.finishedAt)
+    .filter((b) => b.targetId === view.targetId && b.finishedAt)
     .sort((a, b) => (b.finishedAt as string).localeCompare(a.finishedAt as string));
 
   return (
     <main className="app boss-intro">
       <header className="home-head">
-        <h1>中ボス: {label}</h1>
+        <h1>{view.title}</h1>
         <button type="button" className="btn ghost" onClick={onBack}>
           戻る
         </button>
       </header>
       <p className="boss-rule">
-        {ids.length} 問 ・ {MID_BOSS_MINUTES} 分 ・ {max} 点中 {hpOf(max)} 点で勝利
+        {ids.length} 問 ・ {view.minutes} 分 ・ {max} 点中 {hpOf(max)} 点で勝利
       </p>
       <ul className="meta-list">
         <li>戦闘中は正誤と解説を出しません。終わったらまとめて見せます。</li>
         <li>中断できますが、制限時間は進みます。時間切れになると、そこまでの答えで提出します。</li>
       </ul>
 
-      {s.kind === 'won' && <p className="notice ok-note">撃破しました。この中ボスの問題は通常戦に出ます。</p>}
+      {s.kind === 'won' && <p className="notice ok-note">撃破しました。このボスの問題は通常戦に出ます。</p>}
+      {view.kind === 'areaBoss' && s.kind !== 'won' && (
+        <p className="meta">9割以上で撃破すると金の称号です。</p>
+      )}
 
       {s.kind === 'lost' && (
         <section>
@@ -78,20 +79,22 @@ export function BossIntro({ group, lib, battles, onBack, onFight, onTrain, onRes
       )}
 
       <div className="continue">
-        {s.kind === 'none' && group.boss.unlocked && (
+        {s.kind === 'none' && view.unlocked && (
           <button type="button" className="btn primary big" onClick={onFight}>
             挑戦する
           </button>
         )}
-        {s.kind === 'none' && !group.boss.unlocked && !skipAsk && (
+        {s.kind === 'none' && !view.unlocked && !skipAsk && (
           <>
-            <p>練習用の問題の8割に答えると解放されます（あと {group.boss.toUnlock} 問）。</p>
-            <button type="button" className="btn ghost" onClick={() => setSkipAsk(true)}>
-              飛び級で挑戦する
-            </button>
+            <p>{view.lockText}</p>
+            {view.canSkip && (
+              <button type="button" className="btn ghost" onClick={() => setSkipAsk(true)}>
+                飛び級で挑戦する
+              </button>
+            )}
           </>
         )}
-        {s.kind === 'none' && !group.boss.unlocked && skipAsk && (
+        {s.kind === 'none' && !view.unlocked && skipAsk && (
           <>
             <p>練習が終わっていなくても挑戦します。負けたら修行リストができます。</p>
             <button type="button" className="btn primary big" onClick={onFight}>

@@ -1,6 +1,8 @@
 /** 画面が使うデータの読み出しと、初回起動の準備。 */
 import sampleJson from '../../content/sample/questions.json';
+import type { AreaId } from '../config/areas';
 import { questionBankSchema, type Question, type QuestionContext } from '../content/schema';
+import { areaOfTarget } from '../domain/areaBoss';
 import { db } from '../db/db';
 import { getMeta, importBank, practicePool, requestPersist, setMeta, toLessonQuestions } from '../db/repo';
 import { makeDictionary, type Dictionary } from '../domain/furigana';
@@ -28,6 +30,8 @@ export interface Library {
   dict: Dictionary;
   /** グループごとの中ボスの問題（active と void） */
   midBoss: Map<string, string[]>;
+  /** エリアごとの大ボスの問題（active と void） */
+  areaBoss: Map<AreaId, string[]>;
   voidIds: Set<string>;
 }
 
@@ -39,11 +43,17 @@ export async function loadLibrary(): Promise<Library> {
     db.battles.toArray(),
   ]);
   const beaten = new Set(battles.filter((b) => b.kind === 'midBoss' && b.won).map((b) => b.targetId));
-  const pool = practicePool(all, beaten);
+  const beatenAreas = new Set(
+    battles.filter((b) => b.kind === 'areaBoss' && b.won).map((b) => areaOfTarget(b.targetId) ?? ''),
+  );
+  const pool = practicePool(all, beaten, beatenAreas);
   const midBoss = new Map<string, string[]>();
+  const areaBoss = new Map<AreaId, string[]>();
   for (const q of all) {
-    if (q.pool !== 'midBoss' || (q.status !== 'active' && q.status !== 'void')) continue;
-    midBoss.set(q.category, [...(midBoss.get(q.category) ?? []), q.id]);
+    if (q.status !== 'active' && q.status !== 'void') continue;
+    if (q.pool === 'midBoss') midBoss.set(q.category, [...(midBoss.get(q.category) ?? []), q.id]);
+    if (q.pool === 'areaBoss' && q.bossTarget)
+      areaBoss.set(q.bossTarget, [...(areaBoss.get(q.bossTarget) ?? []), q.id]);
   }
   return {
     pool,
@@ -53,6 +63,7 @@ export async function loadLibrary(): Promise<Library> {
     hasPast: pool.some((q) => !q.id.startsWith('sample-')),
     dict: makeDictionary(readings),
     midBoss,
+    areaBoss,
     voidIds: new Set(all.filter((q) => q.status === 'void').map((q) => q.id)),
   };
 }

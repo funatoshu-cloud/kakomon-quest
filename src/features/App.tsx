@@ -1,19 +1,22 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import type { CategoryId } from '../config/areas';
 import { EXAM_DAY } from '../config/exam';
 import { db } from '../db/db';
 import { clearSession, getMeta, keyResolver, loadSession } from '../db/repo';
 import { dayKey } from '../domain/day';
 import type { LessonPlan } from '../domain/lesson';
+import { areaOfTarget, buildAreaBosses } from '../domain/areaBoss';
 import { buildMap } from '../domain/map';
+import { milestonesOf, titlesOf, xpOf } from '../domain/rewards';
 import { DEFAULT_DAILY_GOAL, lessonDays, lessonsToday, openBattle, streakOf } from '../domain/progress';
 import type { LessonSession } from '../domain/session';
 import { replay } from '../domain/srs';
 import { BattleResult } from './boss/BattleResult';
 import { BattleScreen } from './boss/BattleScreen';
 import { BossIntro } from './boss/BossIntro';
-import { beginMidBoss } from './boss/start';
+import { areaBossView, midBossView, type BossView } from './boss/views';
+import { beginAreaBoss, beginMidBoss } from './boss/start';
+import { Records } from './home/Records';
 import { bootstrap, loadLibrary, type Library, type LessonSize } from './data';
 import { FuriganaProvider } from './Furigana';
 import { Home } from './home/Home';
@@ -24,9 +27,10 @@ import { Settings } from './settings/Settings';
 type Screen =
   | { name: 'home' }
   | { name: 'settings' }
-  | { name: 'lesson'; session: LessonSession; back?: CategoryId }
-  | { name: 'done'; session: LessonSession; back?: CategoryId }
-  | { name: 'boss'; groupId: CategoryId }
+  | { name: 'records' }
+  | { name: 'lesson'; session: LessonSession; back?: string }
+  | { name: 'done'; session: LessonSession; back?: string }
+  | { name: 'boss'; targetId: string }
   | { name: 'battle'; battleId: string }
   | { name: 'battleResult'; battleId: string };
 
@@ -67,10 +71,30 @@ export function App() {
     attempts,
     today,
   });
+  const areaBosses = buildAreaBosses({
+    map,
+    areaBoss: lib.areaBoss,
+    pointsOf: (id) => lib.byId.get(id)?.points ?? 0,
+    battles,
+    attempts,
+    today,
+    voidIds: lib.voidIds,
+  });
+  const keyOf = keyResolver(lib.byId);
+  const xp = xpOf(attempts, EXAM_DAY, today, keyOf);
   const open = openBattle(battles);
   const home = () => setScreen({ name: 'home' });
+  const viewOf = (targetId: string): BossView | null => {
+    const area = areaOfTarget(targetId);
+    if (area) {
+      const b = areaBosses.find((x) => x.areaId === area);
+      return b ? areaBossView(b) : null;
+    }
+    const g = map.find((x) => x.groupId === targetId);
+    return g ? midBossView(g, lib) : null;
+  };
 
-  const start = async (plan: LessonPlan, back?: CategoryId) => {
+  const start = async (plan: LessonPlan, back?: string) => {
     if (plan.questionIds.length === 0) return;
     const session = await beginLesson(plan, lib, new Date());
     setScreen({ name: 'lesson', session, ...(back ? { back } : {}) });
@@ -79,6 +103,10 @@ export function App() {
   switch (screen.name) {
     case 'settings':
       return <Settings size={size} goal={goal} onBack={home} onChanged={() => setRev((r) => r + 1)} />;
+    case 'records':
+      return (
+        <Records xp={xp} titles={titlesOf(battles)} milestones={milestonesOf(battles, today)} onBack={home} />
+      );
     case 'lesson':
       return (
         <FuriganaProvider dict={lib.dict}>
@@ -109,29 +137,33 @@ export function App() {
             <button
               type="button"
               className="btn primary"
-              onClick={() => setScreen(back ? { name: 'boss', groupId: back } : { name: 'home' })}
+              onClick={() => setScreen(back ? { name: 'boss', targetId: back } : { name: 'home' })}
             >
-              {back ? '中ボスへ' : 'ホームへ'}
+              {back ? (areaOfTarget(back) ? '大ボスへ' : '中ボスへ') : 'ホームへ'}
             </button>
           </div>
         </main>
       );
     }
     case 'boss': {
-      const group = map.find((g) => g.groupId === screen.groupId);
-      if (!group) return null;
+      const view = viewOf(screen.targetId);
+      if (!view) return null;
+      const area = areaOfTarget(view.targetId);
+      const areaBoss = areaBosses.find((x) => x.areaId === area);
       return (
         <BossIntro
-          group={group}
+          view={view}
           lib={lib}
           battles={battles}
           onBack={home}
           onFight={() =>
-            void beginMidBoss(group.groupId, lib, battles, new Date()).then((b) =>
-              setScreen({ name: 'battle', battleId: b.id }),
-            )
+            void (
+              areaBoss
+                ? beginAreaBoss(areaBoss, lib, battles, new Date())
+                : beginMidBoss(view.targetId, lib, battles, new Date())
+            ).then((b) => setScreen({ name: 'battle', battleId: b.id }))
           }
-          onTrain={(plan) => void start(plan, group.groupId)}
+          onTrain={(plan) => void start(plan, view.targetId)}
           onResult={(battleId) => setScreen({ name: 'battleResult', battleId })}
         />
       );
@@ -148,7 +180,7 @@ export function App() {
               attempts={attempts}
               lib={lib}
               onHome={home}
-              onBoss={() => setScreen({ name: 'boss', groupId: battle.targetId as CategoryId })}
+              onBoss={() => setScreen({ name: 'boss', targetId: battle.targetId })}
             />
           </FuriganaProvider>
         );
@@ -180,7 +212,7 @@ export function App() {
             attempts={attempts}
             lib={lib}
             onHome={home}
-            onBoss={() => setScreen({ name: 'boss', groupId: battle.targetId as CategoryId })}
+            onBoss={() => setScreen({ name: 'boss', targetId: battle.targetId })}
           />
         </FuriganaProvider>
       );
@@ -191,6 +223,8 @@ export function App() {
           lib={lib}
           states={states}
           map={map}
+          areaBosses={areaBosses}
+          xp={xp}
           today={today}
           size={size}
           streak={streakOf(lessonDays(log), today)}
@@ -207,8 +241,9 @@ export function App() {
           }}
           onResumeBattle={() => open && setScreen({ name: 'battle', battleId: open.id })}
           onStart={(p) => void start(p)}
-          onBoss={(groupId) => setScreen({ name: 'boss', groupId })}
+          onBoss={(targetId) => setScreen({ name: 'boss', targetId })}
           onSettings={() => setScreen({ name: 'settings' })}
+          onRecords={() => setScreen({ name: 'records' })}
         />
       );
   }

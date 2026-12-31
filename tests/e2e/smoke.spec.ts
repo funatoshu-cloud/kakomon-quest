@@ -361,3 +361,84 @@ test('中ボス: 時間切れでは、そこまでの答えで自動的に提出
   await expect(page.getByRole('heading', { name: '中ボス 国内地理: 撃破' })).toBeVisible();
   await expect(page.getByText('初見 ・ 時間切れ')).toBeVisible();
 });
+
+// ---- 大ボス（Phase 4）: エリアの中ボスを全て倒すと解放、9割以上で金の称号 ----
+
+const geoBossBank = Buffer.from(
+  JSON.stringify({
+    version: 1,
+    contexts: [],
+    questions: [
+      ...bossQuestions,
+      ...bossQuestions.map((q, i) => ({
+        ...q,
+        id: `sample-boss-kaigai-geo-00${i + 1}`,
+        category: 'kaigai.geo',
+      })),
+      ...bossQuestions.map((q, i) => ({
+        ...q,
+        id: `sample-areaboss-geo-00${i + 1}`,
+        pool: 'areaBoss',
+        bossTarget: 'geo',
+      })),
+    ],
+  }),
+);
+
+async function winAll(page: Page) {
+  for (let i = 0; i < 3; i++) {
+    await pickBoss(page, true);
+    if (i < 2) await page.getByRole('button', { name: '次へ' }).click();
+  }
+  await submitBoss(page);
+}
+
+test('大ボス: 中ボスを全て倒すと解放され、9割以上の撃破で金の称号とマイルストーン', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '設定' }).click();
+  await page
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({ name: 'geo-boss.json', mimeType: 'application/json', buffer: geoBossBank });
+  await expect(page.getByText('読み込みました（新規 9 問')).toBeVisible();
+  await page.getByRole('button', { name: '戻る' }).click();
+
+  const areaNode = page.getByRole('button', { name: /^大ボス 地理総合/ });
+  await expect(areaNode).toContainText('中ボス あと 2 体');
+  await areaNode.click();
+  await expect(page.getByRole('heading', { name: '大ボス: 地理総合' })).toBeVisible();
+  await expect(page.getByText('中ボスを全て撃破すると解放されます（あと 2 体）')).toBeVisible();
+  await expect(page.getByRole('button', { name: /挑戦する/ })).toHaveCount(0); // 飛び級はない
+  await page.getByRole('button', { name: '戻る' }).click();
+
+  for (const name of ['国内地理', '海外地理']) {
+    await page
+      .locator('.stage', { has: page.getByRole('heading', { name }) })
+      .locator('.dot.boss')
+      .click();
+    await page.getByRole('button', { name: '飛び級で挑戦する' }).click();
+    await page.getByRole('button', { name: '飛び級で挑戦する' }).click();
+    await winAll(page);
+    await expect(page.getByRole('heading', { name: `中ボス ${name}: 撃破` })).toBeVisible();
+    await page.getByRole('button', { name: 'ホームへ' }).click();
+  }
+
+  await expect(areaNode).toContainText('挑戦できる');
+  await areaNode.click();
+  await expect(page.getByText('3 問 ・ 45 分 ・ 6 点中 5 点で勝利')).toBeVisible();
+  await page.getByRole('button', { name: '挑戦する' }).click();
+  await expect(page.getByText(/大ボス 地理総合 ・ 問 1\/3/)).toBeVisible();
+  await noHorizontalScroll(page);
+  await winAll(page);
+  await expect(page.getByRole('heading', { name: '大ボス 地理総合: 撃破' })).toBeVisible();
+  await expect(page.getByText('金の称号です')).toBeVisible();
+  await noHorizontalScroll(page);
+  await page.getByRole('button', { name: 'ホームへ' }).click();
+  await expect(areaNode).toContainText('撃破');
+
+  await page.getByRole('button', { name: '記録' }).click();
+  await expect(page.locator('.titles li')).toHaveCount(3);
+  await expect(page.locator('.titles li.gold')).toContainText('大ボス 地理総合 撃破');
+  await expect(page.locator('.milestones li.done')).toContainText('地理の大ボス');
+  await noHorizontalScroll(page);
+});

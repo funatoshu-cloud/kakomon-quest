@@ -3,6 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import { CATEGORY_LABELS, type CategoryId } from '../../config/areas';
+import { bossName, GOLD_RATIO } from '../../domain/rewards';
 import type { Attempt } from '../../content/schema';
 import { reportQuestion } from '../../db/repo';
 import { hpOf, type BattleRecord } from '../../domain/battle';
@@ -39,7 +40,7 @@ export function BattleResult({ battle, attempts, lib, onHome, onBoss }: Props) {
   return (
     <main className="app battle-result">
       <h1>
-        中ボス {CATEGORY_LABELS[battle.targetId as CategoryId]}: {battle.won ? '撃破' : '敗北'}
+        {bossName(battle.kind, battle.targetId)}: {battle.won ? '撃破' : '敗北'}
       </h1>
       <p className="meta">
         {battle.isRematch ? '再戦' : '初見'}
@@ -62,6 +63,24 @@ export function BattleResult({ battle, attempts, lib, onHome, onBoss }: Props) {
       <p className="score">
         <b>{total.got}</b> / {total.max} 点（勝利 {hp} 点）
       </p>
+      {battle.won &&
+        battle.kind !== 'midBoss' &&
+        total.max > 0 &&
+        total.got / total.max >= GOLD_RATIO - 1e-9 && (
+          <p className="notice ok-note">9割以上で撃破。金の称号です。</p>
+        )}
+      {Object.keys(battle.scoreBySubject).length > 1 && (
+        <ul className="subject-scores">
+          {Object.entries(battle.scoreBySubject).map(([k, s]) => (
+            <li key={k}>
+              {CATEGORY_LABELS[k as CategoryId] ?? k}
+              <span>
+                {s.got}/{s.max}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {wrong.length > 0 && (
         <section>

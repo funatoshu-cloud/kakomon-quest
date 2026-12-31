@@ -37,7 +37,8 @@ export const CATEGORY_LABELS: Record<CategoryId, string> = {
   'kaigai.english': '英語',
 };
 
-export type AreaId = 'geo' | 'gyoho' | 'yakkan' | 'kokunai' | 'kaigai';
+export const AREA_IDS = ['geo', 'gyoho', 'yakkan', 'kokunai', 'kaigai'] as const;
+export type AreaId = (typeof AREA_IDS)[number];
 
 export interface Area {
   id: AreaId;

@@ -1,5 +1,12 @@
 /** ボス戦を始める（ID と選択肢の並びはここで作る）。 */
-import { MID_BOSS_MINUTES, startBattle, type BattleDraft, type BattleRecord } from '../../domain/battle';
+import { areaTargetId, type AreaBoss } from '../../domain/areaBoss';
+import {
+  MID_BOSS_MINUTES,
+  startBattle,
+  type BattleDraft,
+  type BattleKind,
+  type BattleRecord,
+} from '../../domain/battle';
 import { choiceOrder, rngFrom, seedOf } from '../../domain/random';
 import { saveBattleStart } from '../../db/repo';
 import type { Library } from '../data';
@@ -15,13 +22,33 @@ export async function beginMidBoss(
   battles: readonly BattleRecord[],
   now: Date,
 ): Promise<BattleRecord> {
-  const ids = [...(lib.midBoss.get(groupId) ?? [])].sort(
-    (a, b) => orderOf(lib, a) - orderOf(lib, b) || a.localeCompare(b),
-  );
-  if (ids.length === 0) throw new Error('中ボスの問題がない');
+  return beginBoss('midBoss', groupId, lib.midBoss.get(groupId) ?? [], MID_BOSS_MINUTES, lib, battles, now);
+}
+
+export async function beginAreaBoss(
+  boss: AreaBoss,
+  lib: Library,
+  battles: readonly BattleRecord[],
+  now: Date,
+): Promise<BattleRecord> {
+  return beginBoss('areaBoss', areaTargetId(boss.areaId), boss.questionIds, boss.minutes, lib, battles, now);
+}
+
+async function beginBoss(
+  kind: BattleKind,
+  targetId: string,
+  questionIds: readonly string[],
+  minutes: number,
+  lib: Library,
+  battles: readonly BattleRecord[],
+  now: Date,
+): Promise<BattleRecord> {
+  // 本番と同じ順（年度・問題番号）。自作の問題は後ろに ID 順
+  const ids = [...questionIds].sort((a, b) => orderOf(lib, a) - orderOf(lib, b) || a.localeCompare(b));
+  if (ids.length === 0) throw new Error('ボスの問題がない');
   const id = crypto.randomUUID();
-  const isRematch = battles.some((b) => b.targetId === groupId && b.finishedAt);
-  const battle = startBattle(id, 'midBoss', groupId, ids, now, MID_BOSS_MINUTES, isRematch);
+  const isRematch = battles.some((b) => b.targetId === targetId && b.finishedAt);
+  const battle = startBattle(id, kind, targetId, ids, now, minutes, isRematch);
   const orders: Record<string, string[]> = {};
   for (const qid of ids) {
     const q = lib.byId.get(qid);
