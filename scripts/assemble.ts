@@ -48,6 +48,8 @@ interface Raw {
 }
 interface Expl {
   lawBasisDate?: string;
+  /** ボス用なら midBoss など（省略時は practice） */
+  pool?: 'practice' | 'midBoss' | 'areaBoss' | 'finalBoss';
   /** 本人が PDF と照合した日。キーは設問番号 */
   checkedAt?: Record<string, string>;
   explanations: Record<
@@ -100,7 +102,7 @@ function main(): void {
         reference: e.reference,
         status: 'draft' as const,
       },
-      pool: 'practice' as const,
+      pool: ex.pool ?? ('practice' as const),
       source: {
         kind: 'past' as const,
         exam: raw.exam,

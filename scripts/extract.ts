@@ -4,6 +4,7 @@
  *
  * 使い方: npx tsx scripts/extract.ts <年度> <科目> <問題テキスト> <正解表PDF>
  * 例:     npx tsx scripts/extract.ts 5 gyoho 2023_eqq01.txt 2023_examsogo_correctan.pdf
+ * 一部だけ: --only=5-20,25 を付けると、その設問番号だけを出す（出力は r{年度}-{科目}-only.json）
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -12,7 +13,19 @@ import { readAnswerPdf } from './lib/answers';
 import { parseQuestions, SUBJECT_LABEL, type SubjectKey } from './lib/parse';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const [yearArg, subjectArg, qFile, aFile] = process.argv.slice(2);
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const [yearArg, subjectArg, qFile, aFile] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const only = onlyArg
+  ? new Set(
+      onlyArg
+        .slice('--only='.length)
+        .split(',')
+        .flatMap((r) => {
+          const [a, b] = r.split('-').map(Number) as [number, number | undefined];
+          return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
+        }),
+    )
+  : undefined;
 const year = Number(yearArg);
 const subject = subjectArg as SubjectKey;
 if (!year || !(subject in SUBJECT_LABEL) || !qFile || !aFile) {
@@ -20,7 +33,7 @@ if (!year || !(subject in SUBJECT_LABEL) || !qFile || !aFile) {
   process.exit(1);
 }
 const textDir = join(root, 'content/private/text');
-const questions = parseQuestions(readFileSync(join(textDir, qFile), 'utf8'));
+const questions = parseQuestions(readFileSync(join(textDir, qFile), 'utf8'), only && ((no) => only.has(no)));
 const answers = (await readAnswerPdf(new Uint8Array(readFileSync(join(root, 'content/private/pdf', aFile)))))[
   subject
 ];
@@ -51,14 +64,14 @@ const out = questions.map((q) => {
     status: !answer || answer.length === 0 ? 'needs_review' : 'active',
   };
 });
-const expectedNos = [...answers.keys()].sort((a, b) => a - b);
+const expectedNos = [...answers.keys()].filter((n) => !only || only.has(n)).sort((a, b) => a - b);
 const gotNos = out.map((q) => q.no);
 if (expectedNos.join() !== gotNos.join()) {
   problems.push(`設問番号が正解表と合わない（問題 ${gotNos.length} 問、正解表 ${expectedNos.length} 問）`);
 }
 
 mkdirSync(join(root, 'content/private/raw'), { recursive: true });
-const file = `r${year}-${subject}.json`;
+const file = `r${year}-${subject}${only ? '-only' : ''}.json`;
 writeFileSync(
   join(root, 'content/private/raw', file),
   JSON.stringify(

@@ -43,9 +43,11 @@
    - `npx tsx scripts/glyph-specimen.ts <PDF名>` で見本画像（`content/private/glyphs/`）を作り、**目で見て** `content/private/glyphmap.json` に書く。推測で書かない。
    - フォントの識別子（f13 など）は読み込み順で決まる。名前が同じでも符号の割り当てが違うフォントがあるので、名前では分けない。
    - 未解決の字が残ると extract:text は終了コード 1 になる。
-3. `npx tsx scripts/extract.ts <年度> <科目> <問題テキスト> <正解表PDF>` で設問と公式の正解を `content/private/raw/` に出す。正解表は文字の位置で列を決める。
+3. `npx tsx scripts/extract.ts <年度> <科目> <問題テキスト> <正解表PDF>` で設問と公式の正解を `content/private/raw/` に出す。正解表は文字の位置で列を決める。引数はファイル名だけ（パスでない）。
+   - 国内・海外は運賃や資料の大問が形の違う設問なので、`--only=1-20` のように番号を絞る（出力は `r{年度}-{科目}-only.json`）。
 4. 解説の下書きを `content/private/explanations/<name>.json` に書く（category も決める）。理由の書き出しは「正しい。」「誤り。」「該当する。」などで始める。
-5. `npx tsx scripts/assemble.ts <name>` で組み立てる。解説から読み取った正解が公式と違えば needs_review になる。
+5. `npx tsx scripts/assemble.ts <name>` で組み立てる。解説から読み取った正解が公式と違えば needs_review になる。ボス用は解説ファイルに `"pool": "midBoss"` などを書く。
+   - ボス用の問題は本人が戦う前に見ないので、確認は自動検査だけ（公式の正解、未解決の字がない、設問数と配点が正解表と一致）。読みの照合用ページにも、ボス用の問題にしか出ない語は載せない。
 6. `npm run validate` で検査し `content/private/dist/` に出す。`npx tsx scripts/review.ts <name>` で照合用ページを作る。
 
 業法のグループ分け:

@@ -89,7 +89,7 @@ const joinLines = (lines: string[]) =>
  * 「第N問」の指示文から、範囲ごとの形式と配点を読み、設問と選択肢 a〜d に分ける。
  * 業法の形式（選択肢が a〜d の記述）に対応。
  */
-export function parseQuestions(text: string): RawQuestion[] {
+export function parseQuestions(text: string, keep?: (no: number) => boolean): RawQuestion[] {
   const lines = text.split('\n').filter((l) => !isNoise(l));
   const start = lines.findIndex((l) => /^第\d+問\s/.test(l.trim()));
   if (start < 0) throw new Error('「第N問」が見つからない');
@@ -103,14 +103,21 @@ export function parseQuestions(text: string): RawQuestion[] {
 
   const flushHeader = () => {
     const h = joinLines(header);
+    const before = ranges.length;
+    // 「問 5.〜問 18.の各設問」「問 21.の設問」「問 17.と問 20.の各設問」（国内・海外の形）
     for (const m of h.matchAll(
-      /問\s*(\d+)\s*\.\s*〜\s*問\s*(\d+)\s*\.\s*の各設問について、該当するものをそれぞれの選択肢から(一つ|すべて)選/g,
+      /問\s*(\d+)\s*\.\s*(?:(〜|と)\s*問\s*(\d+)\s*\.\s*)?の(?:各)?設問について、該当するものを(?:それぞれの)?選択肢から(一つ|すべて)選/g,
     )) {
-      ranges.push({ from: Number(m[1]), to: Number(m[2]), format: m[3] === '一つ' ? 'single' : 'multi' });
+      const from = Number(m[1]);
+      const to = m[3] ? Number(m[3]) : from;
+      const format = m[4] === '一つ' ? 'single' : 'multi';
+      if (m[2] === 'と') ranges.push({ from, to: from, format }, { from: to, to, format });
+      else ranges.push({ from, to, format });
     }
     // 「配点 4点×25」: この大問の先頭から25問が各4点
     const p = /配点\s*(\d+)\s*点\s*×\s*(\d+)/.exec(h);
-    const first = Math.min(...ranges.filter((r) => r.from > (questions.at(-1)?.no ?? 0)).map((r) => r.from));
+    // この指示文で読んだ範囲の先頭（飛ばした設問があっても、前の大問の範囲を拾わない）
+    const first = Math.min(...ranges.slice(before).map((r) => r.from));
     if (p && Number.isFinite(first)) {
       points.push({ from: first, to: first + Number(p[2]) - 1, points: Number(p[1]) });
     }
@@ -119,6 +126,11 @@ export function parseQuestions(text: string): RawQuestion[] {
   const flushQuestion = () => {
     if (!cur) return;
     const no = cur.no;
+    // keep を渡したら、対象外の設問は読まずに飛ばす（国内・海外の運賃問題など、形の違う大問）
+    if (keep && !keep(no)) {
+      cur = null;
+      return;
+    }
     const range = ranges.find((r) => no >= r.from && no <= r.to);
     const pt = points.find((r) => no >= r.from && no <= r.to);
     if (!range) throw new Error(`問${no} の形式（一つ／すべて）が指示文にない`);
@@ -136,8 +148,9 @@ export function parseQuestions(text: string): RawQuestion[] {
 
   for (const line of lines.slice(start)) {
     const t = line.trim();
-    const sec = /^第(\d+)問\s+(.*)$/.exec(t);
-    const q = /^問\s*(\d+)\s*[.．]\s*(?![〜～])(.*)$/.exec(t);
+    const sec = /^第\s*(\d+)\s*問\s+(.*)$/.exec(t);
+    // 指示文の「問 3.〜」「問 3.の設問」「問 3.と問 5.」は設問の始まりではない
+    const q = /^問\s*(\d+)\s*[.．]\s*(?![〜～のと])(.*)$/.exec(t);
     const c = /^([a-d])\s*[.．]\s*(.*)$/.exec(t);
     if (sec) {
       flushQuestion();
@@ -148,7 +161,12 @@ export function parseQuestions(text: string): RawQuestion[] {
       flushQuestion();
       cur = { no: Number(q[1]), prompt: [q[2] ?? ''], choices: [] };
     } else if (c && cur) {
-      cur.choices.push({ id: c[1] ?? '', lines: [c[2] ?? ''] });
+      // 「a. 甲 b. 乙 c. 丙 d. 丁」のように1行に並ぶ選択肢は分ける
+      for (const part of t.split(/\s+(?=[b-d]\s*[.．]\s)/)) {
+        const m = /^([a-d])\s*[.．]\s*(.*)$/.exec(part);
+        if (m) cur.choices.push({ id: m[1] ?? '', lines: [m[2] ?? ''] });
+        else cur.choices.at(-1)?.lines.push(part);
+      }
     } else if (cur) {
       const last = cur.choices.at(-1);
       if (last) last.lines.push(t);

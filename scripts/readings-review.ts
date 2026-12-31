@@ -2,6 +2,7 @@
  * 読み仮名を本人が確認するページを content/private/review/readings-<台帳名>.html に作る（§6-9）。Git の対象外。
  * 使い方: npx tsx scripts/readings-review.ts <台帳.json> <問題集.json>...
  * 例文はボス用でない問題からだけ取る（ボス用の問題文を見せない）。
+ * ボス用の問題にしか出ない語は、語そのものが手がかりになるので載せない（件数だけ出す）。
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -21,8 +22,14 @@ const texts: { id: string; text: string }[] = [];
 for (const p of bankArgs) {
   const bank = JSON.parse(readFileSync(p, 'utf8')) as QuestionBank;
   const practice = new Set(bank.questions.filter((q) => q.pool === 'practice').map((q) => q.id));
+  // 資料（contexts）は、ボス用の問題が使うものなら例文にしない
+  const bossContexts = new Set(
+    bank.questions.filter((q) => q.pool !== 'practice' && q.contextId).map((q) => q.contextId),
+  );
   for (const t of bankTexts(bank))
     if (t.questionId && practice.has(t.questionId)) texts.push({ id: t.questionId, text: t.text });
+  for (const c of bank.contexts)
+    if (!bossContexts.has(c.id)) texts.push({ id: c.id, text: `${c.title}\n${c.body}` });
 }
 function example(word: string): string {
   for (const t of texts) {
@@ -35,7 +42,9 @@ function example(word: string): string {
   return '<small>（例文なし）</small>';
 }
 
-const entries = Object.entries(store.words).filter(([, r]) => !r.checkedAt);
+const unchecked = Object.entries(store.words).filter(([, r]) => !r.checkedAt);
+const entries = unchecked.filter(([w]) => texts.some((t) => t.text.includes(w)));
+const bossOnly = unchecked.length - entries.length;
 const groups: [string, string, [string, StoredReading][]][] = [
   ['split', '読みが割れた語（文によって読みが違うかもしれない）', entries.filter(([, r]) => r.alt?.length)],
   [
@@ -111,4 +120,6 @@ count();
 mkdirSync(join(root, 'content/private/review'), { recursive: true });
 const out = join(root, 'content/private/review', `readings-${name}.html`);
 writeFileSync(out, html);
-console.log(`${out.replace(root + '/', '')} を作成（未確認 ${entries.length} 語）`);
+console.log(
+  `${out.replace(root + '/', '')} を作成（未確認 ${entries.length} 語${bossOnly ? `、ボス用の問題にしか出ない ${bossOnly} 語は載せない` : ''}）`,
+);

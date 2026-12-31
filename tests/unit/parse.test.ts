@@ -53,6 +53,54 @@ describe('parseQuestions', () => {
   });
 });
 
+// 国内・海外の形（架空）: 1問だけの指示文、「と」で並べた指示文、選択肢が1行に並ぶ設問、「第 2問」の空白
+const paper2 = `=== page 1 ===
+第1問 以下の問 1.の設問について、該当するものを選択肢から一つ選び、解答用紙にマークしなさい。
+（配点 3点×1）
+問1. 架空の空欄の設問はどれか。
+a. 甲 b. 乙 c. 丙 d. 丁
+第 2問 以下の問 2.と問 4.の各設問について、該当するものをそれぞれの選択肢からすべて選び、
+問 3.の設問について、該当するものを選択肢から一つ選び、解答用紙にマークしなさい。
+（配点 2点×3）
+問2. 架空の組合せをすべて選びなさい。
+a. 甲 − 乙
+b. 丙 − 丁
+c. 戊 − 己
+問3. 架空の設問はどれか。
+a. 甲 b. 乙 c. 丙 d. 丁
+問4. 架空の設問をすべて選びなさい。
+a. A
+b. B
+c. C
+d. D
+`;
+
+describe('parseQuestions（国内・海外の形）', () => {
+  it('指示文の形を読み分け、1行に並ぶ選択肢を分ける', () => {
+    const qs = parseQuestions(paper2);
+    expect(qs.map((q) => [q.no, q.section, q.format, q.points])).toEqual([
+      [1, 1, 'single', 3],
+      [2, 2, 'multi', 2],
+      [3, 2, 'single', 2],
+      [4, 2, 'multi', 2],
+    ]);
+    expect(qs[0]?.choices).toEqual([
+      { id: 'a', text: '甲' },
+      { id: 'b', text: '乙' },
+      { id: 'c', text: '丙' },
+      { id: 'd', text: '丁' },
+    ]);
+    expect(qs[1]?.choices.map((c) => c.id)).toEqual(['a', 'b', 'c']);
+  });
+  it('keep で指定した設問だけを読む（前の大問の配点を拾わない）', () => {
+    const qs = parseQuestions(paper2, (no) => no >= 3);
+    expect(qs.map((q) => [q.no, q.points])).toEqual([
+      [3, 2],
+      [4, 2],
+    ]);
+  });
+});
+
 describe('answerTableFromTokens', () => {
   // 5 列（業法・約款・国内・海外前半・海外後半）。業法は 2 問で終わる
   const tok = (x: number, y: number, s: string) => ({ x, y, s });
