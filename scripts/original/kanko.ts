@@ -46,6 +46,28 @@ export const PREFS = new Set(
   ),
 );
 
+/**
+ * 日本語名を、よく使われる表記にする（本人の指示、2027-01-01）。Wikidata の記事名が正式名や歴史的な表記のもの。
+ * 正式名と通称の両方が使われるものは、過去問と同じ「正式名（通称）」の形にする。キーは Wikidata の ID
+ */
+export const COMMON_NAMES: Record<string, string> = {
+  Q270983: '鹿苑寺（金閣寺）',
+  Q257473: '慈照寺（銀閣寺）',
+  Q321242: '大阪城',
+  Q672056: '高徳院（鎌倉大仏）',
+  Q875301: '宮島',
+  Q700448: '賀茂別雷神社（上賀茂神社）',
+  Q701620: '賀茂御祖神社（下鴨神社）',
+  Q1516753: '西芳寺（苔寺）',
+  Q211585: '平城宮跡',
+  Q144845: '大宰府政庁跡',
+  Q1756307: '園城寺（三井寺）',
+  Q11548410: '水城跡',
+  Q1377689: '岡山後楽園',
+};
+/** 名所でないもの（日本遺産の物語の項目など）。キーは Wikidata の ID */
+export const NOT_PLACES = new Set(['Q41927' /* 沖縄料理 */]);
+
 type B = Record<string, { value: string } | undefined>;
 const qid = (u: string) => u.replace('http://www.wikidata.org/entity/', '');
 /** ja.wikipedia の記事名の「 (広島市)」のような曖昧さ回避を外す */
@@ -71,8 +93,9 @@ export function build(): KankoBase {
   for (const [q, kind] of designations) {
     for (const b of (wd[q] as { results: { bindings: B[] } }).results.bindings) {
       const id = qid(b.i?.value as string);
+      if (NOT_PLACES.has(id)) continue;
       if (kind === '国宝' && !buildings.has(id)) continue; // 美術工芸品
-      const ja = clean(b.jawiki?.value ?? (b.label?.value as string));
+      const ja = COMMON_NAMES[id] ?? clean(b.jawiki?.value ?? (b.label?.value as string));
       const pref = b.prefLabel?.value as string;
       if (!PREFS.has(pref)) continue; // 東京府など、今の都道府県でないもの
       const p = fromWd.get(id) ?? {
