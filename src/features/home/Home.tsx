@@ -11,6 +11,7 @@ import { bossName, type Xp } from '../../domain/rewards';
 import type { LessonSession } from '../../domain/session';
 import type { ReviewState } from '../../domain/srs';
 import type { Library, LessonSize } from '../data';
+import { Airport, BrandMark, Plane, Stamp } from '../icons';
 
 interface Props {
   lib: Library;
@@ -70,9 +71,9 @@ export function Home({
   return (
     <main className="app home">
       <header className="home-head">
-        <div>
-          <h1>過去問クエスト</h1>
-          <p className="meta">試験まで {daysLeft} 日</p>
+        <div className="brand">
+          <BrandMark />
+          <h1>タビパス</h1>
         </div>
         <div className="head-actions">
           <button type="button" className="btn ghost" onClick={onRecords}>
@@ -84,12 +85,17 @@ export function Home({
         </div>
       </header>
 
+      <p className="countdown">
+        <Plane size={16} angle={-20} />
+        出発（試験）まで <b>{daysLeft}</b> 日
+      </p>
+
       <ul className="stats" aria-label="今日の記録">
         <li>
           <b>Lv {xp.level}</b>
           <small>今日 +{xp.today} XP</small>
         </li>
-        <li>
+        <li className="streak">
           <b>{streak.current}</b> 日連続
           <small>最長 {streak.best} 日</small>
         </li>
@@ -114,23 +120,28 @@ export function Home({
 
       <div className="continue">
         {openBattle ? (
-          <button type="button" className="btn primary big" onClick={onResumeBattle}>
-            {openBattle.kind === 'areaBoss' ? '大ボス' : '中ボス'}戦の続き
-            <small>{bossName(openBattle.kind, openBattle.targetId)}</small>
-          </button>
+          <Ticket
+            label="搭乗中"
+            title={`${openBattle.kind === 'areaBoss' ? '大ボス' : '中ボス'}戦の続き`}
+            sub={bossName(openBattle.kind, openBattle.targetId)}
+            action="再開"
+            onClick={onResumeBattle}
+          />
         ) : resumable ? (
-          <button type="button" className="btn primary big" onClick={onResume}>
-            続きから（{resumable.done.length}/{resumable.questionIds.length}）
-          </button>
+          <Ticket
+            label="搭乗中"
+            title={`続きから（${resumable.done.length}/${resumable.questionIds.length}）`}
+            action="再開"
+            onClick={onResume}
+          />
         ) : plan && plan.questionIds.length > 0 ? (
-          <button type="button" className="btn primary big" onClick={() => onStart(plan)}>
-            続ける
-            <small>
-              {plan.kind === 'review'
-                ? `復習 ${plan.questionIds.length} 問`
-                : `${CATEGORY_LABELS[plan.groupId]} ${plan.questionIds.length} 問`}
-            </small>
-          </button>
+          <Ticket
+            label="次のフライト"
+            title={plan.kind === 'review' ? '復習' : CATEGORY_LABELS[plan.groupId]}
+            sub={`${plan.questionIds.length} 問`}
+            action="続ける"
+            onClick={() => onStart(plan)}
+          />
         ) : (
           <p>出せる問題がありません。</p>
         )}
@@ -170,6 +181,11 @@ export function Home({
                             }
                           >
                             {c.index + 1}
+                            {c.crowns > 0 && (
+                              <span className="dot-stamp">
+                                <Stamp size={26} />
+                              </span>
+                            )}
                           </button>
                           <span className="crowns" aria-hidden="true">
                             {crownText(c.crowns)}
@@ -184,8 +200,14 @@ export function Home({
                         disabled={busy || g.boss.questionCount === 0}
                         onClick={() => onBoss(g.groupId)}
                       >
+                        <Airport />
                         <span className="boss-title">中ボス</span>
                         <small>{bossLabel(g)}</small>
+                        {g.boss.status.kind === 'won' && (
+                          <span className="dot-stamp">
+                            <Stamp size={32} />
+                          </span>
+                        )}
                       </button>
                     </li>
                   </ol>
@@ -199,9 +221,15 @@ export function Home({
                     disabled={busy || ab.questionIds.length === 0}
                     onClick={() => onBoss(areaTargetId(ab.areaId))}
                   >
+                    <Airport size={22} />
                     <span className="boss-title">大ボス</span>
                     <span>{ab.name}</span>
                     <small>{areaBossLabel(ab)}</small>
+                    {ab.status.kind === 'won' && (
+                      <span className="dot-stamp">
+                        <Stamp size={44} text="合" />
+                      </span>
+                    )}
                   </button>
                 </div>
               )}
@@ -210,6 +238,23 @@ export function Home({
         })}
       </nav>
     </main>
+  );
+}
+
+/** 続けるボタン: 搭乗券の形。左に行き先、右の半券に動作 */
+function Ticket(props: { label: string; title: string; sub?: string; action: string; onClick: () => void }) {
+  return (
+    <button type="button" className="ticket" onClick={props.onClick}>
+      <span className="ticket-main">
+        <small>{props.label}</small>
+        <b>{props.title}</b>
+        {props.sub && <small>{props.sub}</small>}
+      </span>
+      <span className="ticket-stub">
+        <Plane size={24} angle={-20} />
+        {props.action}
+      </span>
+    </button>
   );
 }
 

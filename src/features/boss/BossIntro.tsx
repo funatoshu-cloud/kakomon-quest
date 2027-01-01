@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Airport } from '../icons';
 import { hpOf, type BattleRecord } from '../../domain/battle';
 import type { LessonPlan } from '../../domain/lesson';
 import type { Library } from '../data';
@@ -35,7 +36,10 @@ export function BossIntro({ view, lib, battles, onBack, onFight, onTrain, onResu
   return (
     <main className="app boss-intro">
       <header className="home-head">
-        <h1>{view.title}</h1>
+        <h1 className="boss-title-line">
+          <Airport size={24} />
+          {view.title}
+        </h1>
         <button type="button" className="btn ghost" onClick={onBack}>
           戻る
         </button>

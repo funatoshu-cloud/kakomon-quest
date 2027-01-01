@@ -27,7 +27,11 @@ export async function importBank(bank: QuestionBank, d: AppDB = db): Promise<Imp
   });
   if (bank.focus) {
     const all = await getMeta<Record<string, StoredFocus>>(FOCUS_KEY, {}, d);
-    await setMeta(FOCUS_KEY, { ...all, [bank.focus.id]: { keys: bank.focus.keys, next: bank.focus.next } }, d);
+    await setMeta(
+      FOCUS_KEY,
+      { ...all, [bank.focus.id]: { keys: bank.focus.keys, next: bank.focus.next } },
+      d,
+    );
   }
   return {
     ok: true,

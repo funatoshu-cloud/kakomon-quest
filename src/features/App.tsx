@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Stamp } from './icons';
 import { useEffect, useState } from 'react';
 import { EXAM_DAY } from '../config/exam';
 import { db } from '../db/db';
@@ -125,6 +126,9 @@ export function App() {
       const back = screen.back;
       return (
         <main className="app done">
+          <div className="done-stamp">
+            <Stamp size={120} label="到着" />
+          </div>
           <h1>レッスン完了</h1>
           <p>
             {screen.session.questionIds.length} 問 ・ 間違い {screen.session.wrongCount} 回

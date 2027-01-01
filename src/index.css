@@ -3,34 +3,45 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
-  --bg: #fbfaf7;
-  --fg: #1d1d1f;
-  --muted: #6b6b70;
+  /* タビパス: 紺の搭乗券。赤は判子と連続記録だけ。正解は緑、不正解は橙 */
+  --bg: #f6f4ee;
+  --fg: #1b1f2a;
+  --muted: #5f6675;
   --card: #ffffff;
-  --line: #d9d6cf;
-  --accent: #1f6f5c;
+  --line: #e3dfd5;
+  --accent: #1e3a8a;
   --accent-fg: #ffffff;
-  --ok: #1e7a3c;
-  --ok-bg: #e5f4e9;
-  --ng: #b3261e;
-  --ng-bg: #fbe9e7;
-  --sel: #e3efeb;
+  --accent-soft: #bfcbea;
+  --ok: #15803d;
+  --ok-bg: #e7f4ec;
+  --ng: #c2410c;
+  --ng-bg: #fdeee4;
+  --sel: #e4e9f5;
+  --stamp: #dc2626;
+  --stamp-paper: #ffffff;
+  --route: #b9c3dd;
+  --gold: #b7791f;
   --safe-b: env(safe-area-inset-bottom);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141416;
-    --fg: #ececef;
-    --muted: #a0a0a8;
-    --card: #1e1e22;
-    --line: #3a3a40;
-    --accent: #4fb39a;
-    --accent-fg: #0c1d18;
-    --ok: #6fd08f;
-    --ok-bg: #173523;
-    --ng: #ff8a80;
-    --ng-bg: #3d1b19;
-    --sel: #1f3530;
+    --bg: #0b1324;
+    --fg: #e8ecf5;
+    --muted: #9aa4b8;
+    --card: #131d33;
+    --line: #2a3654;
+    --accent: #9db2f0;
+    --accent-fg: #0b1324;
+    --accent-soft: #3a4d86;
+    --ok: #5ed08a;
+    --ok-bg: #12301f;
+    --ng: #fb923c;
+    --ng-bg: #3a2214;
+    --sel: #1c2a4d;
+    --stamp: #f87171;
+    --stamp-paper: #1a2440;
+    --route: #34436a;
+    --gold: #e0b252;
   }
 }
 * {
@@ -82,7 +93,10 @@ h3 {
   color: var(--accent-fg);
 }
 .btn.primary:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.99);
 }
 .btn.ghost {
   background: transparent;
@@ -125,6 +139,106 @@ h3 {
 }
 
 /* ホーム */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-mark {
+  border-radius: 7px;
+  display: block;
+}
+.brand h1 {
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: var(--sel);
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+.countdown .plane {
+  color: var(--accent);
+}
+.countdown b {
+  font-size: 1rem;
+}
+.ticket {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+  /* 半券の切り欠き */
+  -webkit-mask:
+    radial-gradient(circle 9px at calc(100% - 92px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at calc(100% - 92px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 9px at calc(100% - 92px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at calc(100% - 92px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticket:active {
+  transform: scale(0.99);
+}
+.ticket-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 16px;
+  line-height: 1.35;
+}
+.ticket-main small {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+.ticket-main b {
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.ticket-stub {
+  flex: none;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-left: 2px dashed color-mix(in srgb, var(--accent-fg) 40%, transparent);
+  font-weight: 700;
+}
+.ico {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+.stamp-paper {
+  fill: var(--stamp-paper);
+}
+.stamp-ink {
+  stroke: var(--stamp);
+}
+.stamp-text {
+  fill: var(--stamp);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
 .home-head {
   display: flex;
   justify-content: space-between;
@@ -158,7 +272,7 @@ h3 {
   left: 26px;
   top: 8px;
   bottom: 8px;
-  border-left: 3px dotted var(--line);
+  border-left: 3px dotted var(--route);
 }
 .path li {
   position: relative;
@@ -215,15 +329,36 @@ h3 {
 }
 .progress {
   flex: 1;
-  height: 14px;
-  border-radius: 7px;
-  background: var(--line);
-  overflow: hidden;
+  height: 24px;
+  position: relative;
+  margin: 0 14px 0 10px;
+}
+.progress::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: -1.5px;
+  border-top: 3px dashed var(--route);
 }
 .progress .bar {
-  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
   background: var(--accent);
   transition: width 0.3s;
+}
+.progress-plane {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  line-height: 0;
+  transition: left 0.3s;
 }
 .retry-note {
   color: var(--ng);
@@ -257,7 +392,7 @@ h3 {
   width: 100%;
   min-height: 52px;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
   text-align: left;
   padding: 12px 14px;
@@ -287,7 +422,30 @@ h3 {
 }
 .choice .box {
   flex: none;
-  width: 1.4em;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid var(--route);
+  background: var(--card);
+  color: var(--accent-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.choice .box.round {
+  border-radius: 50%;
+}
+.choice .box.square {
+  border-radius: 6px;
+}
+.choice.on .box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.choice.on .box.round {
+  box-shadow: inset 0 0 0 4px var(--card);
 }
 .choice .mark {
   margin-left: auto;
@@ -311,6 +469,9 @@ h3 {
   max-width: 568px;
   display: block;
   margin: 0 auto;
+}
+.footer-bar .btn + .btn {
+  margin-top: 8px;
   min-height: 52px;
   font-size: 1.05rem;
 }
@@ -465,6 +626,25 @@ summary {
   width: 22px;
   height: 22px;
 }
+.done {
+  text-align: center;
+}
+.done-stamp {
+  margin: 48px auto 8px;
+  width: 120px;
+  line-height: 0;
+  animation: stamp-in 0.35s ease-out both;
+}
+@keyframes stamp-in {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
 .lesson.with-sheet {
   padding-bottom: 70dvh;
 }
@@ -579,11 +759,15 @@ td {
 .stats li.met {
   border-color: var(--accent);
 }
+.stats li.streak b {
+  color: var(--stamp);
+}
 .area h2 {
   font-size: 1.05rem;
-  margin: 20px 0 4px;
+  margin: 24px 0 4px;
   padding-bottom: 4px;
   border-bottom: 2px solid var(--line);
+  color: var(--accent);
 }
 .stage h3 {
   font-size: 0.95rem;
@@ -606,10 +790,8 @@ td {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 4px;
-  margin-left: -2px;
-  background: var(--line);
-  border-radius: 2px;
+  margin-left: -1.5px;
+  border-left: 3px dashed var(--route);
 }
 .road li {
   position: relative;
@@ -632,30 +814,37 @@ td {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  border: 3px solid var(--line);
+  border: 3px solid var(--route);
   background: var(--card);
-  color: var(--fg);
+  color: var(--accent);
+  font: inherit;
   font-size: 1.1rem;
   font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
 }
-.dot.crowns-1 {
-  border-color: var(--accent);
-}
+.dot.crowns-1,
 .dot.crowns-2,
 .dot.crowns-3 {
   border-color: var(--accent);
-  background: var(--sel);
-}
-.dot:disabled {
-  opacity: 0.55;
 }
 .road li.here .dot {
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 0 0 6px var(--sel);
+}
+.dot-stamp {
+  position: absolute;
+  right: -12px;
+  bottom: -8px;
+  line-height: 0;
+  pointer-events: none;
 }
 .road .crowns {
   min-height: 1em;
   font-size: 0.8rem;
-  color: #b8860b;
+  color: var(--gold);
   line-height: 1.1;
 }
 .dot.boss {
@@ -674,14 +863,33 @@ td {
   font-weight: 500;
   color: var(--muted);
 }
+.dot.boss {
+  border-radius: 24px;
+  color: var(--fg);
+}
+.dot.boss .airport {
+  color: var(--accent);
+}
 .dot.boss.won {
-  border-color: #b8860b;
+  border-color: var(--accent);
 }
 .dot.boss.lost {
   border-color: var(--ng);
 }
 
 /* Phase 3: ボス戦 */
+.boss-title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.boss-title-line .airport {
+  color: var(--accent);
+}
+.battle-result .done-stamp {
+  margin-top: 16px;
+}
 .boss-rule {
   font-weight: 600;
 }
@@ -756,7 +964,7 @@ td {
 }
 .qcell.marked span {
   margin-left: 2px;
-  color: #b8860b;
+  color: var(--gold);
 }
 .qcell.cur {
   outline: 3px solid var(--accent);

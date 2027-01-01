@@ -11,14 +11,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: '過去問クエスト',
-        short_name: '過去問クエスト',
+        name: 'タビパス',
+        short_name: 'タビパス',
         description: '総合旅行業務取扱管理者の過去問練習',
         lang: 'ja',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#fbfaf7',
-        theme_color: '#1f6f5c',
+        background_color: '#f6f4ee',
+        theme_color: '#1e3a8a',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

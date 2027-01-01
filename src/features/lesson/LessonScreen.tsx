@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Plane } from '../icons';
 import { lawBasisText } from '../../domain/lawBasis';
 import { commitStep, metaOf, reportQuestion, saveSession } from '../../db/repo';
 import { grade } from '../../domain/scoring';
@@ -107,6 +108,9 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
           aria-label="レッスンの進捗"
         >
           <div className="bar" style={{ width: `${pct}%` }} />
+          <span className="progress-plane" style={{ left: `${pct}%` }}>
+            <Plane size={22} />
+          </span>
         </div>
       </header>
 
@@ -151,8 +155,8 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
                 onClick={() => toggle(id)}
                 disabled={!!session.pending}
               >
-                <span className="box" aria-hidden="true">
-                  {q.format === 'multi' ? (on ? '☑' : '☐') : on ? '◉' : '○'}
+                <span className={`box ${q.format === 'multi' ? 'square' : 'round'}`} aria-hidden="true">
+                  {on && (q.format === 'multi' ? '✓' : '')}
                 </span>
                 <span>
                   <Yomi text={text(id)} />
