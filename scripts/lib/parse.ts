@@ -91,7 +91,8 @@ const joinLines = (lines: string[]) =>
  */
 export function parseQuestions(text: string, keep?: (no: number) => boolean): RawQuestion[] {
   const lines = text.split('\n').filter((l) => !isNoise(l));
-  const start = lines.findIndex((l) => /^第\d+問\s/.test(l.trim()));
+  // 令和7年度は「第 1 問」と数字の前後に空白があり、見出しだけの行もある
+  const start = lines.findIndex((l) => /^第\s*\d+\s*問(\s|$)/.test(l.trim()));
   if (start < 0) throw new Error('「第N問」が見つからない');
 
   /** trueFalse: 約款の正誤形式（正しいものは a、誤っているものは b）。選択肢は印刷されていない */
@@ -105,9 +106,9 @@ export function parseQuestions(text: string, keep?: (no: number) => boolean): Ra
   const flushHeader = () => {
     const h = joinLines(header);
     const before = ranges.length;
-    // 「問 5.〜問 18.の各設問」「問 21.の設問」「問 17.と問 20.の各設問」（国内・海外の形）
+    // 「問 5.〜問 18.の各設問」（令和7年度は「～」）「問 21.の設問」「問 17.と問 20.の各設問」（国内・海外の形）
     for (const m of h.matchAll(
-      /問\s*(\d+)\s*[.．]\s*(?:(〜|から|と)\s*問\s*(\d+)\s*[.．]\s*)?の(?:各)?設問について、該当するものを(?:それぞれの)?選択肢から(一つ|すべて)選/g,
+      /問\s*(\d+)\s*[.．]\s*(?:(〜|～|から|と)\s*問\s*(\d+)\s*[.．]\s*)?の(?:各)?設問について、該当するものを(?:それぞれの)?選択肢から(一つ|すべて)選/g,
     )) {
       const from = Number(m[1]);
       const to = m[3] ? Number(m[3]) : from;
@@ -117,7 +118,7 @@ export function parseQuestions(text: string, keep?: (no: number) => boolean): Ra
     }
     // 「問 21.〜問 25.について、その内容が正しいものには a. を、誤っているものには b. を選び」
     for (const m of h.matchAll(
-      /問\s*(\d+)\s*[.．]\s*(?:〜\s*問\s*(\d+)\s*[.．]\s*)?について、その内容が正しい(?:もの|場合)には\s*a\s*[.．]\s*を、誤っている(?:もの|場合)には\s*b\s*[.．]\s*を選/g,
+      /問\s*(\d+)\s*[.．]\s*(?:[〜～]\s*問\s*(\d+)\s*[.．]\s*)?について、その内容が正しい(?:もの|場合)には\s*a\s*[.．]\s*を、誤っている(?:もの|場合)には\s*b\s*[.．]\s*を選/g,
     )) {
       const from = Number(m[1]);
       ranges.push({ from, to: m[2] ? Number(m[2]) : from, format: 'single', trueFalse: true });
@@ -164,7 +165,7 @@ export function parseQuestions(text: string, keep?: (no: number) => boolean): Ra
   for (const line of lines.slice(start)) {
     const t = line.trim();
     // 数字の字が抜けた「第 問」は、前の大問の次とする
-    const sec = /^第\s*(\d*)\s*問\s+(.*)$/.exec(t);
+    const sec = /^第\s*(\d*)\s*問(?:\s+(.*))?$/.exec(t);
     // 指示文の「問 3.〜」「問 3.の設問」「問 3.と問 5.」は設問の始まりではない
     const q = /^問\s*(\d+)\s*[.．]\s*(?![〜～のと])(.*)$/.exec(t);
     const c = /^([a-d])\s*[.．]\s*(.*)$/.exec(t);

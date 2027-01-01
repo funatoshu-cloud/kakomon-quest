@@ -55,7 +55,8 @@
    - 約款の正誤形式（問21〜30）は、選択肢 a. 正しい / b. 誤り を作る。
 4. 解説の下書きを `content/private/explanations/<name>.json` に書く（category も決める）。理由の書き出しは「正しい。」「誤り。」「該当する。」などで始める。
 5. `npx tsx scripts/assemble.ts <name>` で組み立てる。解説から読み取った正解が公式と違えば needs_review になる。ボス用は解説ファイルに `"pool": "midBoss"` などを書く。
-   - ボス用の問題は本人が戦う前に見ないので、確認は自動検査だけ（公式の正解、未解決の字がない、設問数と配点が正解表と一致）。読みの照合用ページにも、ボス用の問題にしか出ない語は載せない。
+   - ボス用の問題は本人が戦う前に見ないので、確認は自動検査だけ（公式の正解、未解決の字がない、設問数と配点が正解表と一致）。
+   - 科目の大ボス（令和7年度、決定17）: `npx tsx scripts/extract.ts 7 <科目> <テキスト> 2025_examsogo_correctan.pdf --out=r7-<科目>-all` → `npx tsx scripts/boss-past.ts`（解説は公式の正解だけ、キーワードでグループ、出せない問題は `outdated`）→ `npx tsx scripts/assemble.ts r7-<科目>-all`。令和7・8年度の問題文、選択肢、正解をコマンドの出力に出さない（件数と問題番号だけ）。読みの照合用ページにも、ボス用の問題にしか出ない語は載せない。
 6. `npm run validate` で検査し `content/private/dist/` に出す。`npx tsx scripts/review.ts <name>` で照合用ページを作る。
 
 業法のグループ分け:

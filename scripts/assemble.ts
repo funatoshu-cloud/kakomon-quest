@@ -51,6 +51,8 @@ interface Expl {
   lawBasisDate?: string;
   /** ボス用なら midBoss など（省略時は practice） */
   pool?: 'practice' | 'midBoss' | 'areaBoss' | 'finalBoss';
+  /** 大ボス（pool: areaBoss）のエリア ID */
+  bossTarget?: string;
   /** 本人が PDF と照合した日。キーは設問番号 */
   checkedAt?: Record<string, string>;
   explanations: Record<
@@ -65,6 +67,8 @@ interface Expl {
       pool?: 'practice' | 'midBoss' | 'areaBoss' | 'finalBoss';
       /** 出題を止める理由（needs_review にする）。現在の規則で確かめていない JR・国内航空など（PLAN §15 決定15） */
       hold?: string;
+      /** 出題しない理由（outdated にする）。大ボスで、文字だけでは出せない・確かめられない問題など（PLAN §15 決定14・17） */
+      outdated?: string;
     }
   >;
 }
@@ -79,51 +83,57 @@ function main(): void {
   ) as Expl;
 
   const notes: string[] = [];
-  const questions = raw.questions.map((q) => {
-    const e = ex.explanations[q.id];
-    if (!e) throw new Error(`${q.id}: 解説がない`);
-    let status = q.status;
-    const implied = impliedAnswer(q.prompt, e.perOption);
-    const official = [...q.answer].sort();
-    if (implied === null) {
-      status = 'needs_review';
-      notes.push(`${q.id}: 理由の書き出しから正誤を読み取れない → needs_review`);
-    } else if (implied.join() !== official.join()) {
-      status = 'needs_review';
-      notes.push(`${q.id}: 解説が公式の正解と食い違う → needs_review`);
-    }
-    if (e.hold) status = 'needs_review';
-    return {
-      id: q.id,
-      format: q.format,
-      category: e.category,
-      prompt: q.prompt,
-      choices: q.choices,
-      answer: q.answer,
-      points: q.points,
-      explanation: {
-        keyPoint: e.keyPoint,
-        perOption: e.perOption,
-        ...(e.steps ? { steps: e.steps } : {}),
-        reference: e.reference,
-        status: 'draft' as const,
-      },
-      pool: e.pool ?? ex.pool ?? ('practice' as const),
-      source: {
-        kind: 'past' as const,
-        exam: raw.exam,
-        year: raw.year,
-        questionNo: q.no,
-        url: 'https://www.jata-net.or.jp/seminar/',
-        method: 'paper' as const,
-        ...(raw.retrievedAt ? { retrievedAt: raw.retrievedAt } : {}),
-        ...(ex.checkedAt?.[String(q.no)] ? { checkedAt: ex.checkedAt[String(q.no)] } : {}),
-      },
-      status,
-      ...(ex.lawBasisDate ? { lawBasisDate: ex.lawBasisDate } : {}),
-      shuffleable: true,
-    };
-  });
+  // outdated で選択肢も取れない問題（図の中に選択肢があるなど）は、問題集に入れない
+  const dropped = raw.questions.filter((q) => ex.explanations[q.id]?.outdated && q.choices.length < 2);
+  const questions = raw.questions
+    .filter((q) => !dropped.includes(q))
+    .map((q) => {
+      const e = ex.explanations[q.id];
+      if (!e) throw new Error(`${q.id}: 解説がない`);
+      let status = q.status;
+      const implied = impliedAnswer(q.prompt, e.perOption);
+      const official = [...q.answer].sort();
+      if (implied === null) {
+        status = 'needs_review';
+        notes.push(`${q.id}: 理由の書き出しから正誤を読み取れない → needs_review`);
+      } else if (implied.join() !== official.join()) {
+        status = 'needs_review';
+        notes.push(`${q.id}: 解説が公式の正解と食い違う → needs_review`);
+      }
+      if (e.hold) status = 'needs_review';
+      if (e.outdated) status = 'outdated';
+      return {
+        id: q.id,
+        format: q.format,
+        category: e.category,
+        prompt: q.prompt,
+        choices: q.choices,
+        answer: q.answer,
+        points: q.points,
+        explanation: {
+          keyPoint: e.keyPoint,
+          perOption: e.perOption,
+          ...(e.steps ? { steps: e.steps } : {}),
+          reference: e.reference,
+          status: 'draft' as const,
+        },
+        pool: e.pool ?? ex.pool ?? ('practice' as const),
+        ...(ex.bossTarget ? { bossTarget: ex.bossTarget } : {}),
+        source: {
+          kind: 'past' as const,
+          exam: raw.exam,
+          year: raw.year,
+          questionNo: q.no,
+          url: 'https://www.jata-net.or.jp/seminar/',
+          method: 'paper' as const,
+          ...(raw.retrievedAt ? { retrievedAt: raw.retrievedAt } : {}),
+          ...(ex.checkedAt?.[String(q.no)] ? { checkedAt: ex.checkedAt[String(q.no)] } : {}),
+        },
+        status,
+        ...(ex.lawBasisDate ? { lawBasisDate: ex.lawBasisDate } : {}),
+        shuffleable: true,
+      };
+    });
   mkdirSync(join(root, 'content/private/questions'), { recursive: true });
   writeFileSync(
     join(root, 'content/private/questions', `${name}.json`),
@@ -131,10 +141,13 @@ function main(): void {
   );
   const review = questions.filter((q) => q.status === 'needs_review').length;
   const held = Object.values(ex.explanations).filter((e) => e.hold).length;
+  const outdated = questions.filter((q) => q.status === 'outdated').length;
   console.log(
-    `${name}: ${questions.length} 問を組み立て（needs_review ${review}${held ? `、うち保留 ${held}` : ''}）`,
+    `${name}: ${questions.length} 問を組み立て（needs_review ${review}${held ? `、うち保留 ${held}` : ''}${outdated ? `、outdated ${outdated}` : ''}）`,
   );
-  for (const n of notes) console.log(`  ${n}`);
+  if (dropped.length)
+    console.log(`  選択肢が取れない outdated の問題は入れない: 問${dropped.map((q) => q.no).join('・')}`);
+  for (const n of notes) if (!dropped.some((q) => n.startsWith(`${q.id}:`))) console.log(`  ${n}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
