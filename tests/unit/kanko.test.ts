@@ -8,14 +8,19 @@ import { matchWeak, parseWeak } from '../../scripts/original/kanko-questions';
 const read = <T>(p: string) =>
   JSON.parse(readFileSync(new URL(`../../content/original/${p}`, import.meta.url), 'utf8')) as T;
 
-describe('観光資源の最初の10問（content/original/kanko-first10.json）', () => {
-  const bank = questionBankSchema.parse(read('kanko-first10.json'));
+const BANKS: [string, number][] = [
+  ['kanko-first10', 10],
+  ['kanko-batch2', 30],
+];
+
+describe.each(BANKS)('観光資源の問題集 %s', (name, size) => {
+  const bank = questionBankSchema.parse(read(`${name}.json`));
   const places = read<{ places: Place[] }>('tables/kanko-base.json').places;
   const byName = new Map(places.map((p) => [p.ja, p]));
   const boss = questionBankSchema.parse(read('geo-boss.json'));
 
-  it('10問。通常戦、自作、解説は draft、本人の確認前は needs_review', () => {
-    expect(bank.questions).toHaveLength(10);
+  it('問題数。通常戦、自作、解説は draft、本人の確認前は needs_review', () => {
+    expect(bank.questions).toHaveLength(size);
     const checked = read<Record<string, string>>('checked.json');
     for (const q of bank.questions) {
       expect(q.id.startsWith('geo-kanko-')).toBe(true);
@@ -59,6 +64,18 @@ describe('観光資源の最初の10問（content/original/kanko-first10.json）
       const subject = /^(?:世界遺産)?「(.+?)」がある/.exec(q.prompt)?.[1];
       if (subject) expect(bossSubjects.has(subject), q.id).toBe(false);
     }
+  });
+});
+
+describe('観光資源の問題集どうし', () => {
+  it('同じ名所を2度主題にしない', () => {
+    const subjects = BANKS.flatMap(([name]) =>
+      questionBankSchema
+        .parse(read(`${name}.json`))
+        .questions.map((q) => /^geo-kanko-(q\d+)-/.exec(q.id)?.[1]),
+    );
+    expect(subjects.every(Boolean)).toBe(true);
+    expect(new Set(subjects).size).toBe(subjects.length);
   });
 });
 

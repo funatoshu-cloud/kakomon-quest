@@ -29,7 +29,7 @@
   - 照合表を作る: `npx tsx scripts/original/tables.ts`（入力は `content/private/public/raw/`）
   - 主要都市の表を作る: `npx tsx scripts/original/past-codes.ts` → `npx tsx scripts/original/fetch-wikidata.ts` → `npx tsx scripts/original/cities.ts`（コード問題はこの表の都市と空港だけを使う）
   - 問題を作る: `npx tsx scripts/original/questions.ts`
-  - 観光資源の基本リスト（PLAN §6-7）: `npx tsx scripts/original/fetch-kanko.ts` → `npx tsx scripts/original/kanko.ts`。問題: `npx tsx scripts/original/kanko-questions.ts`（最初の10問は `kanko-first10.json`。苦手リストがあれば照合の件数を出す）
+  - 観光資源の基本リスト（PLAN §6-7）: `npx tsx scripts/original/fetch-kanko.ts` → `npx tsx scripts/original/kanko.ts`。問題: `npx tsx scripts/original/kanko-questions.ts`（`BATCHES` の順に `kanko-first10.json`、`kanko-batch2.json`…。前の問題集で主題にした名所は使わない。苦手リストがあれば照合の件数を出す）
   - 地理総合の大ボス（30問）: `npx tsx scripts/original/boss-geo.ts`。ボス用で生成器が作った問題は、確認日なしで active にする（自動検査だけ。`tests/unit/boss-geo.test.ts` が正解を照合表から計算し直す）
   - 照合用ページ: `npx tsx scripts/review.ts content/original/<name>.json`
 - 地理（PLAN §6-7、決定16）: 本人の教材はユーキャンの観光資源の本。その問題、解説、地図、イラスト、ページの写真を取り込まない。基本リスト `content/original/tables/kanko-base.json` は公的な一覧からコードで作る。苦手リスト `content/private/geo/weak.txt`（`*` は間違えた名称）から作った問題と `focus` は `content/private/` に出す。名称があいまいなら本人に聞く。大ボスは現行の `geo-boss.json` を使い、通常戦で同じ問題（名所と形式の組）を作らない。

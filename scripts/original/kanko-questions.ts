@@ -1,6 +1,6 @@
 /**
  * 観光資源の基本リスト（content/original/tables/kanko-base.json）から地理の問題を作る（PLAN §6-7）。
- * - 最初は10問（content/original/kanko-first10.json）。本人が確認するまで needs_review
+ * - 問題集は BATCHES の順に作る（最初は kanko-first10 の10問）。本人が確認するまで needs_review
  * - 正解は基本リストから計算し、誤りの選択肢が条件を満たさない（別解がない）ことを検査する
  * - 大ボス（geo-boss.json）は公的な表（文化庁の世界遺産、環境省の国立公園）と主要都市の表から作っているので、
  *   ここでは Wikidata から入れた名所だけを使い、主要都市の表の都市名と同じ名前の名所も使わない
@@ -20,7 +20,6 @@ import { finish, type Draft } from './questions';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const outDir = join(root, 'content/original');
-const NAME = 'kanko-first10';
 
 const q = (name: string) => (name.includes('「') ? `『${name}』` : `「${name}」`);
 const kindText = (p: Place) => p.kinds.join('・');
@@ -203,34 +202,60 @@ function countryToPlace(ctx: KankoContext, p: Place, used: Set<string>, rng: () 
 let retrievedAt = '';
 const retrieved = () => retrievedAt;
 
-/** 最初の10問: 名所→県 3、県→名所 2、名所→国 3、国→名所 2。知名度の高い順に、地方・国が重ならないように選ぶ */
-export function first10(): Draft[] {
+/**
+ * 問題集1つ分。名所→県・県→名所・名所→国・国→名所を、知名度の高い順に選ぶ。
+ * 地方（国内）・国（海外）は一巡するまで重ならないようにする。exclude は前の問題集で主題にした名所。
+ */
+export interface Batch {
+  name: string;
+  /** 名所→県、県→名所、名所→国、国→名所 の問題数 */
+  counts: [number, number, number, number];
+}
+export const BATCHES: Batch[] = [
+  { name: 'kanko-first10', counts: [3, 2, 3, 2] },
+  { name: 'kanko-batch2', counts: [9, 9, 6, 6] },
+];
+
+export function batch(b: Batch, exclude: ReadonlySet<string>): Draft[] {
   const ctx = context();
   retrievedAt = loadKanko().sources.find((s) => s.name === 'Wikidata')?.retrievedAt ?? '';
-  const rng = rngFrom(seedOf(NAME));
-  const used = new Set<string>();
-  const areasUsed = new Set<string>();
+  const rng = rngFrom(seedOf(b.name));
+  const used = new Set<string>(exclude);
   const take = (area: 'jp' | 'world', n: number) => {
     const out: Place[] = [];
-    for (const p of ctx.usable) {
-      if (out.length >= n) break;
-      const key = p.area === 'jp' ? regionOf(p.prefectures?.[0] as string) : (p.country as string);
-      if (p.area !== area || used.has(p.id) || areasUsed.has(key)) continue;
+    const areasUsed = new Set<string>();
+    while (out.length < n) {
+      const p = ctx.usable.find(
+        (x) =>
+          x.area === area &&
+          !used.has(x.id) &&
+          !areasUsed.has(x.area === 'jp' ? regionOf(x.prefectures?.[0] as string) : (x.country as string)),
+      );
+      if (!p) {
+        if (!areasUsed.size) break;
+        areasUsed.clear(); // 一巡した
+        continue;
+      }
       used.add(p.id);
-      areasUsed.add(key);
+      areasUsed.add(p.area === 'jp' ? regionOf(p.prefectures?.[0] as string) : (p.country as string));
       out.push(p);
     }
+    if (out.length < n) throw new Error(`${b.name}: 名所が足りない`);
     return out;
   };
-  const jp = take('jp', 5);
-  const world = take('world', 5);
+  const [a1, a2, a3, a4] = b.counts;
+  const jp = take('jp', a1 + a2);
+  const world = take('world', a3 + a4);
   return [
-    ...jp.slice(0, 3).map((p) => placeToPref(ctx, p, rng)),
-    ...jp.slice(3).map((p) => prefToPlace(ctx, p, used, rng)),
-    ...world.slice(0, 3).map((p) => placeToCountry(ctx, p, rng)),
-    ...world.slice(3).map((p) => countryToPlace(ctx, p, used, rng)),
+    ...jp.slice(0, a1).map((p) => placeToPref(ctx, p, rng)),
+    ...jp.slice(a1).map((p) => prefToPlace(ctx, p, used, rng)),
+    ...world.slice(0, a3).map((p) => placeToCountry(ctx, p, rng)),
+    ...world.slice(a3).map((p) => countryToPlace(ctx, p, used, rng)),
   ];
 }
+
+/** 問題 ID から主題の名所（Wikidata ID）を取り出す */
+export const subjectOf = (id: string) => /^geo-kanko-(q\d+)-/.exec(id)?.[1]?.toUpperCase();
 
 /** 正解を基本リストから計算し直し、別解がないことを確かめる */
 export function checkDraft(ctx: KankoContext, d: Draft): void {
@@ -297,29 +322,34 @@ export function matchWeak(entries: WeakEntry[], places: Place[]) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const ctx = context();
-  const drafts = first10();
-  if (drafts.length !== 10) throw new Error(`10問にならない（${drafts.length}）`);
-  for (const d of drafts) checkDraft(ctx, d);
   const checkedPath = join(outDir, 'checked.json');
   const checked = existsSync(checkedPath)
     ? (JSON.parse(readFileSync(checkedPath, 'utf8')) as Record<string, string>)
     : {};
-  const targets = shuffled(
-    drafts.map((_, i) => i % 4),
-    rngFrom(seedOf(NAME)),
-  );
-  const bank = withReadings(
-    questionBankSchema.parse({
-      version: 1,
-      questions: drafts.map((d, i) => finish(d, checked, targets[i])),
-    }),
-    join(outDir, 'readings.json'),
-  );
-  writeFileSync(join(outDir, `${NAME}.json`), JSON.stringify(bank, null, 2) + '\n');
-  const active = bank.questions.filter((x) => x.status === 'active').length;
-  console.log(
-    `${NAME}.json: ${bank.questions.length} 問（active ${active}、確認待ち ${bank.questions.length - active}）`,
-  );
+  const exclude = new Set<string>();
+  for (const b of BATCHES) {
+    const drafts = batch(b, exclude);
+    const total = b.counts.reduce((x, y) => x + y, 0);
+    if (drafts.length !== total) throw new Error(`${b.name}: ${total}問にならない（${drafts.length}）`);
+    for (const d of drafts) checkDraft(ctx, d);
+    const targets = shuffled(
+      drafts.map((_, i) => i % 4),
+      rngFrom(seedOf(b.name)),
+    );
+    const bank = withReadings(
+      questionBankSchema.parse({
+        version: 1,
+        questions: drafts.map((d, i) => finish(d, checked, targets[i])),
+      }),
+      join(outDir, 'readings.json'),
+    );
+    writeFileSync(join(outDir, `${b.name}.json`), JSON.stringify(bank, null, 2) + '\n');
+    for (const q of bank.questions) exclude.add(subjectOf(q.id) as string);
+    const active = bank.questions.filter((x) => x.status === 'active').length;
+    console.log(
+      `${b.name}.json: ${bank.questions.length} 問（active ${active}、確認待ち ${bank.questions.length - active}）`,
+    );
+  }
 
   const weakPath = join(root, 'content/private/geo/weak.txt');
   if (existsSync(weakPath)) {

@@ -675,6 +675,11 @@
       "draft": false
     },
     {
+      "word": "城",
+      "kana": "しろ",
+      "draft": true
+    },
+    {
       "word": "埼玉県",
       "kana": "さいたまけん",
       "draft": false
@@ -788,6 +793,11 @@
       "word": "富岡",
       "kana": "とみおか",
       "draft": false
+    },
+    {
+      "word": "寺",
+      "kana": "てら",
+      "draft": true
     },
     {
       "word": "小笠原",
@@ -978,6 +988,11 @@
       "word": "景観",
       "kana": "けいかん",
       "draft": false
+    },
+    {
+      "word": "東",
+      "kana": "ひがし",
+      "draft": true
     },
     {
       "word": "東京都",
@@ -1218,6 +1233,11 @@
       "word": "西表石垣国立公園",
       "kana": "いりおもていしがきこくりつこうえん",
       "draft": false
+    },
+    {
+      "word": "観",
+      "kana": "かん",
+      "draft": true
     },
     {
       "word": "記載",

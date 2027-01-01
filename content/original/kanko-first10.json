@@ -635,6 +635,11 @@
       "draft": true
     },
     {
+      "word": "城",
+      "kana": "しろ",
+      "draft": true
+    },
+    {
       "word": "埼玉県",
       "kana": "さいたまけん",
       "draft": false
@@ -660,6 +665,11 @@
       "draft": true
     },
     {
+      "word": "宇佐神宮",
+      "kana": "うさじんぐう",
+      "draft": true
+    },
+    {
       "word": "定公園",
       "kana": "ていこうえん",
       "draft": true
@@ -672,6 +682,11 @@
     {
       "word": "宿",
       "kana": "やど",
+      "draft": true
+    },
+    {
+      "word": "寺",
+      "kana": "てら",
       "draft": true
     },
     {
@@ -732,6 +747,11 @@
     {
       "word": "朝倉氏",
       "kana": "あさくらし",
+      "draft": true
+    },
+    {
+      "word": "東",
+      "kana": "ひがし",
       "draft": true
     },
     {
@@ -802,6 +822,11 @@
     {
       "word": "祖母",
       "kana": "そぼ",
+      "draft": true
+    },
+    {
+      "word": "祖母傾国定公園",
+      "kana": "そぼかたむきこくていこうえん",
       "draft": true
     },
     {

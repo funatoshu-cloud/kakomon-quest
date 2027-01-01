@@ -1,6 +1,6 @@
 /**
  * 地名の読み（Wikidata の仮名表記 P1814）を取得する（§6-9）。
- * 対象: 世界遺産・国立公園の表にある名称と都道府県。日本語版 Wikipedia の記事名で引く。
+ * 対象: 世界遺産・国立公園の表にある名称と都道府県、観光資源の基本リスト（国内）の名所。日本語版 Wikipedia の記事名で引く。
  * 出力: content/original/tables/kana-wikidata.json（公開データ、CC0。コミットする）
  * 使い方: npx tsx scripts/original/fetch-kana.ts
  */
@@ -26,6 +26,11 @@ export function placeNames(): string[] {
     names.add(x.name);
     x.prefectures.forEach((p) => names.add(p));
   }
+  // 観光資源の基本リスト（国内）の名所（PLAN §6-7）
+  const kanko = JSON.parse(readFileSync(table('kanko-base.json'), 'utf8')) as {
+    places: { ja: string; area: string }[];
+  };
+  for (const p of kanko.places) if (p.area === 'jp') names.add(p.ja);
   return [...names].sort();
 }
 

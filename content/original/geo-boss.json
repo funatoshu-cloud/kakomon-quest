@@ -1690,6 +1690,11 @@
       "draft": false
     },
     {
+      "word": "城",
+      "kana": "しろ",
+      "draft": true
+    },
+    {
       "word": "埼玉県",
       "kana": "さいたまけん",
       "draft": false
@@ -1777,6 +1782,11 @@
     {
       "word": "富山県",
       "kana": "とやまけん",
+      "draft": true
+    },
+    {
+      "word": "寺",
+      "kana": "てら",
       "draft": true
     },
     {
@@ -1952,6 +1962,11 @@
     {
       "word": "朝日",
       "kana": "あさひ",
+      "draft": true
+    },
+    {
+      "word": "東",
+      "kana": "ひがし",
       "draft": true
     },
     {
