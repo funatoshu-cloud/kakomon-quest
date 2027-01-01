@@ -520,6 +520,11 @@
       "draft": false
     },
     {
+      "word": "京都",
+      "kana": "きょうと",
+      "draft": true
+    },
+    {
       "word": "仏",
       "kana": "ふつ",
       "draft": false
@@ -770,6 +775,11 @@
       "draft": false
     },
     {
+      "word": "宿",
+      "kana": "やど",
+      "draft": true
+    },
+    {
       "word": "宿る",
       "kana": "やどる",
       "draft": false
@@ -868,6 +878,11 @@
       "word": "建築",
       "kana": "けんちく",
       "draft": false
+    },
+    {
+      "word": "建造",
+      "kana": "けんぞう",
+      "draft": true
     },
     {
       "word": "建造物",

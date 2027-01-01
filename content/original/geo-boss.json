@@ -25,7 +25,9 @@
           "text": "茨城県"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "「ル・コルビュジエの建築作品‐近代建築運動への顕著な貢献‐」は東京都（2016年、文化遺産）。",
@@ -72,7 +74,9 @@
           "text": "奈良県"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "「飛鳥・藤原の宮都」は奈良県（2026年、文化遺産）。",
@@ -119,7 +123,9 @@
           "text": "奈良県"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "「百舌鳥・古市古墳群‐古代日本の墳墓群‐」は大阪府（2019年、文化遺産）。",
@@ -166,7 +172,9 @@
           "text": "愛知県"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "「佐渡島の金山」は新潟県（2024年、文化遺産）。",
@@ -213,7 +221,9 @@
           "text": "沖縄県"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "「琉球王国のグスク及び関連遺産群」は沖縄県（2000年、文化遺産）。",
@@ -260,7 +270,9 @@
           "text": "宮城県"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "利尻礼文サロベツ国立公園は北海道。",
@@ -307,7 +319,9 @@
           "text": "福島県"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "大雪山国立公園は北海道。",
@@ -354,7 +368,9 @@
           "text": "鹿児島県"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "屋久島国立公園は鹿児島県。",
@@ -401,7 +417,9 @@
           "text": "福島県"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "釧路湿原国立公園は北海道。",
@@ -448,7 +466,9 @@
           "text": "岩手県"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "知床国立公園は北海道。",
@@ -495,7 +515,9 @@
           "text": "山形県"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "支笏洞爺国立公園は北海道。",
@@ -542,7 +564,9 @@
           "text": "秋田県"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "日高山脈襟裳十勝国立公園は北海道。",
@@ -589,7 +613,9 @@
           "text": "尾瀬国立公園"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "東京都には小笠原国立公園、富士箱根伊豆国立公園がある。",
@@ -636,7 +662,9 @@
           "text": "尾瀬国立公園"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "長野県には中部山岳国立公園、南アルプス国立公園がある。",
@@ -683,7 +711,9 @@
           "text": "富士箱根伊豆国立公園"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "神奈川県には富士箱根伊豆国立公園がある。",
@@ -730,7 +760,9 @@
           "text": "阿寒摩周国立公園"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "北海道には阿寒摩周国立公園がある。",
@@ -777,7 +809,9 @@
           "text": "バーレーン"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ダンマームはサウジアラビア。",
@@ -824,7 +858,9 @@
           "text": "カンボジア"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ジャカルタはインドネシア。",
@@ -871,7 +907,9 @@
           "text": "インドネシア"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ダーウィンはオーストラリア。",
@@ -918,7 +956,9 @@
           "text": "ノルウェー"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "リーガはラトビア。",
@@ -965,7 +1005,9 @@
           "text": "コロンビア"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ブエノスアイレスはアルゼンチン。",
@@ -1012,7 +1054,9 @@
           "text": "フランス"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ミラノはイタリア。",
@@ -1059,7 +1103,9 @@
           "text": "フィンランド"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ストックホルムはスウェーデン。",
@@ -1106,7 +1152,9 @@
           "text": "アイルランド"
         }
       ],
-      "answer": ["b"],
+      "answer": [
+        "b"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "デュッセルドルフはドイツ。",
@@ -1153,7 +1201,9 @@
           "text": "メキシコ"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "カンクンはメキシコ。",
@@ -1200,7 +1250,9 @@
           "text": "ジャマイカ"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "ニューヨークはアメリカ。",
@@ -1247,7 +1299,9 @@
           "text": "南アフリカ"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "アルジェはアルジェリア。",
@@ -1294,7 +1348,9 @@
           "text": "アルジェリア"
         }
       ],
-      "answer": ["a"],
+      "answer": [
+        "a"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "カイロはエジプト。",
@@ -1341,7 +1397,9 @@
           "text": "バーレーン"
         }
       ],
-      "answer": ["c"],
+      "answer": [
+        "c"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "アンマンはヨルダン。",
@@ -1388,7 +1446,9 @@
           "text": "ブラジル"
         }
       ],
-      "answer": ["d"],
+      "answer": [
+        "d"
+      ],
       "points": 2,
       "explanation": {
         "keyPoint": "サンパウロはブラジル。",
@@ -1577,6 +1637,11 @@
     {
       "word": "古代",
       "kana": "こだい",
+      "draft": true
+    },
+    {
+      "word": "古墳",
+      "kana": "こふん",
       "draft": true
     },
     {
@@ -1788,6 +1853,11 @@
       "word": "建築",
       "kana": "けんちく",
       "draft": false
+    },
+    {
+      "word": "建造",
+      "kana": "けんぞう",
+      "draft": true
     },
     {
       "word": "建造物",

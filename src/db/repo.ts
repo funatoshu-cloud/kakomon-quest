@@ -25,12 +25,34 @@ export async function importBank(bank: QuestionBank, d: AppDB = db): Promise<Imp
     await d.contexts.bulkPut(bank.contexts);
     await d.readings.bulkPut(bank.readings);
   });
+  if (bank.focus) {
+    const all = await getMeta<Record<string, StoredFocus>>(FOCUS_KEY, {}, d);
+    await setMeta(FOCUS_KEY, { ...all, [bank.focus.id]: { keys: bank.focus.keys, next: bank.focus.next } }, d);
+  }
   return {
     ok: true,
     added: ids.filter((id) => !existing.has(id)).length,
     updated: existing.size,
     errors: [],
   };
+}
+
+const FOCUS_KEY = 'focus';
+interface StoredFocus {
+  keys: string[];
+  next: string[];
+}
+export interface Focus {
+  /** `*` の名称の復習キー（先に出し、間隔を短くする） */
+  keys: Set<string>;
+  /** その他の苦手リストの名称の復習キー（基本リストより先に出す） */
+  next: Set<string>;
+}
+
+/** 読み込んだ問題集の focus（苦手リスト、PLAN §6-7）を合わせる */
+export async function loadFocus(d: AppDB = db): Promise<Focus> {
+  const all = Object.values(await getMeta<Record<string, StoredFocus>>(FOCUS_KEY, {}, d));
+  return { keys: new Set(all.flatMap((f) => f.keys)), next: new Set(all.flatMap((f) => f.next)) };
 }
 
 export async function importJson(json: string, d: AppDB = db): Promise<ImportResult> {
@@ -63,11 +85,16 @@ export function practicePool(
   return ready.filter((q) => !hasReal || !isSample(q));
 }
 
-export function toLessonQuestions(qs: readonly Question[]): LessonQuestion[] {
+export function toLessonQuestions(
+  qs: readonly Question[],
+  focus: Focus = { keys: new Set(), next: new Set() },
+): LessonQuestion[] {
+  const tier = (k: string) => (focus.keys.has(k) ? 2 : focus.next.has(k) ? 1 : 0);
   return qs.map((q, i) => ({
     id: q.id,
     category: q.category,
     reviewKey: questionReviewKey(q),
+    ...(tier(questionReviewKey(q)) ? { focus: tier(questionReviewKey(q)) as 1 | 2 } : {}),
     order: q.source.kind === 'past' ? (q.source.year ?? 0) * 1000 + (q.source.questionNo ?? 0) : 100_000 + i,
   }));
 }
@@ -79,8 +106,12 @@ export function keyResolver(byId: ReadonlyMap<string, Pick<Question, 'reviewKey'
 }
 
 export async function reviewStates(d: AppDB = db): Promise<Map<string, ReviewState>> {
-  const [attempts, questions] = await Promise.all([d.attempts.toArray(), d.questions.toArray()]);
-  return replay(attempts, EXAM_DAY, keyResolver(new Map(questions.map((q) => [q.id, q]))));
+  const [attempts, questions, focus] = await Promise.all([
+    d.attempts.toArray(),
+    d.questions.toArray(),
+    loadFocus(d),
+  ]);
+  return replay(attempts, EXAM_DAY, keyResolver(new Map(questions.map((q) => [q.id, q]))), focus.keys);
 }
 
 /** 回答に残す問題の情報（復習キー、過去問か自作か） */

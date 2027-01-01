@@ -29,6 +29,7 @@ export function xpOf(
   examDay: DayKey,
   today: DayKey,
   keyOf: (a: AttemptLike) => string = (a) => reviewKeyOf(a),
+  focus: ReadonlySet<string> = new Set(),
 ): Xp {
   const states = new Map<string, ReviewState>();
   const everCorrect = new Set<string>();
@@ -50,7 +51,7 @@ export function xpOf(
     }
     total += gain;
     if (day === today) todayXp += gain;
-    states.set(key, nextState(prev, a, day, examDay));
+    states.set(key, nextState(prev, a, day, examDay, focus.has(key)));
   }
   const level = 1 + Math.floor(total / XP_PER_LEVEL);
   return { total, today: todayXp, level, toNext: level * XP_PER_LEVEL - total };

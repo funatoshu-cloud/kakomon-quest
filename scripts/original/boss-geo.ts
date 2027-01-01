@@ -19,7 +19,7 @@ const outDir = join(root, 'content/original');
 const NAME = 'geo-boss';
 
 /** 8地方区分 */
-const REGIONS: Record<string, string[]> = {
+export const REGIONS: Record<string, string[]> = {
   北海道: ['北海道'],
   東北: ['青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県'],
   関東: ['茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県'],
@@ -30,10 +30,10 @@ const REGIONS: Record<string, string[]> = {
   九州: ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'],
 };
 /** 北海道は1道だけなので、東北と合わせて誤りの選択肢を選ぶ */
-const NEAR: Record<string, string> = { 北海道: '東北' };
+export const NEAR: Record<string, string> = { 北海道: '東北' };
 
 /** 誤りの選択肢を選ぶための地域（国コード）。属領や都市国家は出題しない */
-const AREAS: Record<string, string[]> = {
+export const AREAS: Record<string, string[]> = {
   西ヨーロッパ: ['ES', 'PT', 'FR', 'IT', 'CH', 'AT', 'DE', 'NL', 'BE', 'GB', 'IE'],
   北・東ヨーロッパ: [
     'DK',

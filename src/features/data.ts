@@ -4,7 +4,16 @@ import type { AreaId } from '../config/areas';
 import { questionBankSchema, type Question, type QuestionContext } from '../content/schema';
 import { areaOfTarget } from '../domain/areaBoss';
 import { db } from '../db/db';
-import { getMeta, importBank, practicePool, requestPersist, setMeta, toLessonQuestions } from '../db/repo';
+import {
+  loadFocus,
+  type Focus,
+  getMeta,
+  importBank,
+  practicePool,
+  requestPersist,
+  setMeta,
+  toLessonQuestions,
+} from '../db/repo';
 import { makeDictionary, type Dictionary } from '../domain/furigana';
 import type { LessonQuestion } from '../domain/lesson';
 
@@ -33,14 +42,17 @@ export interface Library {
   /** エリアごとの大ボスの問題（active と void） */
   areaBoss: Map<AreaId, string[]>;
   voidIds: Set<string>;
+  /** 苦手リスト（PLAN §6-7） */
+  focus: Focus;
 }
 
 export async function loadLibrary(): Promise<Library> {
-  const [all, contexts, readings, battles] = await Promise.all([
+  const [all, contexts, readings, battles, focus] = await Promise.all([
     db.questions.toArray(),
     db.contexts.toArray(),
     db.readings.toArray(),
     db.battles.toArray(),
+    loadFocus(),
   ]);
   const beaten = new Set(battles.filter((b) => b.kind === 'midBoss' && b.won).map((b) => b.targetId));
   const beatenAreas = new Set(
@@ -57,7 +69,7 @@ export async function loadLibrary(): Promise<Library> {
   }
   return {
     pool,
-    lessonPool: toLessonQuestions(pool),
+    lessonPool: toLessonQuestions(pool, focus),
     byId: new Map(all.map((q) => [q.id, q])),
     contexts: new Map(contexts.map((c) => [c.id, c])),
     hasPast: pool.some((q) => !q.id.startsWith('sample-')),
@@ -65,6 +77,7 @@ export async function loadLibrary(): Promise<Library> {
     midBoss,
     areaBoss,
     voidIds: new Set(all.filter((q) => q.status === 'void').map((q) => q.id)),
+    focus,
   };
 }
 

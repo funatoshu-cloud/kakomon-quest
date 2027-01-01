@@ -13,6 +13,8 @@ export interface LessonQuestion {
   category: CategoryId;
   /** 出題順（年度・設問番号など）。小さいほど先 */
   order: number;
+  /** 苦手リスト（PLAN §6-7）。新しい問題は 2（`*`）、1（その他の苦手リスト）、なしの順に出す */
+  focus?: 1 | 2;
   /** 復習キー。states はこのキーで引く */
   reviewKey: string;
 }
@@ -39,7 +41,9 @@ export function groupLesson(
   size = 3,
 ): LessonPlan {
   const inGroup = pool.filter((q) => q.category === groupId);
-  const fresh = inGroup.filter((q) => !states.has(q.reviewKey)).sort((a, b) => a.order - b.order);
+  const fresh = inGroup
+    .filter((q) => !states.has(q.reviewKey))
+    .sort((a, b) => (b.focus ?? 0) - (a.focus ?? 0) || a.order - b.order);
   const due = uniqueByKey(inGroup.filter((q) => isDue(states.get(q.reviewKey), today)).sort(byDue(states)));
   const reviewSlots = due.length > 0 ? Math.max(1, Math.round(size / 3)) : 0;
   const picked = [...due.slice(0, reviewSlots), ...fresh.slice(0, size - reviewSlots)];

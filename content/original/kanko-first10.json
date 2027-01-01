@@ -1,0 +1,933 @@
+{
+  "version": 1,
+  "contexts": [],
+  "questions": [
+    {
+      "id": "geo-kanko-q221716-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "「清水寺」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大阪府"
+        },
+        {
+          "id": "b",
+          "text": "兵庫県"
+        },
+        {
+          "id": "c",
+          "text": "和歌山県"
+        },
+        {
+          "id": "d",
+          "text": "京都府"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「清水寺」は京都府（国宝）。",
+        "perOption": {
+          "a": "誤り。「清水寺」は大阪府ではなく京都府にある。大阪府には「大坂城」（特別史跡）がある。",
+          "b": "誤り。「清水寺」は兵庫県ではなく京都府にある。兵庫県には「浄土寺」（国宝）がある。",
+          "c": "誤り。「清水寺」は和歌山県ではなく京都府にある。和歌山県には「金剛峯寺」（国宝）がある。",
+          "d": "該当する。「清水寺」は京都府にある（国宝）。"
+        },
+        "reference": "Wikidata「清水寺」（https://www.wikidata.org/wiki/Q221716、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q221716",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q620860-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "「雲仙岳」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "佐賀県"
+        },
+        {
+          "id": "b",
+          "text": "長崎県"
+        },
+        {
+          "id": "c",
+          "text": "宮崎県"
+        },
+        {
+          "id": "d",
+          "text": "大分県"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「雲仙岳」は長崎県（特別名勝）。",
+        "perOption": {
+          "a": "誤り。「雲仙岳」は佐賀県ではなく長崎県にある。佐賀県には「吉野ヶ里遺跡」（特別史跡）がある。",
+          "b": "該当する。「雲仙岳」は長崎県にある（特別名勝）。",
+          "c": "誤り。「雲仙岳」は宮崎県ではなく長崎県にある。宮崎県には「祖母傾国定公園」（国定公園）がある。",
+          "d": "誤り。「雲仙岳」は大分県ではなく長崎県にある。大分県には「宇佐神宮」（国宝）がある。"
+        },
+        "reference": "Wikidata「雲仙岳」（https://www.wikidata.org/wiki/Q620860、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q620860",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q672056-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "「高徳院」がある都道府県はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "栃木県"
+        },
+        {
+          "id": "b",
+          "text": "神奈川県"
+        },
+        {
+          "id": "c",
+          "text": "千葉県"
+        },
+        {
+          "id": "d",
+          "text": "埼玉県"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「高徳院」は神奈川県（国宝）。",
+        "perOption": {
+          "a": "誤り。「高徳院」は栃木県ではなく神奈川県にある。栃木県には「日光東照宮」（国宝）がある。",
+          "b": "該当する。「高徳院」は神奈川県にある（国宝）。",
+          "c": "誤り。「高徳院」は千葉県ではなく神奈川県にある。千葉県には「水郷筑波国定公園」（国定公園）がある。",
+          "d": "誤り。「高徳院」は埼玉県ではなく神奈川県にある。埼玉県には「稲荷山古墳」（特別史跡）がある。"
+        },
+        "reference": "Wikidata「高徳院」（https://www.wikidata.org/wiki/Q672056、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q672056",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q648629-in-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "次のうち、愛知県にあるものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "遠江国分寺"
+        },
+        {
+          "id": "b",
+          "text": "尖石・与助尾根遺跡"
+        },
+        {
+          "id": "c",
+          "text": "一乗谷朝倉氏遺跡"
+        },
+        {
+          "id": "d",
+          "text": "名古屋城"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "愛知県にあるのは「名古屋城」（特別史跡）。",
+        "perOption": {
+          "a": "誤り。「遠江国分寺」は愛知県ではなく静岡県にある（特別史跡）。",
+          "b": "誤り。「尖石・与助尾根遺跡」は愛知県ではなく長野県にある（特別史跡）。",
+          "c": "誤り。「一乗谷朝倉氏遺跡」は愛知県ではなく福井県にある（特別史跡・特別名勝）。",
+          "d": "該当する。「名古屋城」は愛知県にある（特別史跡）。"
+        },
+        "reference": "Wikidata「名古屋城」（https://www.wikidata.org/wiki/Q648629、2027-01-01取得、CC0）、Wikidata「遠江国分寺」（https://www.wikidata.org/wiki/Q28154465、2027-01-01取得、CC0）、Wikidata「一乗谷朝倉氏遺跡」（https://www.wikidata.org/wiki/Q2968274、2027-01-01取得、CC0）、Wikidata「尖石・与助尾根遺跡」（https://www.wikidata.org/wiki/Q11464777、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q648629",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q174139-in-pref",
+      "format": "single",
+      "category": "kokunai.geo",
+      "prompt": "次のうち、島根県にあるものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "若桜宿"
+        },
+        {
+          "id": "b",
+          "text": "柳井市古市金屋伝統的建造物群保存地区"
+        },
+        {
+          "id": "c",
+          "text": "石見銀山"
+        },
+        {
+          "id": "d",
+          "text": "鞆の浦"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "島根県にあるのは「石見銀山」（重要伝統的建造物群保存地区）。",
+        "perOption": {
+          "a": "誤り。「若桜宿」は島根県ではなく鳥取県にある（重要伝統的建造物群保存地区）。",
+          "b": "誤り。「柳井市古市金屋伝統的建造物群保存地区」は島根県ではなく山口県にある（重要伝統的建造物群保存地区）。",
+          "c": "該当する。「石見銀山」は島根県にある（重要伝統的建造物群保存地区）。",
+          "d": "誤り。「鞆の浦」は島根県ではなく広島県にある（重要伝統的建造物群保存地区・日本遺産）。"
+        },
+        "reference": "Wikidata「石見銀山」（https://www.wikidata.org/wiki/Q174139、2027-01-01取得、CC0）、Wikidata「鞆の浦」（https://www.wikidata.org/wiki/Q8194022、2027-01-01取得、CC0）、Wikidata「若桜宿」（https://www.wikidata.org/wiki/Q11616547、2027-01-01取得、CC0）、Wikidata「柳井市古市金屋伝統的建造物群保存地区」（https://www.wikidata.org/wiki/Q111829822、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q174139",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q2844-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "世界遺産「ブラジリア」がある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "アルゼンチン"
+        },
+        {
+          "id": "b",
+          "text": "ブラジル"
+        },
+        {
+          "id": "c",
+          "text": "コロンビア"
+        },
+        {
+          "id": "d",
+          "text": "チリ"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「ブラジリア」はブラジルの世界遺産。",
+        "perOption": {
+          "a": "誤り。「ブラジリア」はアルゼンチンではなくブラジルにある。",
+          "b": "該当する。「ブラジリア」はブラジルにある世界遺産。",
+          "c": "誤り。「ブラジリア」はコロンビアではなくブラジルにある。",
+          "d": "誤り。「ブラジリア」はチリではなくブラジルにある。"
+        },
+        "reference": "Wikidata「ブラジリア」（https://www.wikidata.org/wiki/Q2844、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q2844",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q3551-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "世界遺産「ラバト」がある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "モロッコ"
+        },
+        {
+          "id": "b",
+          "text": "南アフリカ"
+        },
+        {
+          "id": "c",
+          "text": "ケニア"
+        },
+        {
+          "id": "d",
+          "text": "エチオピア"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「ラバト」はモロッコの世界遺産。",
+        "perOption": {
+          "a": "該当する。「ラバト」はモロッコにある世界遺産。",
+          "b": "誤り。「ラバト」は南アフリカではなくモロッコにある。",
+          "c": "誤り。「ラバト」はケニアではなくモロッコにある。",
+          "d": "誤り。「ラバト」はエチオピアではなくモロッコにある。"
+        },
+        "reference": "Wikidata「ラバト」（https://www.wikidata.org/wiki/Q3551、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q3551",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q9141-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "世界遺産「タージ・マハル」がある国はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "カンボジア"
+        },
+        {
+          "id": "b",
+          "text": "インドネシア"
+        },
+        {
+          "id": "c",
+          "text": "インド"
+        },
+        {
+          "id": "d",
+          "text": "フィリピン"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "「タージ・マハル」はインドの世界遺産。",
+        "perOption": {
+          "a": "誤り。「タージ・マハル」はカンボジアではなくインドにある。",
+          "b": "誤り。「タージ・マハル」はインドネシアではなくインドにある。",
+          "c": "該当する。「タージ・マハル」はインドにある世界遺産。",
+          "d": "誤り。「タージ・マハル」はフィリピンではなくインドにある。"
+        },
+        "reference": "Wikidata「タージ・マハル」（https://www.wikidata.org/wiki/Q9141、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q9141",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q5513-in-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "次の世界遺産のうち、ロシアにあるものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "バイカル湖"
+        },
+        {
+          "id": "b",
+          "text": "ヒロキティア"
+        },
+        {
+          "id": "c",
+          "text": "ブリッゲン"
+        },
+        {
+          "id": "d",
+          "text": "パルテノン神殿"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "ロシアにあるのは「バイカル湖」。",
+        "perOption": {
+          "a": "該当する。「バイカル湖」はロシアにある。",
+          "b": "誤り。「ヒロキティア」はロシアではなくキプロスにある。",
+          "c": "誤り。「ブリッゲン」はロシアではなくノルウェーにある。",
+          "d": "誤り。「パルテノン神殿」はロシアではなくギリシャにある。"
+        },
+        "reference": "Wikidata「バイカル湖」（https://www.wikidata.org/wiki/Q5513、2027-01-01取得、CC0）、Wikidata「ブリッゲン」（https://www.wikidata.org/wiki/Q153430、2027-01-01取得、CC0）、Wikidata「ヒロキティア」（https://www.wikidata.org/wiki/Q385086、2027-01-01取得、CC0）、Wikidata「パルテノン神殿」（https://www.wikidata.org/wiki/Q10288、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q5513",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    },
+    {
+      "id": "geo-kanko-q7343-in-country",
+      "format": "single",
+      "category": "kaigai.geo",
+      "prompt": "次の世界遺産のうち、オーストラリアにあるものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "グレートバリアリーフ"
+        },
+        {
+          "id": "b",
+          "text": "シギリヤ"
+        },
+        {
+          "id": "c",
+          "text": "ハロン湾"
+        },
+        {
+          "id": "d",
+          "text": "ウジュン・クロン国立公園"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 2,
+      "explanation": {
+        "keyPoint": "オーストラリアにあるのは「グレートバリアリーフ」。",
+        "perOption": {
+          "a": "該当する。「グレートバリアリーフ」はオーストラリアにある。",
+          "b": "誤り。「シギリヤ」はオーストラリアではなくスリランカにある。",
+          "c": "誤り。「ハロン湾」はオーストラリアではなくベトナムにある。",
+          "d": "誤り。「ウジュン・クロン国立公園」はオーストラリアではなくインドネシアにある。"
+        },
+        "reference": "Wikidata「グレートバリアリーフ」（https://www.wikidata.org/wiki/Q7343、2027-01-01取得、CC0）、Wikidata「ウジュン・クロン国立公園」（https://www.wikidata.org/wiki/Q4522、2027-01-01取得、CC0）、Wikidata「ハロン湾」（https://www.wikidata.org/wiki/Q190128、2027-01-01取得、CC0）、Wikidata「シギリヤ」（https://www.wikidata.org/wiki/Q272153、2027-01-01取得、CC0）",
+        "status": "draft"
+      },
+      "pool": "practice",
+      "source": {
+        "kind": "original",
+        "url": "https://www.wikidata.org/wiki/Q7343",
+        "method": "manual",
+        "retrievedAt": "2027-01-01"
+      },
+      "status": "needs_review",
+      "shuffleable": true
+    }
+  ],
+  "readings": [
+    {
+      "word": "バイカル湖",
+      "kana": "ばいかるこ",
+      "draft": true
+    },
+    {
+      "word": "与助",
+      "kana": "よすけ",
+      "draft": true
+    },
+    {
+      "word": "世界",
+      "kana": "せかい",
+      "draft": false
+    },
+    {
+      "word": "京都",
+      "kana": "きょうと",
+      "draft": true
+    },
+    {
+      "word": "京都府",
+      "kana": "きょうとふ",
+      "draft": true
+    },
+    {
+      "word": "伝統的",
+      "kana": "でんとうてき",
+      "draft": true
+    },
+    {
+      "word": "佐賀県",
+      "kana": "さがけん",
+      "draft": false
+    },
+    {
+      "word": "保存",
+      "kana": "ほぞん",
+      "draft": true
+    },
+    {
+      "word": "傾国",
+      "kana": "けいこく",
+      "draft": true
+    },
+    {
+      "word": "公園",
+      "kana": "こうえん",
+      "draft": false
+    },
+    {
+      "word": "兵庫県",
+      "kana": "ひょうごけん",
+      "draft": false
+    },
+    {
+      "word": "千葉県",
+      "kana": "ちばけん",
+      "draft": true
+    },
+    {
+      "word": "南",
+      "kana": "みなみ",
+      "draft": true
+    },
+    {
+      "word": "南アフリカ",
+      "kana": "みなみあふりか",
+      "draft": true
+    },
+    {
+      "word": "取得",
+      "kana": "しゅとく",
+      "draft": true
+    },
+    {
+      "word": "古墳",
+      "kana": "こふん",
+      "draft": true
+    },
+    {
+      "word": "古市",
+      "kana": "ふるいち",
+      "draft": true
+    },
+    {
+      "word": "史跡",
+      "kana": "しせき",
+      "draft": true
+    },
+    {
+      "word": "吉野",
+      "kana": "よしの",
+      "draft": false
+    },
+    {
+      "word": "名勝",
+      "kana": "めいしょう",
+      "draft": true
+    },
+    {
+      "word": "名古屋城",
+      "kana": "なごやじょう",
+      "draft": true
+    },
+    {
+      "word": "和歌山県",
+      "kana": "わかやまけん",
+      "draft": false
+    },
+    {
+      "word": "国",
+      "kana": "くに",
+      "draft": false
+    },
+    {
+      "word": "国分寺",
+      "kana": "こくぶんじ",
+      "draft": true
+    },
+    {
+      "word": "国定",
+      "kana": "こくてい",
+      "draft": true
+    },
+    {
+      "word": "国宝",
+      "kana": "こくほう",
+      "draft": true
+    },
+    {
+      "word": "国立",
+      "kana": "こくりつ",
+      "draft": false
+    },
+    {
+      "word": "地区",
+      "kana": "ちく",
+      "draft": true
+    },
+    {
+      "word": "埼玉県",
+      "kana": "さいたまけん",
+      "draft": false
+    },
+    {
+      "word": "大分県",
+      "kana": "おおいたけん",
+      "draft": false
+    },
+    {
+      "word": "大坂城",
+      "kana": "だいさかき",
+      "draft": true
+    },
+    {
+      "word": "大阪府",
+      "kana": "おおさかふ",
+      "draft": true
+    },
+    {
+      "word": "宇佐",
+      "kana": "うさ",
+      "draft": true
+    },
+    {
+      "word": "定公園",
+      "kana": "ていこうえん",
+      "draft": true
+    },
+    {
+      "word": "宮崎県",
+      "kana": "みやざきけん",
+      "draft": false
+    },
+    {
+      "word": "宿",
+      "kana": "やど",
+      "draft": true
+    },
+    {
+      "word": "尖石",
+      "kana": "とがいし",
+      "draft": true
+    },
+    {
+      "word": "尾根",
+      "kana": "おね",
+      "draft": true
+    },
+    {
+      "word": "山口県",
+      "kana": "やまぐちけん",
+      "draft": false
+    },
+    {
+      "word": "島",
+      "kana": "しま",
+      "draft": false
+    },
+    {
+      "word": "島根県",
+      "kana": "しまねけん",
+      "draft": false
+    },
+    {
+      "word": "広島県",
+      "kana": "ひろしまけん",
+      "draft": false
+    },
+    {
+      "word": "建造",
+      "kana": "けんぞう",
+      "draft": true
+    },
+    {
+      "word": "建造物",
+      "kana": "けんぞうぶつ",
+      "draft": false
+    },
+    {
+      "word": "愛知県",
+      "kana": "あいちけん",
+      "draft": false
+    },
+    {
+      "word": "日光",
+      "kana": "にっこう",
+      "draft": false
+    },
+    {
+      "word": "日本",
+      "kana": "にっぽん",
+      "draft": false
+    },
+    {
+      "word": "朝倉氏",
+      "kana": "あさくらし",
+      "draft": true
+    },
+    {
+      "word": "東照宮",
+      "kana": "とうしょうぐう",
+      "draft": true
+    },
+    {
+      "word": "柳井市",
+      "kana": "やないし",
+      "draft": true
+    },
+    {
+      "word": "栃木県",
+      "kana": "とちぎけん",
+      "draft": false
+    },
+    {
+      "word": "次",
+      "kana": "つぎ",
+      "draft": false
+    },
+    {
+      "word": "水郷",
+      "kana": "すいごう",
+      "draft": true
+    },
+    {
+      "word": "浄土",
+      "kana": "じょうど",
+      "draft": false
+    },
+    {
+      "word": "浄土寺",
+      "kana": "じょうどじ",
+      "draft": true
+    },
+    {
+      "word": "浦",
+      "kana": "うら",
+      "draft": true
+    },
+    {
+      "word": "清水寺",
+      "kana": "きよみずでら",
+      "draft": true
+    },
+    {
+      "word": "物群",
+      "kana": "ぶつぐん",
+      "draft": true
+    },
+    {
+      "word": "特別",
+      "kana": "とくべつ",
+      "draft": true
+    },
+    {
+      "word": "県",
+      "kana": "けん",
+      "draft": false
+    },
+    {
+      "word": "石見",
+      "kana": "いわみ",
+      "draft": false
+    },
+    {
+      "word": "祖母",
+      "kana": "そぼ",
+      "draft": true
+    },
+    {
+      "word": "神",
+      "kana": "かみ",
+      "draft": false
+    },
+    {
+      "word": "神奈川県",
+      "kana": "かながわけん",
+      "draft": true
+    },
+    {
+      "word": "神宮",
+      "kana": "じんぐう",
+      "draft": true
+    },
+    {
+      "word": "神殿",
+      "kana": "しんでん",
+      "draft": true
+    },
+    {
+      "word": "福井県",
+      "kana": "ふくいけん",
+      "draft": true
+    },
+    {
+      "word": "稲荷山",
+      "kana": "とうかやま",
+      "draft": true
+    },
+    {
+      "word": "筑波",
+      "kana": "つくば",
+      "draft": true
+    },
+    {
+      "word": "若桜",
+      "kana": "わかさ",
+      "draft": true
+    },
+    {
+      "word": "該当",
+      "kana": "がいとう",
+      "draft": false
+    },
+    {
+      "word": "誤り",
+      "kana": "あやまり",
+      "draft": false
+    },
+    {
+      "word": "遠江",
+      "kana": "とおとうみ",
+      "draft": true
+    },
+    {
+      "word": "遺産",
+      "kana": "いさん",
+      "draft": false
+    },
+    {
+      "word": "遺跡",
+      "kana": "いせき",
+      "draft": false
+    },
+    {
+      "word": "都道府県",
+      "kana": "とどうふけん",
+      "draft": false
+    },
+    {
+      "word": "里",
+      "kana": "さと",
+      "draft": true
+    },
+    {
+      "word": "重要",
+      "kana": "じゅうよう",
+      "draft": true
+    },
+    {
+      "word": "金剛峯寺",
+      "kana": "こんごうぶじ",
+      "draft": true
+    },
+    {
+      "word": "金屋",
+      "kana": "かなや",
+      "draft": true
+    },
+    {
+      "word": "銀山",
+      "kana": "ぎんざん",
+      "draft": false
+    },
+    {
+      "word": "長崎",
+      "kana": "ながさき",
+      "draft": false
+    },
+    {
+      "word": "長崎県",
+      "kana": "ながさきけん",
+      "draft": false
+    },
+    {
+      "word": "長野県",
+      "kana": "ながのけん",
+      "draft": false
+    },
+    {
+      "word": "雲仙",
+      "kana": "うんぜん",
+      "draft": false
+    },
+    {
+      "word": "雲仙岳",
+      "kana": "うんぜんだけ",
+      "draft": true
+    },
+    {
+      "word": "静岡県",
+      "kana": "しずおかけん",
+      "draft": true
+    },
+    {
+      "word": "高徳院",
+      "kana": "こうとくいん",
+      "draft": true
+    },
+    {
+      "word": "鳥取県",
+      "kana": "とっとりけん",
+      "draft": false
+    }
+  ]
+}

@@ -182,6 +182,18 @@ export const questionBankSchema = z
     contexts: z.array(contextSchema).default([]),
     questions: z.array(questionSchema),
     readings: z.array(readingSchema).default([]),
+    /**
+     * 苦手リスト（PLAN §6-7）。私的な問題集だけが持つ。keys は `*` の名称の復習キー（先に出し、間隔を短くする）、
+     * next はそれ以外の苦手リストの名称の復習キー（基本リストより先に出す）。
+     * 読み込むと DB の meta に id ごとに保存し、同じ id を読み込み直すと置き換える。
+     */
+    focus: z
+      .object({
+        id: z.string().min(1),
+        keys: z.array(z.string().min(1)),
+        next: z.array(z.string().min(1)).default([]),
+      })
+      .optional(),
   })
   .superRefine((bank, ctx) => {
     const ids = bank.questions.map((q) => q.id);

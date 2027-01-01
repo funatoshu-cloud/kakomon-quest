@@ -6,12 +6,15 @@
  * - 次回日が試験7日前より後なら7日前に繰り上げる。すでに過ぎていれば翌日
  * 状態は Attempt から再計算する（ボス戦の回答は含めない）。
  * 集計の単位は復習キー（src/domain/reviewKey.ts）。
+ * 苦手リストの `*` の復習キー（focus、PLAN §6-7）は、間隔を FOCUS_INTERVALS にする。
  */
 import { addDays, dayKey, type DayKey } from './day';
 import { reviewKeyOf } from './reviewKey';
 
 export const INTERVALS = [0, 1, 3, 7, 14, 30] as const;
 export const MAX_BOX = INTERVALS.length - 1;
+/** 苦手リストの `*` の名称の間隔（当日, 1日, 2日, 4日, 7日, 14日） */
+export const FOCUS_INTERVALS = [0, 1, 2, 4, 7, 14] as const;
 
 export interface ReviewState {
   box: number;
@@ -43,7 +46,9 @@ export function nextState(
   a: { correct: boolean; confident: boolean },
   today: DayKey,
   examDay: DayKey,
+  focused = false,
 ): ReviewState {
+  const table: readonly number[] = focused ? FOCUS_INTERVALS : INTERVALS;
   const base = {
     attempts: (prev?.attempts ?? 0) + 1,
     correctCount: (prev?.correctCount ?? 0) + (a.correct ? 1 : 0),
@@ -57,10 +62,10 @@ export function nextState(
   let due: DayKey;
   if (retryToday) {
     box = 1;
-    due = addDays(today, INTERVALS[1]);
+    due = addDays(today, table[1] as number);
   } else if (a.confident) {
     box = Math.min((prev?.box ?? 0) + 1, MAX_BOX);
-    due = addDays(today, INTERVALS[box as 0 | 1 | 2 | 3 | 4 | 5]);
+    due = addDays(today, table[box] as number);
   } else {
     box = prev?.box ?? 0;
     due = addDays(today, 1);
@@ -81,6 +86,7 @@ export function replay(
   attempts: readonly AttemptLike[],
   examDay: DayKey,
   keyOf: (a: AttemptLike) => string = (a) => reviewKeyOf(a),
+  focus: ReadonlySet<string> = new Set(),
 ): Map<string, ReviewState> {
   const states = new Map<string, ReviewState>();
   const sorted = [...attempts]
@@ -89,7 +95,7 @@ export function replay(
   for (const a of sorted) {
     const today = dayKey(new Date(a.answeredAt));
     const key = keyOf(a);
-    states.set(key, nextState(states.get(key), a, today, examDay));
+    states.set(key, nextState(states.get(key), a, today, examDay, focus.has(key)));
   }
   return states;
 }

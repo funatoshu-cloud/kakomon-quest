@@ -61,7 +61,7 @@ export function App() {
 
   const now = new Date();
   const today = dayKey(now);
-  const states = replay(attempts, EXAM_DAY, keyResolver(lib.byId));
+  const states = replay(attempts, EXAM_DAY, keyResolver(lib.byId), lib.focus.keys);
   const map = buildMap({
     pool: lib.lessonPool,
     midBoss: lib.midBoss,
@@ -81,7 +81,7 @@ export function App() {
     voidIds: lib.voidIds,
   });
   const keyOf = keyResolver(lib.byId);
-  const xp = xpOf(attempts, EXAM_DAY, today, keyOf);
+  const xp = xpOf(attempts, EXAM_DAY, today, keyOf, lib.focus.keys);
   const open = openBattle(battles);
   const home = () => setScreen({ name: 'home' });
   const viewOf = (targetId: string): BossView | null => {
