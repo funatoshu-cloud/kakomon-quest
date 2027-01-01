@@ -18,5 +18,15 @@
   "code-city-was-city": "2026-12-31",
   "code-airport-iad-name": "2026-12-31",
   "code-airline-lh-name": "2026-12-31",
-  "code-airline-qr-code": "2026-12-31"
+  "code-airline-qr-code": "2026-12-31",
+  "geo-kanko-q221716-pref": "2027-01-01",
+  "geo-kanko-q620860-pref": "2027-01-01",
+  "geo-kanko-q672056-pref": "2027-01-01",
+  "geo-kanko-q648629-in-pref": "2027-01-01",
+  "geo-kanko-q174139-in-pref": "2027-01-01",
+  "geo-kanko-q2844-country": "2027-01-01",
+  "geo-kanko-q3551-country": "2027-01-01",
+  "geo-kanko-q9141-country": "2027-01-01",
+  "geo-kanko-q5513-in-country": "2027-01-01",
+  "geo-kanko-q7343-in-country": "2027-01-01"
 }
