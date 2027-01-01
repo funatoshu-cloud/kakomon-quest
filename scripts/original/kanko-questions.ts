@@ -214,6 +214,7 @@ export interface Batch {
 export const BATCHES: Batch[] = [
   { name: 'kanko-first10', counts: [3, 2, 3, 2] },
   { name: 'kanko-batch2', counts: [9, 9, 6, 6] },
+  { name: 'kanko-batch3', counts: [9, 9, 6, 6] },
 ];
 
 export function batch(b: Batch, exclude: ReadonlySet<string>): Draft[] {

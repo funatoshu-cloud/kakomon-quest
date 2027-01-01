@@ -11,6 +11,7 @@ const read = <T>(p: string) =>
 const BANKS: [string, number][] = [
   ['kanko-first10', 10],
   ['kanko-batch2', 30],
+  ['kanko-batch3', 30],
 ];
 
 describe.each(BANKS)('観光資源の問題集 %s', (name, size) => {

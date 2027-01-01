@@ -64,6 +64,13 @@ export const COMMON_NAMES: Record<string, string> = {
   Q1756307: '園城寺（三井寺）',
   Q11548410: '水城跡',
   Q1377689: '岡山後楽園',
+  // 海外（日本語でよく使われる表記）
+  Q22647: 'トロイ遺跡',
+  Q131013: 'アテネのアクロポリス',
+  Q181123: 'サーンチー',
+  Q31347: '京杭大運河',
+  Q22889: 'バース市街',
+  Q126084: 'アッコ旧市街',
 };
 /** 名所でないもの（日本遺産の物語の項目など）。キーは Wikidata の ID */
 export const NOT_PLACES = new Set(['Q41927' /* 沖縄料理 */]);
@@ -160,7 +167,7 @@ export function build(): KankoBase {
   const world = new Map<string, Place>();
   for (const b of (wd.whs as { results: { bindings: B[] } }).results.bindings) {
     const id = qid(b.i?.value as string);
-    const ja = clean(b.iLabel?.value as string);
+    const ja = COMMON_NAMES[id] ?? clean(b.iLabel?.value as string);
     const iso = b.iso?.value as string;
     if (/^Q\d+$/.test(ja) || !countryJa.has(iso)) continue; // 日本語名のないもの、国名の通称がないもの
     const p = world.get(id);
