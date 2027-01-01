@@ -431,6 +431,12 @@ h3 {
   font-size: 0.75rem;
   font-weight: 700;
 }
+/* 過去問の法令基準日（この日の規則で出題されている） */
+.badge.law {
+  background: var(--sel);
+  color: var(--muted, inherit);
+  font-weight: 400;
+}
 details {
   margin-top: 12px;
 }

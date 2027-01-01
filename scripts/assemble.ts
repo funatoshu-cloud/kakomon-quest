@@ -63,6 +63,8 @@ interface Expl {
       steps?: string[];
       /** 問題ごとの pool（ファイルの pool より優先。中ボスの10問を超えた分を通常戦に回すときなど） */
       pool?: 'practice' | 'midBoss' | 'areaBoss' | 'finalBoss';
+      /** 出題を止める理由（needs_review にする）。現在の規則で確かめていない JR・国内航空など（PLAN §15 決定15） */
+      hold?: string;
     }
   >;
 }
@@ -90,6 +92,7 @@ function main(): void {
       status = 'needs_review';
       notes.push(`${q.id}: 解説が公式の正解と食い違う → needs_review`);
     }
+    if (e.hold) status = 'needs_review';
     return {
       id: q.id,
       format: q.format,
@@ -127,7 +130,10 @@ function main(): void {
     JSON.stringify({ version: 1, contexts: [], questions }, null, 2) + '\n',
   );
   const review = questions.filter((q) => q.status === 'needs_review').length;
-  console.log(`${name}: ${questions.length} 問を組み立て（needs_review ${review}）`);
+  const held = Object.values(ex.explanations).filter((e) => e.hold).length;
+  console.log(
+    `${name}: ${questions.length} 問を組み立て（needs_review ${review}${held ? `、うち保留 ${held}` : ''}）`,
+  );
   for (const n of notes) console.log(`  ${n}`);
 }
 

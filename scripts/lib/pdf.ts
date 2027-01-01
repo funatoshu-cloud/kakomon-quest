@@ -33,12 +33,13 @@ export interface PdfItem {
   h: number;
 }
 
-const WHITESPACE = new Set([0x09, 0x0a, 0x0d, 0x20]);
+const WHITESPACE = new Set([0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x20]);
 /**
  * 空白扱いされる符号のうち、数字フォントで字に使われうるもの。数字フォントは符号 02 から順に
  * 10 個ほどしか使わないので 0x20 は対象外（全角幅の本物の空白がある）。
  */
-const HIDDEN_CODES = new Set([0x09, 0x0a, 0x0d]);
+// 0x0b・0x0c も pdfjs が空白にする（令和4・6年度の国内実務で、数字の 2 が 0x0b だった）
+const HIDDEN_CODES = new Set([0x09, 0x0a, 0x0b, 0x0c, 0x0d]);
 
 export async function openPdf(
   data: Uint8Array,

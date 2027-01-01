@@ -5,6 +5,7 @@
  * 使い方: npx tsx scripts/extract.ts <年度> <科目> <問題テキスト> <正解表PDF>
  * 例:     npx tsx scripts/extract.ts 5 gyoho 2023_eqq01.txt 2023_examsogo_correctan.pdf
  * 一部だけ: --only=5-20,25 を付けると、その設問番号だけを出す（出力は r{年度}-{科目}-only.json）
+ * 出力名: --out=r4-kokunai-fare のように付けると、その名前で出す（-only を上書きしないため）
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -72,7 +73,8 @@ if (expectedNos.join() !== gotNos.join()) {
 }
 
 mkdirSync(join(root, 'content/private/raw'), { recursive: true });
-const file = `r${year}-${subject}${only ? '-only' : ''}.json`;
+const outArg = process.argv.find((a) => a.startsWith('--out='))?.slice('--out='.length);
+const file = outArg ? `${outArg}.json` : `r${year}-${subject}${only ? '-only' : ''}.json`;
 writeFileSync(
   join(root, 'content/private/raw', file),
   JSON.stringify(

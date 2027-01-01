@@ -8,7 +8,10 @@ import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeHex, isUnmapped, openPdf, pageItems, type PdfItem } from './lib/pdf';
 
-/** フォント名 → 符号（16進2桁）→ 文字。見本画像を目で見て作る（scripts/glyph-specimen.ts）。 */
+/**
+ * フォント名 → 符号（16進2桁）→ 文字。見本画像を目で見て作る（scripts/glyph-specimen.ts）。
+ * 記号フォントで字が誤って対応している場合は、その字をキーにする（scripts/page-image.ts で確かめる）。
+ */
 export type GlyphMap = Record<string, Record<string, string>>;
 
 export async function pdfToText(
@@ -27,7 +30,8 @@ export async function pdfToText(
             missing.add(`${it.font}（位置不明）`);
             return ch;
           }
-          if (!isUnmapped(ch)) return ch;
+          // 記号フォントの字が別の字になっている場合は、字そのものをキーにして直す（例: 或 → →）
+          if (!isUnmapped(ch)) return glyphs[it.font]?.[ch] ?? ch;
           const mapped = glyphs[it.font]?.[codeHex(ch)];
           if (mapped === undefined) {
             missing.add(`${it.font}:${codeHex(ch)}`);

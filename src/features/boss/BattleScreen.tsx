@@ -3,6 +3,7 @@
  * 戦闘中は正誤を出さない。選択はその都度下書きに保存する。期限が来たら自動で提出する。
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { lawBasisText } from '../../domain/lawBasis';
 import { bossName } from '../../domain/rewards';
 import { saveBattleFinish, saveDraft, metaOf, type AttemptMeta } from '../../db/repo';
 import {
@@ -120,6 +121,9 @@ export function BattleScreen({ battle, initialDraft, lib, onPause, onFinished }:
       <p className="meta">
         {bossName(battle.kind, battle.targetId)} ・ 問 {draft.index + 1}/{total} ・ {q.points} 点
         {q.format === 'multi' ? ' ・ すべて選ぶ' : ' ・ 一つ選ぶ'}
+        {lawBasisText(q.lawBasisDate) && (
+          <span className="badge law">{lawBasisText(q.lawBasisDate)}の規則</span>
+        )}
       </p>
       <h1 className="prompt">
         <Yomi text={q.prompt} />

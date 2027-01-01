@@ -10,7 +10,11 @@ import { parseQuestionBank } from '../src/content/load';
 import { withReadings } from './readings';
 import type { Question, QuestionBank } from '../src/content/schema';
 
-/** 現在も正しいと確認するまで needs_review にするグループ（PLAN.md §6）。 */
+/**
+ * 現在も正しいと確認するまで needs_review にするグループ（PLAN.md §10）。
+ * 例外: 過去問は試験の法令基準日（lawBasisDate）を表示すれば出題してよい（§15 決定15）。
+ * JR・国内航空は assemble の hold で needs_review にする。
+ */
 const NEEDS_CURRENT_CHECK = ['kokunai.fare', 'kaigai.fare', 'kaigai.immigration'];
 /** 解説で使ってはいけない、選択肢の記号での指し方。 */
 const SYMBOL_REF = /(選択肢|肢)\s*[アイウエオ1-4１-４]|[アイウエオ]は(正しい|誤り)|「[アイウエオ]」/;
@@ -28,9 +32,10 @@ export function lintPastQuestion(q: Question): string[] {
   if (
     q.status === 'active' &&
     NEEDS_CURRENT_CHECK.includes(q.category) &&
-    q.explanation.status !== 'verified'
+    q.explanation.status !== 'verified' &&
+    !q.lawBasisDate
   ) {
-    errors.push('運賃・料金・出入国は確認するまで needs_review');
+    errors.push('運賃・料金・出入国は、法令基準日を付けるか確認するまで needs_review');
   }
   if (q.status === 'active' && q.answer.length === 0) errors.push('正解のない active');
   const texts = [

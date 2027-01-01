@@ -24,10 +24,13 @@ describe('lintPastQuestion', () => {
     expect(lintPastQuestion(q)).toContain('ID の番号と source.questionNo が違う');
   });
 
-  it('運賃の未確認問題が active なら違反', () => {
+  it('運賃の未確認問題が active なら違反。法令基準日があれば出題してよい（決定15）', () => {
     const q = { ...fake(), category: 'kokunai.fare' as const };
-    expect(lintPastQuestion(q)).toContain('運賃・料金・出入国は確認するまで needs_review');
+    expect(lintPastQuestion(q)).toContain(
+      '運賃・料金・出入国は、法令基準日を付けるか確認するまで needs_review',
+    );
     expect(lintPastQuestion({ ...q, status: 'needs_review' })).toEqual([]);
+    expect(lintPastQuestion({ ...q, lawBasisDate: '2024-08-01' })).toEqual([]);
   });
 
   it('解説で記号を使うと違反', () => {
