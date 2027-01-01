@@ -31,6 +31,7 @@
   - 問題を作る: `npx tsx scripts/original/questions.ts`
   - 地理総合の大ボス（30問）: `npx tsx scripts/original/boss-geo.ts`。ボス用で生成器が作った問題は、確認日なしで active にする（自動検査だけ。`tests/unit/boss-geo.test.ts` が正解を照合表から計算し直す）
   - 照合用ページ: `npx tsx scripts/review.ts content/original/<name>.json`
+- 地理（PLAN §6-7、決定16）: 本人の教材はユーキャンの観光資源の本。その問題、解説、地図、イラスト、ページの写真を取り込まない。基本リスト `content/original/tables/kanko-base.json` は公的な一覧からコードで作る。苦手リスト `content/private/geo/weak.txt`（`*` は間違えた名称）から作った問題と `focus` は `content/private/` に出す。名称があいまいなら本人に聞く。大ボスは現行の `geo-boss.json` を使い、通常戦で同じ問題（名所と形式の組）を作らない。
 - 生成問題の ID は `gen.<生成器ID>.v<版>.<種>`。DB の questions には保存しない。
 - 読み仮名（PLAN §6-9）: 長押しで吹き出しに出す。読みはビルド時に付け、問題集の `readings` に入れる。台帳は `content/original/readings.json`（コミット）、`content/sample/readings.json`（コミット）、`content/private/readings.json`。辞書の読みは推測なので、本人が確認するまで未確認と表示する。読みの誤りは本人の指示で `from: 'manual'` に直す。照合用ページの例文にボス用の問題を使わない。報告では過去問の語を出さず件数だけを出す。
   - 地名の読み: `npx tsx scripts/original/fetch-kana.ts`（Wikidata P1814）
