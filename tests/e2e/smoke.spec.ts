@@ -166,6 +166,21 @@ test('問題の読み込み: 正しいファイルは上書き、壊れたファ
   await noHorizontalScroll(page);
 });
 
+test('問題の読み込み: まとめて選ぶと全部読み、壊れたファイルだけ名前つきで報告する', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '設定' }).click();
+  const input = page.locator('input[type=file]').first();
+  const sample = readFileSync('content/sample/questions.json');
+  await input.setInputFiles([
+    { name: 'a.json', mimeType: 'application/json', buffer: sample },
+    { name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1}') },
+    { name: 'b.json', mimeType: 'application/json', buffer: sample },
+  ]);
+  await expect(page.getByRole('status')).toHaveText('2 ファイルを読み込みました（新規 0 問、更新 24 問）');
+  await expect(page.getByRole('alert')).toContainText('bad.json: ');
+  await noHorizontalScroll(page);
+});
+
 test('Phase 2 の端末データ（DB version 1）を開いても履歴が残る', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('過去問クエスト');

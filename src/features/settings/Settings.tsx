@@ -5,6 +5,14 @@ import { DAILY_GOALS } from '../../domain/progress';
 import { importJson, setMeta, type ImportResult } from '../../db/repo';
 import { LESSON_SIZES, type LessonSize } from '../data';
 
+interface FilesResult {
+  /** 読み込めたファイルの数 */
+  files: number;
+  added: number;
+  updated: number;
+  failed: { name: string; errors: string[] }[];
+}
+
 interface Props {
   size: LessonSize;
   goal: number;
@@ -13,21 +21,31 @@ interface Props {
 }
 
 export function Settings({ size, goal, onBack, onChanged }: Props) {
-  const [result, setResult] = useState<ImportResult | null>(null);
+  const [result, setResult] = useState<FilesResult | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const onFile = async (file: File | undefined) => {
-    if (!file) return;
+  /** 選んだファイルを順に読み込む。1つが失敗しても残りは読み込む */
+  const onFiles = async (list: FileList | null) => {
+    const files = list ? [...list] : [];
+    if (!files.length) return;
     setBusy(true);
-    try {
-      const r = await importJson(await file.text());
-      setResult(r);
-      if (r.ok) onChanged();
-    } catch {
-      setResult({ ok: false, added: 0, updated: 0, errors: ['ファイルを読めませんでした'] });
-    } finally {
-      setBusy(false);
+    const total: FilesResult = { files: 0, added: 0, updated: 0, failed: [] };
+    for (const file of files) {
+      let r: ImportResult;
+      try {
+        r = await importJson(await file.text());
+      } catch {
+        r = { ok: false, added: 0, updated: 0, errors: ['ファイルを読めませんでした'] };
+      }
+      if (r.ok) {
+        total.files += 1;
+        total.added += r.added;
+        total.updated += r.updated;
+      } else total.failed.push({ name: file.name, errors: r.errors });
     }
+    setResult(total);
+    if (total.files) onChanged();
+    setBusy(false);
   };
 
   return (
@@ -42,28 +60,41 @@ export function Settings({ size, goal, onBack, onChanged }: Props) {
       <section>
         <h2>問題の読み込み</h2>
         <p className="meta">
-          validate で作った JSON を選びます。同じ ID の問題は上書きし、回答の記録は残します。
+          validate で作った JSON を選びます（まとめて選べます）。同じ ID
+          の問題は上書きし、回答の記録は残します。
         </p>
         <label className="btn file">
           {busy ? '読み込み中…' : 'ファイルを選ぶ'}
           <input
             type="file"
             accept="application/json,.json"
-            onChange={(e) => void onFile(e.target.files?.[0])}
+            multiple
+            onChange={(e) => {
+              void onFiles(e.target.files);
+              e.target.value = '';
+            }}
           />
         </label>
-        {result?.ok && (
+        {result && result.files > 0 && (
           <p role="status">
+            {result.files + result.failed.length > 1 ? `${result.files} ファイルを` : ''}
             読み込みました（新規 {result.added} 問、更新 {result.updated} 問）
           </p>
         )}
-        {result && !result.ok && (
+        {result && result.failed.length > 0 && (
           <div role="alert" className="error">
-            <p>読み込めませんでした。</p>
+            <p>
+              読み込めませんでした{result.failed.length > 1 ? `（${result.failed.length} ファイル）` : ''}。
+            </p>
             <ul>
-              {result.errors.slice(0, 10).map((e, i) => (
-                <li key={i}>{e}</li>
-              ))}
+              {result.failed.flatMap((f) =>
+                f.errors.slice(0, 10).map((e, i) => (
+                  <li key={`${f.name}-${i}`}>
+                    {result.files + result.failed.length > 1 ? `${f.name}: ` : ''}
+                    {e}
+                  </li>
+                )),
+              )}
             </ul>
           </div>
         )}
