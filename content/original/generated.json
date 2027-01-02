@@ -32,6 +32,38 @@
       {
         "id": "gen.jr-fare.v1.711088"
       }
+    ],
+    "fare-jr-express-first10": [
+      {
+        "id": "gen.jr-express-season.v1.657266"
+      },
+      {
+        "id": "gen.jr-express-season.v1.879647"
+      },
+      {
+        "id": "gen.jr-express-free.v1.723817"
+      },
+      {
+        "id": "gen.jr-express-free.v1.168579"
+      },
+      {
+        "id": "gen.jr-express-green.v1.306620"
+      },
+      {
+        "id": "gen.jr-express-green.v1.861858"
+      },
+      {
+        "id": "gen.jr-express-child.v1.350497"
+      },
+      {
+        "id": "gen.jr-express-child.v1.572878"
+      },
+      {
+        "id": "gen.jr-express-transfer.v1.86828"
+      },
+      {
+        "id": "gen.jr-express-transfer.v1.864447"
+      }
     ]
   }
 }

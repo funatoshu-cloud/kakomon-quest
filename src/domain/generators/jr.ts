@@ -13,7 +13,19 @@ export const JR_VERSION = 1;
 const RETRIEVED = '2027-01-02';
 const RULE_URL = 'https://railway.jr-central.co.jp/ticket-rule/';
 
-export const JR_RULES = ['validity', 'validity-date', 'child', 'student', 'stopover', 'fare'] as const;
+export const JR_RULES = [
+  'validity',
+  'validity-date',
+  'child',
+  'student',
+  'stopover',
+  'fare',
+  'express-season',
+  'express-free',
+  'express-green',
+  'express-child',
+  'express-transfer',
+] as const;
 export type JrRule = (typeof JR_RULES)[number];
 
 const SOURCES: Record<JrRule, { page: string; title: string }> = {
@@ -23,6 +35,11 @@ const SOURCES: Record<JrRule, { page: string; title: string }> = {
   student: { page: 'rule08.html', title: '割引乗車券（学生割引乗車券）' },
   stopover: { page: 'rule05.html', title: '途中下車' },
   fare: { page: 'rule13.html', title: '運賃が異なる3社間を利用する場合（キロ程の通算と端数の切り上げの例）' },
+  'express-season': { page: 'rule30.html', title: '特急券（シーズン別の指定席特急料金）' },
+  'express-free': { page: 'rule28.html', title: '特急券' },
+  'express-green': { page: 'rule41.html', title: 'グリーン券（特急・急行のグリーン料金）' },
+  'express-child': { page: 'rule06.html', title: 'おとなとこども' },
+  'express-transfer': { page: 'rule31.html', title: '特急券（新幹線の特急料金）' },
 };
 
 const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
@@ -417,6 +434,242 @@ function uniqNumbers(opts: Option[], _rng: Rng, right: number): Option[] | null 
   return out.length === 4 ? out : null;
 }
 
+// ---------- 新幹線の特急料金とグリーン料金（rule28〜31、rule41、rule06） ----------
+
+export type Season = '通常期' | '最繁忙期' | '繁忙期' | '閑散期';
+export const SEASON_DELTA: Record<Season, number> = { 通常期: 0, 最繁忙期: 400, 繁忙期: 200, 閑散期: -200 };
+/** 自由席特急料金は通常期の指定席特急料金から530円引き。グリーン車の特急料金は乗車日の指定席特急料金から530円引き */
+export const FREE_SEAT_OFF = 530;
+
+/** 指定席特急料金（シーズン別） */
+export const reservedExpress = (normal: number, season: Season) => normal + SEASON_DELTA[season];
+/** 自由席特急料金（乗車日にかかわらず） */
+export const freeExpress = (normal: number) => normal - FREE_SEAT_OFF;
+/** グリーン車を使うときの特急料金 */
+export const greenCarExpress = (normal: number, season: Season) =>
+  reservedExpress(normal, season) - FREE_SEAT_OFF;
+/** こどもの特急料金: 半額、5円のは数は切り捨て */
+export const childExpress = (adult: number) => floor10(adult / 2);
+
+/** 架空の特急・急行のグリーン料金表（帯は実際の表に合わせる） */
+export const GREEN_BANDS: { to: number; fare: number; label: string }[] = [
+  { to: 100, fare: 1200, label: '100kmまで' },
+  { to: 200, fare: 2600, label: '200kmまで' },
+  { to: 400, fare: 3900, label: '400kmまで' },
+  { to: 600, fare: 5100, label: '600kmまで' },
+  { to: 800, fare: 6300, label: '800kmまで' },
+  { to: Infinity, fare: 7400, label: '801km以上' },
+];
+export const greenFare = (km: number) => {
+  const k = Math.ceil(km);
+  return (GREEN_BANDS.find((b) => k <= b.to) as { fare: number }).fare;
+};
+const greenTable = () =>
+  [
+    '【架空の特急・急行のグリーン料金表】',
+    GREEN_BANDS.map((b) => `${b.label} ${yen(b.fare)}`).join(' / '),
+  ].join('\n');
+
+const SEASONS: Season[] = ['最繁忙期', '繁忙期', '閑散期'];
+const pick = <T>(rng: Rng, xs: readonly T[]): T => xs[Math.floor(rng() * xs.length)] as T;
+const normalFare = (rng: Rng) => int(rng, 200, 900) * 10 + 0;
+
+function expressSeason(rng: Rng): Built {
+  const n = normalFare(rng);
+  const season = pick(rng, SEASONS);
+  const right = reservedExpress(n, season);
+  const others = SEASONS.filter((x) => x !== season).map((x) => reservedExpress(n, x));
+  const cands: Option[] = [
+    {
+      text: yen(right),
+      why: `${season}は通常期の指定席特急料金${SEASON_DELTA[season] > 0 ? `に${SEASON_DELTA[season]}円増し` : `から${-SEASON_DELTA[season]}円引き`}。${yen(n)} → ${yen(right)}。`,
+      correct: true,
+    },
+    ...others.map((x, i) => ({
+      text: yen(x),
+      why: `${SEASONS.filter((y) => y !== season)[i]}の額。最繁忙期は400円増し、繁忙期は200円増し、閑散期は200円引き。`,
+    })),
+    { text: yen(n), why: '通常期の額のまま。指定席特急料金はシーズン別になる。' },
+  ];
+  return {
+    prompt: `新幹線の、ある区間の通常期の指定席特急料金は ${yen(n)}（架空の料金）である。この区間を${season}に普通車指定席で乗車するときの、おとな1人の特急料金はいくらか。（シーズン別の指定席特急料金が適用される新幹線とする）`,
+    options: uniq(cands, rng, () => yen(n - FREE_SEAT_OFF), '530円引きは自由席やグリーン車の場合。'),
+    keyPoint:
+      '指定席特急料金はシーズン別: 通常期を基準に、最繁忙期は400円増し、繁忙期は200円増し、閑散期は200円引き。',
+    steps: [
+      `通常期 ${yen(n)}`,
+      `${season} ${SEASON_DELTA[season] >= 0 ? '+' : '−'}${Math.abs(SEASON_DELTA[season])}円 → ${yen(right)}`,
+    ],
+  };
+}
+
+function expressFree(rng: Rng): Built {
+  const n = normalFare(rng);
+  const season = pick(rng, SEASONS);
+  const right = freeExpress(n);
+  return {
+    prompt: `新幹線の、ある区間の通常期の指定席特急料金は ${yen(n)}（架空の料金）である。この区間を${season}に全区間普通車自由席で乗車するときの、おとな1人の特急料金はいくらか。（シーズン別の指定席特急料金が適用される新幹線とする）`,
+    options: [
+      {
+        text: yen(right),
+        why: `自由席特急料金は、乗車日にかかわらず通常期の指定席特急料金から530円引き。${yen(n)} − 530円 = ${yen(right)}。`,
+        correct: true,
+      },
+      {
+        text: yen(reservedExpress(n, season) - FREE_SEAT_OFF),
+        why: `${season}の増減を加えている。自由席特急料金はシーズンによって変わらない。`,
+      },
+      {
+        text: yen(reservedExpress(n, season)),
+        why: `${season}の指定席特急料金。自由席は通常期の指定席特急料金から530円引き。`,
+      },
+      { text: yen(n - 1000), why: '自由席の割引は530円。' },
+    ],
+    keyPoint: '自由席特急料金は、乗車日にかかわらず、通常期の指定席特急料金から530円引き。',
+    steps: [`通常期の指定席特急料金 ${yen(n)}`, `自由席はシーズンに関係なく 530円引き → ${yen(right)}`],
+  };
+}
+
+function expressGreen(rng: Rng): Built {
+  const n = normalFare(rng);
+  const season = pick(rng, SEASONS);
+  const km = kmAwayFromEdges(rng, 60, 1000, [100, 200, 400, 600, 800]);
+  const g = greenFare(km);
+  const exp = greenCarExpress(n, season);
+  const right = exp + g;
+  return {
+    prompt: [
+      `新幹線の、ある区間（営業キロ ${km1(km)}）の通常期の指定席特急料金は ${yen(n)}（架空の料金）である。この区間を${season}にグリーン車で乗車するときの、おとな1人の特急料金とグリーン料金の合計額はいくらか。（シーズン別の指定席特急料金が適用される新幹線とする）`,
+      greenTable(),
+    ].join('\n'),
+    options: [
+      {
+        text: yen(right),
+        why: `特急料金は${season}の指定席特急料金 ${yen(reservedExpress(n, season))} から530円引きで ${yen(exp)}。グリーン料金 ${yen(g)} を足して ${yen(right)}。`,
+        correct: true,
+      },
+      {
+        text: yen(reservedExpress(n, season) + g),
+        why: 'グリーン車を使うときは、特急料金が指定席特急料金から530円引きになる。',
+      },
+      {
+        text: yen(freeExpress(n) + g),
+        why: `シーズンの増減を入れていない。グリーン車の特急料金は、乗車日（${season}）の指定席特急料金から530円引き。`,
+      },
+      {
+        text: yen(exp + (GREEN_BANDS.find((b) => b.fare > g)?.fare ?? g - 1000)),
+        why: `グリーン料金の帯を読み違えている。${km1(km)}は${GREEN_BANDS.find((b) => b.fare === g)?.label}の ${yen(g)}。`,
+      },
+    ],
+    keyPoint:
+      'グリーン車の特急料金は、乗車日の普通車指定席特急料金から530円引き。これにグリーン料金（営業キロで決まる）を足す。',
+    steps: [
+      `指定席特急料金（${season}） ${yen(n)} ${SEASON_DELTA[season] >= 0 ? '+' : '−'} ${Math.abs(SEASON_DELTA[season])}円 = ${yen(reservedExpress(n, season))}`,
+      `グリーン車なので 530円引き → ${yen(exp)}`,
+      `グリーン料金（${km1(km)}） ${yen(g)}`,
+      `合計 ${yen(right)}`,
+    ],
+  };
+}
+
+function expressChild(rng: Rng): Built {
+  const n = normalFare(rng);
+  const km = kmAwayFromEdges(rng, 60, 1000, [100, 200, 400, 600, 800]);
+  const g = greenFare(km);
+  const adultExp = greenCarExpress(n, '通常期');
+  const cexp = childExpress(adultExp);
+  const right = cexp + g;
+  return {
+    prompt: [
+      `新幹線の、ある区間（営業キロ ${km1(km)}）の通常期の指定席特急料金は ${yen(n)}（架空の料金）である。この区間を通常期に10歳の小学生1人がグリーン車で乗車するときの、特急料金とグリーン料金の合計額はいくらか。`,
+      greenTable(),
+    ].join('\n'),
+    options: [
+      {
+        text: yen(right),
+        why: `特急料金はおとなの ${yen(adultExp)}（${yen(n)} − 530円）の半額で ${yen(cexp)}。グリーン料金はこどもも同額の ${yen(g)}。合計 ${yen(right)}。`,
+        correct: true,
+      },
+      {
+        text: yen(cexp + floor10(g / 2)),
+        why: 'グリーン料金まで半額にしている。グリーン料金はおとなとこどもで同額。',
+      },
+      { text: yen(childExpress(n) + g), why: 'グリーン車の530円引きをしていない。' },
+      { text: yen(adultExp + g), why: 'おとなの額。こどもの特急料金は半額になる。' },
+    ],
+    keyPoint: 'こどもの特急料金はおとなの半額（5円のは数は切り捨て）。グリーン料金はおとなと同額。',
+    steps: [
+      `おとなの特急料金（グリーン車） ${yen(n)} − 530円 = ${yen(adultExp)}`,
+      `こどもは半額 → ${yen(cexp)}`,
+      `グリーン料金（同額） ${yen(g)}`,
+      `合計 ${yen(right)}`,
+    ],
+  };
+}
+
+function expressTransfer(rng: Rng): Built {
+  const ab = int(rng, 150, 450) * 10;
+  const bc = int(rng, 150, 450) * 10;
+  const ac = Math.round(((ab + bc) * 0.72) / 10) * 10;
+  const partFree = rng() < 0.5;
+  const table = [
+    '【架空の新幹線の通常期の指定席特急料金】',
+    `A駅〜B駅 ${yen(ab)} / B駅〜C駅 ${yen(bc)} / A駅〜C駅 ${yen(ac)}`,
+  ];
+  if (partFree) {
+    return {
+      prompt: [
+        'おとな1人が通常期に、A駅からB駅まで新幹線の普通車自由席、B駅で改札口を出ずに乗り継ぎ、B駅からC駅まで普通車指定席を利用する。特急料金はいくらか。',
+        ...table,
+      ].join('\n'),
+      options: [
+        {
+          text: yen(ac),
+          why: `改札口を出ずに乗り継ぐので全区間を通しで計算する。一部区間でも指定席を使うと全区間の指定席特急料金になる（A駅〜C駅 ${yen(ac)}）。`,
+          correct: true,
+        },
+        {
+          text: yen(ac - FREE_SEAT_OFF),
+          why: '全区間を自由席として計算している。一部区間で指定席を使うと、全区間の指定席特急料金になる。',
+        },
+        {
+          text: yen(ab - FREE_SEAT_OFF + bc),
+          why: '区間ごとに分けて計算している。改札口を出なければ通しで計算する。',
+        },
+        {
+          text: yen(ab + bc),
+          why: '区間ごとの指定席特急料金を足している。改札口を出なければ通しで計算する。',
+        },
+      ],
+      keyPoint:
+        '新幹線の改札口を出ずに乗り継ぐと、特急料金は全乗車区間を通しで計算する。一部区間で指定席を使うと、全区間の指定席特急料金。',
+      steps: [
+        '改札口を出ずに乗り継ぐ → A駅〜C駅を通しで計算',
+        `一部区間が指定席 → 全区間の指定席特急料金 ${yen(ac)}`,
+      ],
+    };
+  }
+  return {
+    prompt: [
+      'おとな1人が通常期に、A駅からB駅まで新幹線の普通車指定席、B駅で改札口を出ずに別の新幹線の列車に乗り継ぎ、B駅からC駅まで普通車指定席を利用する。特急料金はいくらか（乗り継ぎは通しで計算できない例外に当たらないものとする）。',
+      ...table,
+    ].join('\n'),
+    options: [
+      {
+        text: yen(ac),
+        why: `改札口を出ずに乗り継ぐので全区間を通しで計算し、A駅〜C駅の ${yen(ac)}。`,
+        correct: true,
+      },
+      { text: yen(ab + bc), why: '列車ごとに分けて計算している。改札口を出なければ通しで計算する。' },
+      { text: yen(ac - FREE_SEAT_OFF), why: '530円引きは自由席やグリーン車の場合。' },
+      { text: yen(ac + 200), why: '通常期にシーズンの増額はない。' },
+    ],
+    keyPoint:
+      '新幹線の改札口を出なければ、2つ以上の列車を乗り継いでも特急料金は全乗車区間を通しで計算する（東京駅での乗り継ぎなどの例外を除く）。',
+    steps: ['改札口を出ずに乗り継ぐ → A駅〜C駅を通しで計算', `A駅〜C駅の指定席特急料金 ${yen(ac)}`],
+  };
+}
+
 /** 規則と種から問題を作る。同じ種なら同じ問題 */
 export function jrQuestion(rule: JrRule, seed: number): Question {
   const rng = rngFrom(seed);
@@ -431,6 +684,16 @@ export function jrQuestion(rule: JrRule, seed: number): Question {
             ? student(rng, seed % 3 === 0)
             : rule === 'stopover'
               ? stopover(rng)
-              : fare(rng);
+              : rule === 'fare'
+                ? fare(rng)
+                : rule === 'express-season'
+                  ? expressSeason(rng)
+                  : rule === 'express-free'
+                    ? expressFree(rng)
+                    : rule === 'express-green'
+                      ? expressGreen(rng)
+                      : rule === 'express-child'
+                        ? expressChild(rng)
+                        : expressTransfer(rng);
   return assemble(rule, seed, built, rng);
 }

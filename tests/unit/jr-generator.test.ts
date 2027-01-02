@@ -9,6 +9,12 @@ import {
   JR_RULES,
   studentFare,
   validityDays,
+  reservedExpress,
+  freeExpress,
+  greenCarExpress,
+  childExpress,
+  greenFare,
+  GREEN_BANDS,
 } from '../../src/domain/generators/jr';
 import { parseGeneratedId } from '../../src/domain/reviewKey';
 
@@ -57,6 +63,32 @@ describe('JR の規則（JR東海「きっぷのルール」の記述と例）',
       }
       expect(b.fare % 10).toBe(0);
     });
+  });
+});
+
+describe('新幹線の特急料金とグリーン料金（rule28〜31、rule41、rule06）', () => {
+  it('シーズン別: 最繁忙期+400円、繁忙期+200円、閑散期−200円', () => {
+    expect(reservedExpress(5000, '通常期')).toBe(5000);
+    expect(reservedExpress(5000, '最繁忙期')).toBe(5400);
+    expect(reservedExpress(5000, '繁忙期')).toBe(5200);
+    expect(reservedExpress(5000, '閑散期')).toBe(4800);
+  });
+  it('自由席は乗車日にかかわらず通常期の指定席から530円引き', () => {
+    expect(freeExpress(5000)).toBe(4470);
+  });
+  it('グリーン車の特急料金は乗車日の指定席特急料金から530円引き', () => {
+    expect(greenCarExpress(5000, '最繁忙期')).toBe(4870);
+    expect(greenCarExpress(5000, '閑散期')).toBe(4270);
+  });
+  it('こどもの特急料金は半額で5円のは数は切り捨て', () => {
+    expect(childExpress(4470)).toBe(2230);
+    expect(childExpress(4460)).toBe(2230);
+  });
+  it('グリーン料金は営業キロの帯（端数は切り上げ）、帯は実際の表と同じ区切り', () => {
+    expect(GREEN_BANDS.map((b) => b.to)).toEqual([100, 200, 400, 600, 800, Infinity]);
+    expect(greenFare(100)).toBe(GREEN_BANDS[0]!.fare);
+    expect(greenFare(100.1)).toBe(GREEN_BANDS[1]!.fare);
+    expect(greenFare(801)).toBe(GREEN_BANDS[5]!.fare);
   });
 });
 
