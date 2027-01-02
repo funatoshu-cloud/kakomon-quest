@@ -615,6 +615,22 @@ h3 {
   font-size: 0.75rem;
   font-weight: 700;
 }
+/* 生成問題: 運賃表は架空（決定23） */
+.badge.fict {
+  background: var(--sel);
+  color: var(--muted, inherit);
+}
+.prompt.pre {
+  white-space: pre-line;
+}
+.keypoint .steps {
+  margin: 6px 0 8px;
+  padding-left: 1.4em;
+  font-size: 0.92rem;
+}
+.keypoint .steps li + li {
+  margin-top: 2px;
+}
 /* 過去問の法令基準日（この日の規則で出題されている） */
 .badge.law {
   background: var(--sel);

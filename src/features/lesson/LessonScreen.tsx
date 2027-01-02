@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { isGenerated } from '../../domain/generators';
 import { Plane } from '../icons';
 import { lawBasisText } from '../../domain/lawBasis';
 import { commitStep, metaOf, reportQuestion, saveSession } from '../../db/repo';
@@ -119,11 +120,12 @@ export function LessonScreen({ initial, lib, onExit, onFinish }: Props) {
         {q.format === 'multi' ? 'すべて選ぶ' : '一つ選ぶ'}
         {q.source.kind === 'past' && ` ・ 令和${q.source.year}年度 問${q.source.questionNo}`}
         {q.source.kind === 'original' && <span className="badge own">自作</span>}
+        {isGenerated(q) && <span className="badge fict">架空の額</span>}
         {lawBasisText(q.lawBasisDate) && (
           <span className="badge law">{lawBasisText(q.lawBasisDate)}の規則</span>
         )}
       </p>
-      <h1 className="prompt">
+      <h1 className={isGenerated(q) ? 'prompt pre' : 'prompt'}>
         <Yomi text={q.prompt} />
       </h1>
       {context && (

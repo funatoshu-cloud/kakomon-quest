@@ -85,7 +85,8 @@ export function practicePool(
         (q.pool === 'midBoss' && beaten.has(q.category)) ||
         (q.pool === 'areaBoss' && !!q.bossTarget && beatenAreas.has(q.bossTarget))),
   );
-  const hasReal = ready.some((q) => !isSample(q));
+  // 生成問題だけでは、サンプルを隠さない（取り込んだ問題集があるときだけ隠す）
+  const hasReal = ready.some((q) => !isSample(q) && !q.id.startsWith('gen.'));
   return ready.filter((q) => !hasReal || !isSample(q));
 }
 

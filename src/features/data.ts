@@ -1,8 +1,10 @@
 /** 画面が使うデータの読み出しと、初回起動の準備。 */
+import generatedJson from '../../content/original/generated.json';
 import sampleJson from '../../content/sample/questions.json';
 import type { AreaId } from '../config/areas';
 import { questionBankSchema, type Question, type QuestionContext } from '../content/schema';
 import { areaOfTarget } from '../domain/areaBoss';
+import { generatedQuestions, isGenerated } from '../domain/generators';
 import { db } from '../db/db';
 import {
   loadFocus,
@@ -47,13 +49,15 @@ export interface Library {
 }
 
 export async function loadLibrary(): Promise<Library> {
-  const [all, contexts, readings, battles, focus] = await Promise.all([
+  const [stored, contexts, readings, battles, focus] = await Promise.all([
     db.questions.toArray(),
     db.contexts.toArray(),
     db.readings.toArray(),
     db.battles.toArray(),
     loadFocus(),
   ]);
+  // 生成問題は DB に保存せず、同梱の ID の一覧から毎回作り直す（決定23）
+  const all = [...stored, ...generatedQuestions(generatedJson)];
   const beaten = new Set(battles.filter((b) => b.kind === 'midBoss' && b.won).map((b) => b.targetId));
   const beatenAreas = new Set(
     battles.filter((b) => b.kind === 'areaBoss' && b.won).map((b) => areaOfTarget(b.targetId) ?? ''),
@@ -72,7 +76,7 @@ export async function loadLibrary(): Promise<Library> {
     lessonPool: toLessonQuestions(pool, focus),
     byId: new Map(all.map((q) => [q.id, q])),
     contexts: new Map(contexts.map((c) => [c.id, c])),
-    hasPast: pool.some((q) => !q.id.startsWith('sample-')),
+    hasPast: pool.some((q) => !q.id.startsWith('sample-') && !isGenerated(q)),
     dict: makeDictionary(readings),
     midBoss,
     areaBoss,

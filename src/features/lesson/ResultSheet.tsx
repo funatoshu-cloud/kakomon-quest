@@ -91,6 +91,15 @@ export function ResultSheet({ question: q, pending, order, reported, onGuess, on
           <p>
             <Yomi text={ex.keyPoint} />
           </p>
+          {ex.steps && ex.steps.length > 0 && (
+            <ol className="steps">
+              {ex.steps.map((x, i) => (
+                <li key={i}>
+                  <Yomi text={x} />
+                </li>
+              ))}
+            </ol>
+          )}
           <p className="ref">
             参照: <Yomi text={ex.reference} />
             {ex.status === 'draft' && <span className="badge">未確認</span>}
