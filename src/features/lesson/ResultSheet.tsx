@@ -1,6 +1,7 @@
 import type { Question } from '../../content/schema';
 import { grade } from '../../domain/scoring';
 import { Yomi } from '../Furigana';
+import { Mascot } from '../Mascot';
 import type { Pending } from '../../domain/session';
 
 interface Props {
@@ -67,7 +68,10 @@ export function ResultSheet({ question: q, pending, order, reported, onGuess, on
   return (
     <div className="sheet result-sheet open" role="dialog" aria-modal="false" aria-label="答え合わせ">
       <div className={`verdict ${pending.correct ? 'ok' : 'ng'}`} aria-live="polite">
-        <span aria-hidden="true">{pending.correct ? '○' : '×'}</span> {pending.correct ? '正解' : '不正解'}
+        <span>
+          <span aria-hidden="true">{pending.correct ? '○' : '×'}</span> {pending.correct ? '正解' : '不正解'}
+        </span>
+        <Mascot key={q.id} mood={pending.correct ? 'happy' : 'worried'} width={76} />
       </div>
       <div className="sheet-body">
         {yourWrong}

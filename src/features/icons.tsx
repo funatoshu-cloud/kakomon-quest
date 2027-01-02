@@ -28,6 +28,43 @@ export function Plane({ size = 20, angle = 0 }: { size?: number; angle?: number 
   );
 }
 
+/** 判子の中身（48×48 の座標）。Stamp とマスコットで使う */
+export function StampMark({ text, label }: { text?: string; label?: string }) {
+  return (
+    <g transform="rotate(-14 24 24)">
+      <circle cx="24" cy="24" r="23" className="stamp-paper" />
+      <circle cx="24" cy="24" r="18.5" fill="none" className="stamp-ink" strokeWidth="2.6" />
+      {text ? (
+        <text
+          x="24"
+          y={label ? 22 : 25}
+          textAnchor="middle"
+          dominantBaseline="central"
+          className="stamp-text"
+          fontSize={label ? 15 : 19}
+          fontWeight="700"
+        >
+          {text}
+        </text>
+      ) : (
+        <path
+          d={label ? 'M17.5 18 L22 22.5 L30.5 12.5' : 'M14 24 L21 31 L34 16'}
+          fill="none"
+          className="stamp-ink"
+          strokeWidth={label ? 3 : 4}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+      {label && (
+        <text x="24" y="33" textAnchor="middle" className="stamp-text" fontSize="9" fontWeight="700">
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
 /** 丸い判子（白地に赤い輪）。中身はチェックか文字 */
 export function Stamp({ size = 24, text, label }: { size?: number; text?: string; label?: string }) {
   return (
@@ -39,37 +76,7 @@ export function Stamp({ size = 24, text, label }: { size?: number; text?: string
       aria-hidden="true"
       focusable="false"
     >
-      <g transform="rotate(-14 24 24)">
-        <circle cx="24" cy="24" r="23" className="stamp-paper" />
-        <circle cx="24" cy="24" r="18.5" fill="none" className="stamp-ink" strokeWidth="2.6" />
-        {text ? (
-          <text
-            x="24"
-            y={label ? 22 : 25}
-            textAnchor="middle"
-            dominantBaseline="central"
-            className="stamp-text"
-            fontSize={label ? 15 : 19}
-            fontWeight="700"
-          >
-            {text}
-          </text>
-        ) : (
-          <path
-            d={label ? 'M17.5 18 L22 22.5 L30.5 12.5' : 'M14 24 L21 31 L34 16'}
-            fill="none"
-            className="stamp-ink"
-            strokeWidth={label ? 3 : 4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-        {label && (
-          <text x="24" y="33" textAnchor="middle" className="stamp-text" fontSize="9" fontWeight="700">
-            {label}
-          </text>
-        )}
-      </g>
+      <StampMark {...(text ? { text } : {})} {...(label ? { label } : {})} />
     </svg>
   );
 }

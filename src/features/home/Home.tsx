@@ -12,6 +12,7 @@ import type { LessonSession } from '../../domain/session';
 import type { ReviewState } from '../../domain/srs';
 import type { Library, LessonSize } from '../data';
 import { Airport, BrandMark, Plane, Stamp } from '../icons';
+import { Mascot } from '../Mascot';
 
 interface Props {
   lib: Library;
@@ -32,6 +33,14 @@ interface Props {
   onBoss: (targetId: string) => void;
   onSettings: () => void;
   onRecords: () => void;
+}
+
+/** ホームの一言。状況だけで決める（乱数を使わない） */
+function greeting(done: number, goal: number, streak: number, due: number): string {
+  if (done >= goal) return '今日の目標は達成。おつかれさま。';
+  if (due > 0) return `復習が ${due} 問あります。まずはそこから。`;
+  if (streak > 0) return `${streak} 日連続。今日も出発しよう。`;
+  return 'さあ、出発しよう。';
 }
 
 const crownText = (n: number) => (n > 0 ? '♛'.repeat(n) : '');
@@ -92,6 +101,11 @@ export function Home({
         <Plane size={16} angle={-20} />
         出発（試験）まで <b>{daysLeft}</b> 日
       </p>
+
+      <div className="mascot-row">
+        <Mascot mood="idle" width={110} />
+        <p className="bubble">{greeting(lessonsToday, goal, streak.current, dueTotal)}</p>
+      </div>
 
       <ul className="stats" aria-label="今日の記録">
         <li>

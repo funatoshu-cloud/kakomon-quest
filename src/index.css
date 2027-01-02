@@ -21,6 +21,12 @@
   --stamp-paper: #ffffff;
   --route: #b3cfc6;
   --gold: #b7791f;
+  --m-body: #2a8a73;
+  --m-ridge: #1f6f5c;
+  --m-handle: #175647;
+  --m-paper: #ffffff;
+  --m-ink: #1b1f2a;
+  --m-wheel: #1b1f2a;
   --safe-b: env(safe-area-inset-bottom);
 }
 @media (prefers-color-scheme: dark) {
@@ -42,6 +48,12 @@
     --stamp-paper: #26262b;
     --route: #35524a;
     --gold: #e0b252;
+    --m-body: #2f8f78;
+    --m-ridge: #236e5c;
+    --m-handle: #4fb39a;
+    --m-paper: #f3f1ea;
+    --m-ink: #1b1f2a;
+    --m-wheel: #6b6b73;
   }
 }
 * {
@@ -1104,4 +1116,231 @@ td {
 }
 .milestones li.overdue small {
   color: var(--ng, #c62828);
+}
+
+/* マスコット（決定19）。動きは短く、視差効果を減らす設定では止まる（上の reduce 規則） */
+.mascot {
+  display: block;
+  overflow: visible;
+}
+.m-body {
+  fill: var(--m-body);
+}
+.m-ridge {
+  stroke: var(--m-ridge);
+  fill: none;
+}
+.m-handle {
+  stroke: var(--m-handle);
+}
+.m-string,
+.m-tuft {
+  stroke: var(--stamp);
+  fill: none;
+}
+.m-tagcard,
+.m-sticker {
+  fill: var(--m-paper);
+}
+.m-tagcard {
+  stroke: var(--m-ridge);
+}
+.m-sticker-line {
+  stroke: var(--m-ridge);
+}
+.m-wheel {
+  fill: var(--m-wheel);
+}
+.m-eye {
+  fill: #fff;
+}
+.m-pupil,
+.m-ink {
+  fill: var(--m-ink);
+}
+.m-line {
+  stroke: #fff;
+  fill: none;
+  stroke-linecap: round;
+}
+.m-mouth {
+  fill: var(--m-ink);
+  stroke: #fff;
+}
+.m-sweat {
+  fill: #7dd3fc;
+}
+.m-tagbody {
+  fill: var(--m-paper);
+  stroke: var(--accent);
+}
+.m-hole {
+  fill: var(--bg);
+  stroke: var(--accent);
+}
+.m-perf {
+  stroke: var(--accent);
+}
+.m-blush {
+  fill: #f7c1c1;
+}
+.m-inkline {
+  stroke: var(--m-ink);
+  fill: none;
+  stroke-linecap: round;
+}
+.m-arm {
+  stroke: var(--accent);
+  fill: none;
+}
+.m-shadow {
+  fill: var(--accent);
+  opacity: 0.15;
+}
+.m-spark-a {
+  fill: var(--gold);
+}
+.m-spark-b {
+  fill: var(--stamp);
+}
+.m-blink,
+.m-tag,
+.m-case,
+.m-stamp,
+.m-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mood-idle .m-blink {
+  animation: m-blink 5s infinite;
+}
+.mood-idle .m-tag {
+  transform-origin: 50% 100%;
+  animation: m-sway 3.2s ease-in-out infinite;
+}
+.mood-happy .m-case,
+.mood-happy .m-tag {
+  transform-origin: 50% 100%;
+  animation: m-hop 0.45s ease-out both;
+}
+.mood-happy .m-spark {
+  animation: m-spark 0.6s ease-out both;
+}
+.mood-worried .m-case {
+  animation: m-wobble 0.5s ease-in-out both;
+}
+.mood-cheer .m-stamp {
+  animation: m-press 0.5s ease-out both;
+}
+@keyframes m-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes m-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes m-hop {
+  0% {
+    transform: translateY(10px) scaleY(0.92);
+  }
+  55% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes m-spark {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes m-wobble {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  60% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes m-press {
+  0% {
+    transform: translateY(-24px) scale(1.5);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(2px) scale(0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ホームの一言 */
+.mascot-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.mascot-row .mascot {
+  flex: none;
+}
+.bubble {
+  position: relative;
+  margin-bottom: 44px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  bottom: 12px;
+  width: 12px;
+  height: 12px;
+  background: var(--card);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+/* 答え合わせの一言 */
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.verdict .mascot {
+  margin: -8px 0 -6px;
+}
+.done > .mascot,
+.battle-result > .mascot {
+  margin: 32px auto 4px;
 }

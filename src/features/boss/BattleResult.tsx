@@ -2,7 +2,7 @@
  * ボス戦の結果（PLAN.md §7-5）: 点数、HP の演出（2秒以内、タップで省略）、間違えた問題の理由、修行リスト。
  */
 import { useEffect, useState } from 'react';
-import { Stamp } from '../icons';
+import { Mascot } from '../Mascot';
 import { CATEGORY_LABELS, type CategoryId } from '../../config/areas';
 import { bossName, GOLD_RATIO } from '../../domain/rewards';
 import type { Attempt } from '../../content/schema';
@@ -40,10 +40,14 @@ export function BattleResult({ battle, attempts, lib, onHome, onBoss }: Props) {
 
   return (
     <main className="app battle-result">
-      {battle.won && (
-        <div className="done-stamp">
-          {battle.kind === 'areaBoss' ? <Stamp size={120} text="合" /> : <Stamp size={120} label="撃破" />}
-        </div>
+      {battle.won ? (
+        <Mascot
+          mood="cheer"
+          width={220}
+          stamp={battle.kind === 'areaBoss' ? { text: '合' } : { label: '撃破' }}
+        />
+      ) : (
+        <Mascot mood="worried" width={160} />
       )}
       <h1>
         {bossName(battle.kind, battle.targetId)}: {battle.won ? '撃破' : '敗北'}
