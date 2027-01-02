@@ -3,44 +3,44 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
-  /* タビパス: 紺の搭乗券。赤は判子と連続記録だけ。正解は緑、不正解は橙 */
-  --bg: #f6f4ee;
-  --fg: #1b1f2a;
-  --muted: #5f6675;
+  /* タビパス: ティールの搭乗券。赤は判子と連続記録だけ。正解は緑、不正解は橙 */
+  --bg: #fbfaf7;
+  --fg: #1d1d1f;
+  --muted: #6b6b70;
   --card: #ffffff;
-  --line: #e3dfd5;
-  --accent: #1e3a8a;
+  --line: #d9d6cf;
+  --accent: #1f6f5c;
   --accent-fg: #ffffff;
-  --accent-soft: #bfcbea;
-  --ok: #15803d;
-  --ok-bg: #e7f4ec;
+  --accent-soft: #a9d3c6;
+  --ok: #1e7a3c;
+  --ok-bg: #e5f4e9;
   --ng: #c2410c;
   --ng-bg: #fdeee4;
-  --sel: #e4e9f5;
+  --sel: #e3efeb;
   --stamp: #dc2626;
   --stamp-paper: #ffffff;
-  --route: #b9c3dd;
+  --route: #b3cfc6;
   --gold: #b7791f;
   --safe-b: env(safe-area-inset-bottom);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1324;
-    --fg: #e8ecf5;
-    --muted: #9aa4b8;
-    --card: #131d33;
-    --line: #2a3654;
-    --accent: #9db2f0;
-    --accent-fg: #0b1324;
-    --accent-soft: #3a4d86;
-    --ok: #5ed08a;
-    --ok-bg: #12301f;
+    --bg: #141416;
+    --fg: #ececef;
+    --muted: #a0a0a8;
+    --card: #1e1e22;
+    --line: #3a3a40;
+    --accent: #4fb39a;
+    --accent-fg: #0c1d18;
+    --accent-soft: #2b5a4e;
+    --ok: #6fd08f;
+    --ok-bg: #173523;
     --ng: #fb923c;
     --ng-bg: #3a2214;
-    --sel: #1c2a4d;
+    --sel: #1f3530;
     --stamp: #f87171;
-    --stamp-paper: #1a2440;
-    --route: #34436a;
+    --stamp-paper: #26262b;
+    --route: #35524a;
     --gold: #e0b252;
   }
 }
