@@ -3,6 +3,8 @@
  */
 import { useEffect, useState } from 'react';
 import { Mascot } from '../Mascot';
+import { Boss } from '../Boss';
+import { bossArtOf } from '../bossArt';
 import { CATEGORY_LABELS, type CategoryId } from '../../config/areas';
 import { bossName, GOLD_RATIO } from '../../domain/rewards';
 import type { Attempt } from '../../content/schema';
@@ -40,15 +42,22 @@ export function BattleResult({ battle, attempts, lib, onHome, onBoss }: Props) {
 
   return (
     <main className="app battle-result">
-      {battle.won ? (
-        <Mascot
-          mood="cheer"
-          width={220}
-          stamp={battle.kind === 'areaBoss' ? { text: '合' } : { label: '撃破' }}
+      <div className="result-scene">
+        <Boss
+          art={bossArtOf(battle.kind, battle.targetId)}
+          mood={battle.won ? 'beaten' : 'ready'}
+          width={96}
         />
-      ) : (
-        <Mascot mood="worried" width={160} />
-      )}
+        {battle.won ? (
+          <Mascot
+            mood="cheer"
+            width={200}
+            stamp={battle.kind === 'areaBoss' ? { text: '合' } : { label: '撃破' }}
+          />
+        ) : (
+          <Mascot mood="worried" width={150} />
+        )}
+      </div>
       <h1>
         {bossName(battle.kind, battle.targetId)}: {battle.won ? '撃破' : '敗北'}
       </h1>

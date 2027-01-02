@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Airport } from '../icons';
+import { Boss } from '../Boss';
+import { bossArtOf, gateOf } from '../bossArt';
 import { hpOf, type BattleRecord } from '../../domain/battle';
 import type { LessonPlan } from '../../domain/lesson';
 import type { Library } from '../data';
@@ -36,14 +37,20 @@ export function BossIntro({ view, lib, battles, onBack, onFight, onTrain, onResu
   return (
     <main className="app boss-intro">
       <header className="home-head">
-        <h1 className="boss-title-line">
-          <Airport size={24} />
-          {view.title}
-        </h1>
+        <h1 className="boss-title-line">{view.title}</h1>
         <button type="button" className="btn ghost" onClick={onBack}>
           戻る
         </button>
       </header>
+      <div className="boss-hero">
+        <Boss
+          art={bossArtOf(view.kind, view.targetId)}
+          mood={s.kind === 'won' ? 'beaten' : 'ready'}
+          width={150}
+          hero
+        />
+        <p className="gate">{gateOf(view.kind, view.targetId)} 番搭乗口</p>
+      </div>
       <p className="boss-rule">
         {ids.length} 問 ・ {view.minutes} 分 ・ {max} 点中 {hpOf(max)} 点で勝利
       </p>

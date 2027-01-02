@@ -11,8 +11,10 @@ import { bossName, type Xp } from '../../domain/rewards';
 import type { LessonSession } from '../../domain/session';
 import type { ReviewState } from '../../domain/srs';
 import type { Library, LessonSize } from '../data';
-import { Airport, BrandMark, Plane, Stamp } from '../icons';
+import { BrandMark, Plane, Stamp } from '../icons';
 import { Mascot } from '../Mascot';
+import { Boss } from '../Boss';
+import { bossArtOf } from '../bossArt';
 
 interface Props {
   lib: Library;
@@ -217,7 +219,11 @@ export function Home({
                         disabled={busy || g.boss.questionCount === 0}
                         onClick={() => onBoss(g.groupId)}
                       >
-                        <Airport />
+                        <Boss
+                          art={bossArtOf('midBoss', g.groupId)}
+                          mood={g.boss.status.kind === 'won' ? 'beaten' : 'ready'}
+                          width={40}
+                        />
                         <span className="boss-title">中ボス</span>
                         <small>{bossLabel(g)}</small>
                         {g.boss.status.kind === 'won' && (
@@ -238,7 +244,7 @@ export function Home({
                     disabled={busy || ab.questionIds.length === 0}
                     onClick={() => onBoss(areaTargetId(ab.areaId))}
                   >
-                    <Airport size={22} />
+                    <Boss art="tower" mood={ab.status.kind === 'won' ? 'beaten' : 'ready'} width={46} />
                     <span className="boss-title">大ボス</span>
                     <span>{ab.name}</span>
                     <small>{areaBossLabel(ab)}</small>
