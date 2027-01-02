@@ -1,0 +1,37 @@
+{
+  "note": "生成問題の ID の一覧（決定23）。問題は ID から生成器で作り直す。本人が確認した日は checked.json",
+  "banks": {
+    "fare-jr-first10": [
+      {
+        "id": "gen.jr-validity.v1.174925"
+      },
+      {
+        "id": "gen.jr-validity.v1.397306"
+      },
+      {
+        "id": "gen.jr-validity-date.v1.443398"
+      },
+      {
+        "id": "gen.jr-child.v1.14761"
+      },
+      {
+        "id": "gen.jr-child.v1.237142"
+      },
+      {
+        "id": "gen.jr-student.v1.857223"
+      },
+      {
+        "id": "gen.jr-student.v1.969128"
+      },
+      {
+        "id": "gen.jr-stopover.v1.986413"
+      },
+      {
+        "id": "gen.jr-fare.v1.488707"
+      },
+      {
+        "id": "gen.jr-fare.v1.711088"
+      }
+    ]
+  }
+}

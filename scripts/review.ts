@@ -33,9 +33,10 @@ const cards = bank.questions
       .join('');
     return `<section id="${q.id}">
       <h2>${q.source.kind === 'past' ? `問${q.source.questionNo}` : esc(q.id)} <small>${q.format === 'multi' ? 'すべて選ぶ' : '一つ選ぶ'} ・ ${q.points}点 ・ ${esc(CATEGORY_LABELS[q.category])} ・ ${q.status}</small></h2>
-      <p class="prompt">${esc(q.prompt)}</p>
+      <p class="prompt" style="white-space: pre-wrap">${esc(q.prompt)}</p>
       <ul>${choices}</ul>
       <p class="key">覚える規則: ${esc(q.explanation.keyPoint)}</p>
+      ${q.explanation.steps?.length ? `<ol class="steps">${q.explanation.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
       <p class="ref">参照: ${esc(q.explanation.reference)}（解説は未確認の下書き）${q.source.url && !isPast ? `<br>出典: <a href="${esc(q.source.url)}">${esc(q.source.url)}</a>（取得 ${esc(q.source.retrievedAt ?? '')}）` : ''}</p>
       <p class="check">
         <label><input type="checkbox"> ${isPast ? '問題文・選択肢が PDF と一致' : '問題文と選択肢の事実が出典と一致'}</label>

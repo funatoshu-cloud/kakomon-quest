@@ -3,11 +3,14 @@
  * - スキーマと出典（PLAN.md §6-1）。出題する問題は確認日が必須
  * - ID は geo- / code- で始め、source.kind は original
  * - checked.json の ID が問題に存在する
+ * - generated.json（生成問題の ID の一覧）の ID から問題を作り直せる（決定23）
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseQuestionBank } from '../src/content/load';
+import { questionSchema } from '../src/content/schema';
+import { regenerate } from '../src/domain/generators';
 import { lintSource } from './validate';
 
 export const ORIGINAL_ID = /^(geo|code)-[a-z0-9-]+$/;
@@ -17,7 +20,9 @@ export function checkOriginal(dir: string): { errors: string[]; summary: string[
   const summary: string[] = [];
   const ids = new Set<string>();
   for (const f of readdirSync(dir)
-    .filter((n) => n.endsWith('.json') && n !== 'checked.json' && n !== 'readings.json')
+    .filter(
+      (n) => n.endsWith('.json') && n !== 'checked.json' && n !== 'readings.json' && n !== 'generated.json',
+    )
     .sort()) {
     const parsed = parseQuestionBank(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.ok) {
@@ -36,6 +41,26 @@ export function checkOriginal(dir: string): { errors: string[]; summary: string[
     summary.push(
       `${f}: ${parsed.bank.questions.length} 問（active ${active}、確認待ち ${parsed.bank.questions.length - active}）`,
     );
+  }
+  const generatedPath = join(dir, 'generated.json');
+  if (existsSync(generatedPath)) {
+    const g = JSON.parse(readFileSync(generatedPath, 'utf8')) as { banks: Record<string, { id: string }[]> };
+    for (const [name, list] of Object.entries(g.banks)) {
+      for (const { id } of list) {
+        if (ids.has(id)) errors.push(`generated.json: ID が重複: ${id}`);
+        ids.add(id);
+        const q = regenerate(id);
+        if (!q) {
+          errors.push(`generated.json: ${name}: 作り直せない ID: ${id}`);
+          continue;
+        }
+        const r = questionSchema.safeParse(q);
+        if (!r.success)
+          errors.push(`generated.json: ${id}: ${r.error.issues.map((i) => i.message).join('、')}`);
+        errors.push(...lintSource(q).errors.map((e) => `generated.json: ${id}: ${e}`));
+      }
+      summary.push(`generated.json ${name}: ${list.length} 問（生成、ID から作り直せる）`);
+    }
   }
   const checkedPath = join(dir, 'checked.json');
   if (existsSync(checkedPath)) {
