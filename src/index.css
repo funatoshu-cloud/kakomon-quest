@@ -27,6 +27,8 @@
   --m-paper: #ffffff;
   --m-ink: #1b1f2a;
   --m-wheel: #1b1f2a;
+  --sky: #d7eee8;
+  --cloud: #ffffff;
   --safe-b: env(safe-area-inset-bottom);
 }
 @media (prefers-color-scheme: dark) {
@@ -54,6 +56,8 @@
     --m-paper: #f3f1ea;
     --m-ink: #1b1f2a;
     --m-wheel: #6b6b73;
+    --sky: #18302b;
+    --cloud: #2a3f3a;
   }
 }
 * {
@@ -1441,4 +1445,248 @@ td {
 }
 .dot.boss .boss-art {
   margin-bottom: -2px;
+}
+
+/* 背景（決定22） */
+.home {
+  position: relative;
+  isolation: isolate;
+}
+.sky {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 260px;
+  z-index: -1;
+  background: linear-gradient(var(--sky), var(--bg));
+  pointer-events: none;
+  overflow: hidden;
+}
+.sky svg {
+  display: block;
+}
+.cloud {
+  fill: var(--cloud);
+  opacity: 0.9;
+}
+.cloud.c1 {
+  animation: drift 60s linear infinite;
+}
+.cloud.c2 {
+  animation: drift 80s linear infinite reverse;
+}
+.cloud.c3 {
+  animation: drift 100s linear infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-40px);
+  }
+}
+.cloud {
+  transform-box: fill-box;
+}
+.area h2 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.scene {
+  flex: none;
+  fill: var(--route);
+  margin-bottom: -4px;
+}
+.scene .scene-snow {
+  fill: var(--bg);
+}
+.scene .scene-stroke {
+  stroke: var(--route);
+}
+
+/* 画面の切り替え（決定22） */
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  background: linear-gradient(var(--sky), var(--bg));
+  color: var(--fg);
+  animation: fx-out 0.2s ease-in forwards;
+  animation-delay: calc(var(--fx-ms) - 200ms);
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes fx-out {
+  to {
+    opacity: 0;
+  }
+}
+.fx-line {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  animation: fx-rise 0.35s ease-out both;
+}
+.fx-sub {
+  margin: 0;
+  color: var(--muted);
+  animation: fx-rise 0.35s 0.1s ease-out both;
+}
+.fx-skip {
+  position: absolute;
+  bottom: calc(24px + var(--safe-b));
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@keyframes fx-rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.fx-plane {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  margin: -42px 0 0 -42px;
+  line-height: 0;
+  color: var(--accent);
+}
+.fx-runway {
+  position: absolute;
+  top: calc(38% + 52px);
+  left: 10%;
+  right: 10%;
+  border-top: 4px dashed var(--route);
+}
+.fx-takeoff .fx-plane {
+  animation: fx-takeoff 0.9s cubic-bezier(0.5, 0, 0.9, 0.6) 0.15s both;
+}
+.fx-landing .fx-plane {
+  animation: fx-landing 0.8s cubic-bezier(0.2, 0.6, 0.4, 1) both;
+}
+@keyframes fx-takeoff {
+  0% {
+    transform: translate(-30vw, 30px);
+  }
+  100% {
+    transform: translate(60vw, -45vh);
+  }
+}
+@keyframes fx-landing {
+  0% {
+    transform: translate(-60vw, -40vh);
+  }
+  100% {
+    transform: translate(0, 30px);
+  }
+}
+.fx-ticket {
+  position: absolute;
+  top: calc(38% - 150px);
+  display: flex;
+  height: 56px;
+}
+.fx-ticket-main,
+.fx-ticket-stub {
+  display: block;
+  height: 56px;
+  background: var(--accent);
+  border-radius: 10px;
+}
+.fx-ticket-main {
+  width: 130px;
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--accent-fg);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.fx-ticket-stub {
+  width: 46px;
+  border-left: 2px dashed var(--accent-fg);
+  border-radius: 0 10px 10px 0;
+  animation: fx-tear 0.5s ease-in both;
+}
+@keyframes fx-tear {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: rotate(8deg) translate(4px, -2px);
+  }
+  100% {
+    transform: rotate(28deg) translate(30px, 60px);
+    opacity: 0;
+  }
+}
+.fx-boarding {
+  background: #14161c;
+  color: #f5c542;
+}
+.fx-boarding .fx-skip {
+  color: #8b8f99;
+}
+.board {
+  width: min(86vw, 340px);
+  padding: 16px;
+  border-radius: 12px;
+  background: #1f232c;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  text-align: center;
+}
+.board-row {
+  margin: 6px 0;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: #272c37;
+  letter-spacing: 0.08em;
+  transform-origin: 50% 0;
+  animation: fx-flip 0.35s ease-out both;
+}
+.board-gate {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.board-title {
+  color: #fff;
+  animation-delay: 0.15s;
+}
+.board-status {
+  color: #6fd08f;
+  animation-delay: 0.3s, 0.6s;
+  animation-name: fx-flip, fx-blink;
+  animation-duration: 0.35s, 0.5s;
+  animation-iteration-count: 1, 2;
+}
+@keyframes fx-flip {
+  from {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fx-blink {
+  50% {
+    opacity: 0.3;
+  }
 }

@@ -8,7 +8,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: `http://localhost:${PORT}` },
+  // 画面の切り替えの動き（決定22）は motion.spec.ts だけで確かめる
+  use: { baseURL: `http://localhost:${PORT}`, reducedMotion: 'reduce' },
   projects: [
     {
       name: 'webkit-375',

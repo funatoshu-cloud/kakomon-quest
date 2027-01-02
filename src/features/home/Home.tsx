@@ -13,6 +13,7 @@ import type { ReviewState } from '../../domain/srs';
 import type { Library, LessonSize } from '../data';
 import { BrandMark, Plane, Stamp } from '../icons';
 import { Mascot } from '../Mascot';
+import { AreaScene, Sky } from '../Scenery';
 import { Boss } from '../Boss';
 import { bossArtOf } from '../bossArt';
 
@@ -81,6 +82,7 @@ export function Home({
 
   return (
     <main className="app home">
+      <Sky />
       <header className="home-head">
         <div className="brand">
           <BrandMark />
@@ -181,7 +183,10 @@ export function Home({
           if (groups.length === 0 && !ab?.questionIds.length) return null;
           return (
             <section key={area.id} className="area">
-              <h2>{area.name}</h2>
+              <h2>
+                <span>{area.name}</span>
+                <AreaScene area={area.id} />
+              </h2>
               {groups.map((g) => (
                 <div key={g.groupId} className="stage">
                   <h3>{CATEGORY_LABELS[g.groupId]}</h3>
