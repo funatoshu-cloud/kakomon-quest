@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'タビパス',
-        short_name: 'タビパス',
+        name: '旅パス（TabiPass）',
+        short_name: '旅パス（TabiPass）',
         description: '総合旅行業務取扱管理者の過去問練習',
         lang: 'ja',
         display: 'standalone',

@@ -73,7 +73,10 @@ export function Home({
       <header className="home-head">
         <div className="brand">
           <BrandMark />
-          <h1>タビパス</h1>
+          <h1>旅パス</h1>
+          <span className="brand-en" lang="en">
+            TabiPass
+          </span>
         </div>
         <div className="head-actions">
           <button type="button" className="btn ghost" onClick={onRecords}>

@@ -47,7 +47,7 @@ async function goNext(page: Page) {
 
 test('2タップ以内に1問目が出て、間違えた問題は最後に再出題される', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('タビパス');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('旅パス');
   await noHorizontalScroll(page);
   await page.getByRole('button', { name: /続ける/ }).click();
   await expect(page.locator('h1.prompt')).toBeVisible();
@@ -183,7 +183,7 @@ test('問題の読み込み: まとめて選ぶと全部読み、壊れたファ
 
 test('Phase 2 の端末データ（DB version 1）を開いても履歴が残る', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('タビパス');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('旅パス');
   // Phase 2 と同じ構造の DB を作り直す（Dexie の version 1 は IndexedDB の version 10）
   await page.evaluate(async () => {
     const all = await indexedDB.databases();

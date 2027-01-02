@@ -3,7 +3,7 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
-  /* タビパス: ティールの搭乗券。赤は判子と連続記録だけ。正解は緑、不正解は橙 */
+  /* 旅パス: ティールの搭乗券。赤は判子と連続記録だけ。正解は緑、不正解は橙 */
   --bg: #fbfaf7;
   --fg: #1d1d1f;
   --muted: #6b6b70;
@@ -147,6 +147,13 @@ h3 {
 .brand-mark {
   border-radius: 7px;
   display: block;
+}
+.brand-en {
+  align-self: flex-end;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 .brand h1 {
   color: var(--accent);
